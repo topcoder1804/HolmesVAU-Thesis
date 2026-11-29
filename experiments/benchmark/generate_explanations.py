@@ -34,6 +34,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--model-path", default="./ckpts/HolmesVAU-2B")
     ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--limit", type=int, default=0, help="stop after this many items (smoke test)")
+    ap.add_argument("--shard", default="0/1", help="k/n: take every n-th instruction starting at k (one per GPU)")
+    ap.add_argument("--dtype", choices=["auto", "bf16", "fp16"], default="auto",
+                    help="auto = bf16 on Ampere+, fp16 on T4/P100 (no native bf16)")
     a = ap.parse_args()
 
     sel = {}
@@ -52,7 +56,11 @@ def main():
         stem = Path(x["video"]).stem
         if stem in sel and stem in vpath:
             items.append(x)
-    print(f"{len(items)} video-level instructions with selections and videos")
+    k, n_sh = (int(v) for v in a.shard.split("/"))
+    items = items[k::n_sh]
+    if a.limit:
+        items = items[: a.limit]
+    print(f"{len(items)} video-level instructions with selections and videos (shard {a.shard})")
 
     out = Path(a.out)
     done = set()
@@ -62,7 +70,11 @@ def main():
             done.add((r["id"], r["method"]))
 
     from transformers import AutoModel, AutoTokenizer
-    model = AutoModel.from_pretrained(a.model_path, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True,
+    if a.dtype == "auto":
+        a.dtype = "bf16" if torch.cuda.get_device_capability(0)[0] >= 8 else "fp16"
+    dtype = torch.bfloat16 if a.dtype == "bf16" else torch.float16
+    print("dtype", a.dtype)
+    model = AutoModel.from_pretrained(a.model_path, torch_dtype=dtype, low_cpu_mem_usage=True,
                                       use_flash_attn=False, trust_remote_code=True).eval().cuda()
     tok = AutoTokenizer.from_pretrained(a.model_path, trust_remote_code=True, use_fast=False)
     cfg = dict(max_new_tokens=a.max_new_tokens, do_sample=False)
@@ -79,7 +91,7 @@ def main():
             vr = vr or VideoReader(str(vpath[stem]), ctx=cpu(0), num_threads=1)
             frames = [min(i, len(vr) - 1) for i in sel[stem][m]]
             px, patches = get_pixel_values(vr, frames)
-            px = px.to(torch.bfloat16).cuda()
+            px = px.to(dtype).cuda()
             q = "".join(f"Frame{i + 1}: <image>\n" for i in range(len(patches))) + x["prompt"]
             torch.cuda.synchronize()
             t0 = time.perf_counter()

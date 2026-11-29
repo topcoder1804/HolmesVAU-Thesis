@@ -116,6 +116,7 @@ def main():
     ap.add_argument("--dtype", choices=["bf16", "fp16"], default="fp16")  # T4 has no native bf16
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--list", default="", help="optional txt of video basenames to keep")
+    ap.add_argument("--shard", default="0/1", help="k/n: process every n-th video starting at k (one per GPU)")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -124,6 +125,8 @@ def main():
     if a.list:
         keep = {Path(l.split()[0]).stem for l in open(a.list) if l.strip()}
         videos = [v for v in videos if v.stem in keep]
+    k, n_sh = (int(x) for x in a.shard.split("/"))
+    videos = videos[k::n_sh]
     videos = [v for v in videos if not (out / f"{v.stem}.npz").exists()]
     if a.limit:
         videos = videos[: a.limit]
@@ -137,7 +140,7 @@ def main():
     q = queue.Queue(maxsize=3)
     threading.Thread(target=decode_worker, args=(videos, a.stride, a.batch, q, transform), daemon=True).start()
 
-    log = open(out / "_log.jsonl", "a")
+    log = open(out / ("_log.jsonl" if n_sh == 1 else f"_log{k}.jsonl"), "a")
     done, t_start = 0, time.perf_counter()
     feats, vit_s, n_fp32 = [], 0.0, 0
     while True:
