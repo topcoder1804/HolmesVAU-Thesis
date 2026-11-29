@@ -63,7 +63,7 @@ def prepare_ucf(root: Path):
         print("Missing:", miss[:20])
 
 
-def prepare_xd(root: Path, workers=8):
+def prepare_xd(root: Path, workers=4, skip_have=""):
     """Per-file download with retries (snapshot_download can die on a 416 resume)."""
     from concurrent.futures import ThreadPoolExecutor
     from huggingface_hub import HfApi
@@ -77,12 +77,19 @@ def prepare_xd(root: Path, workers=8):
     files = [x.path for x in HfApi().list_repo_tree(XD_REPO, path_in_repo="data/video/test_videos",
                                                      repo_type="dataset") if x.path.endswith(".mp4")]
     print("XD-Violence test videos listed:", len(files))
+    if skip_have:  # only videos whose features are not cached yet
+        have = {p.stem for p in Path(skip_have).glob("*.npz")}
+        files = [f for f in files if Path(f).stem not in have]
+        print("still needed (no cached features):", len(files))
 
     def get(path):
         dst = out / os.path.basename(path)
         if dst.exists() and dst.stat().st_size > 0:
             return True
-        for attempt in range(4):
+        import time
+        for attempt in range(6):
+            if attempt:
+                time.sleep(min(300, 15 * 2 ** attempt))  # back off on HTTP 429 rate limits
             try:
                 # a stale partial file triggers HTTP 416 on resume: retries re-download from scratch
                 f = hf_hub_download(XD_REPO, path, repo_type="dataset", local_dir=tmp,
@@ -90,7 +97,7 @@ def prepare_xd(root: Path, workers=8):
                 shutil.move(f, dst)
                 return True
             except Exception as exc:
-                if attempt == 3:
+                if attempt == 5:
                     print("FAILED", path, str(exc)[:120])
         return False
 
@@ -103,6 +110,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="/content/data")
     ap.add_argument("--dataset", choices=["ucf", "xd"], required=True)
+    ap.add_argument("--skip-have", default="", help="XD: skip videos with a cached .npz in this folder")
     a = ap.parse_args()
     root = Path(a.root)
-    (prepare_ucf if a.dataset == "ucf" else prepare_xd)(root)
+    if a.dataset == "ucf":
+        prepare_ucf(root)
+    else:
+        prepare_xd(root, skip_have=a.skip_have)

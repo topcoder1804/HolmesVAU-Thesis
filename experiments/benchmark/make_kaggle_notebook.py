@@ -37,11 +37,19 @@ for p in glob.glob('/kaggle/input/**/*.npz', recursive=True):
     d = '{W}/features/xd/' + os.path.basename(p)
     if not os.path.exists(d):
         shutil.copy(p, d); n_f += 1
-for p in glob.glob('/kaggle/input/**/explanations_*.jsonl', recursive=True):
-    d = '{W}/' + os.path.basename(p)
-    if not os.path.exists(d):
-        shutil.copy(p, d); n_j += 1
-print('restored', n_f, 'feature files and', n_j, 'response files')"""),
+# earlier answers go to prev/; generation skips them and the final merge de-duplicates
+os.makedirs('{W}/prev', exist_ok=True)
+for i, p in enumerate(glob.glob('/kaggle/input/**/explanations_*.jsonl', recursive=True)):
+    shutil.copy(p, f'{W}/prev/{{i}}_' + os.path.basename(p)); n_j += 1
+print('restored', n_f, 'feature files and', n_j, 'response files')
+
+# Hugging Face token (Add-ons → Secrets → HF_TOKEN). Without it HF rate-limits Kaggle's shared IPs (HTTP 429).
+try:
+    from kaggle_secrets import UserSecretsClient
+    os.environ['HF_TOKEN'] = UserSecretsClient().get_secret('HF_TOKEN')
+    print('HF_TOKEN loaded')
+except Exception as exc:
+    print('WARNING: no HF_TOKEN secret; downloads may hit HTTP 429', exc)"""),
     ("md", "## 1. Environment (Python 3.10, same pins as the Colab runs)"),
     ("code", f"""!pip install -q uv
 !uv python install 3.10 -q
@@ -52,7 +60,7 @@ print('restored', n_f, 'feature files and', n_j, 'response files')"""),
 !{PY} -c "from huggingface_hub import snapshot_download as s; s('ppxin321/HolmesVAU-2B', local_dir='ckpts/HolmesVAU-2B')"
 !du -sh ckpts/HolmesVAU-2B"""),
     ("md", "## 2. XD-Violence: download, then extract features on both GPUs"),
-    ("code", f"""!{PY} experiments/benchmark/prepare_data.py --root {T}/data --dataset xd
+    ("code", f"""!{PY} experiments/benchmark/prepare_data.py --root {T}/data --dataset xd --skip-have {W}/features/xd
 !cp {T}/data/xd/test_annotations.txt {W}/xd_test_annotations.txt
 !ls {T}/data/xd/videos | wc -l; du -sh {T}/data/xd/videos"""),
     ("code", f"""%%bash
@@ -83,15 +91,22 @@ for k in 0 1; do
   CUDA_VISIBLE_DEVICES=$k PYTHONPATH=. timeout 270m {PY} experiments/benchmark/generate_explanations.py \\
     --selections experiments/benchmark/selections/ucf.json {W}/selections_xd.json \\
     --video-dirs {T}/data/ucf_explain {T}/data/xd/videos \\
-    --methods {METHODS} --shard $k/2 --out {W}/explanations_$k.jsonl > {W}/explain_$k.log 2>&1 &
+    --methods {METHODS} --shard $k/2 --skip-done {W}/prev/*.jsonl --out {W}/explanations_$k.jsonl > {W}/explain_$k.log 2>&1 &
 done
 wait
 tail -n 2 {W}/explain_0.log {W}/explain_1.log
-cat {W}/explanations_0.jsonl {W}/explanations_1.jsonl > {W}/explanations_all.jsonl
+cat {W}/prev/*.jsonl {W}/explanations_0.jsonl {W}/explanations_1.jsonl 2>/dev/null | {PY} -c "
+import sys, json
+seen, out = set(), []
+for l in sys.stdin:
+    r = json.loads(l); k = (r['id'], r['method'])
+    if k not in seen: seen.add(k); out.append(l)
+open('{W}/explanations_all.jsonl', 'w').writelines(out)"
+grep -c ucf-crime {W}/explanations_all.jsonl; grep -c xd-violence {W}/explanations_all.jsonl
 wc -l {W}/explanations_all.jsonl   # expect roughly (60 + 90) videos x 2 tasks x 5 methods ≈ 1500"""),
     ("md", "## 5. Score and package"),
     ("code", f"""!{PY} experiments/benchmark/eval_explanations.py --responses {W}/explanations_all.jsonl --out {W}/results/explanations 2>&1 | tail -n 40
-!cd {W} && zip -qr holmes_kaggle_results.zip results selections_xd.json explanations_all.jsonl xd_test_annotations.txt *.log features/xd/_log*.jsonl
+!cd {W} && zip -qr holmes_kaggle_results.zip results selections_xd.json explanations_all.jsonl xd_test_annotations.txt *.log features/xd/*.npz features/xd/_log*.jsonl
 !ls -lh {W}/holmes_kaggle_results.zip"""),
 ]
 

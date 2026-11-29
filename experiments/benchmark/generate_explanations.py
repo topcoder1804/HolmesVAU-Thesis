@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--model-path", default="./ckpts/HolmesVAU-2B")
     ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--skip-done", nargs="*", default=[], help="earlier response files whose (id, method) pairs are skipped")
     ap.add_argument("--limit", type=int, default=0, help="stop after this many items (smoke test)")
     ap.add_argument("--shard", default="0/1", help="k/n: take every n-th instruction starting at k (one per GPU)")
     ap.add_argument("--dtype", choices=["auto", "bf16", "fp16"], default="auto",
@@ -64,10 +65,12 @@ def main():
 
     out = Path(a.out)
     done = set()
-    if out.exists():
-        for line in open(out):
-            r = json.loads(line)
-            done.add((r["id"], r["method"]))
+    for p in [out] + [Path(x) for x in a.skip_done]:
+        if p.exists():
+            for line in open(p):
+                r = json.loads(line)
+                done.add((r["id"], r["method"]))
+    print(len(done), "responses already done")
 
     from transformers import AutoModel, AutoTokenizer
     if a.dtype == "auto":

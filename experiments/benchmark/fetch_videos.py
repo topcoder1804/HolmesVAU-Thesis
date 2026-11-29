@@ -37,8 +37,21 @@ def wanted_stems(instructions, dataset, tasks=("judgement", "description")):
 
 
 def fetch_ucf(stems, out):
-    fs = HfFileSystem()
+    import time
     todo = {s for s in stems if not (out / f"{s}.mp4").exists()}
+    for attempt in range(6):
+        try:
+            _fetch_ucf(todo, out)
+            break
+        except Exception as exc:  # noqa: BLE001  (HTTP 429 rate limit, dropped connection)
+            wait = min(300, 15 * 2 ** attempt)
+            print(f"ucf fetch error ({str(exc)[:80]}); retry in {wait}s", flush=True)
+            time.sleep(wait)
+    return todo
+
+
+def _fetch_ucf(todo, out):
+    fs = HfFileSystem()
     for z in UCF_ZIPS:
         if not todo:
             break
@@ -53,7 +66,6 @@ def fetch_ucf(stems, out):
                     tmp.rename(out / f"{stem}.mp4")
                     todo.discard(stem)
                     print("ucf", stem, flush=True)
-    return todo
 
 
 def fetch_xd(stems, out, workers=8):
@@ -63,7 +75,10 @@ def fetch_xd(stems, out, workers=8):
         dst = out / f"{stem}.mp4"
         if dst.exists() and dst.stat().st_size > 0:
             return None
-        for attempt in range(4):
+        import time
+        for attempt in range(6):
+            if attempt:
+                time.sleep(min(300, 15 * 2 ** attempt))
             try:
                 f = hf_hub_download(XD_REPO, f"data/video/test_videos/{stem}.mp4", repo_type="dataset",
                                     local_dir=tmp, force_download=attempt > 0)
