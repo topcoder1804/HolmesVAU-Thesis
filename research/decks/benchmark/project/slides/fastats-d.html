@@ -1,0 +1,12 @@
+<section id="fastats-d" style="gap:28px;">
+<p class="eyebrow">The method · Fast-ATS-D</p>
+<h2>Same scan, a smarter final pick: spread the anomaly frames out</h2>
+<div class="row" style="gap:40px; align-items:stretch;">
+<div class="card in" style="--i:0"><p class="k">PROBLEM WITH DENSITY SAMPLING</p><h3>Frames bunch up</h3><p style="font-size:26px;">ATS-style selection places several frames inside one high-score burst. A second, weaker event in the same video can receive none.</p></div>
+<div class="card in" style="--i:1"><p class="k">FAST-ATS-D · SELECTION RULE</p><h3>Greedy, with a minimum gap</h3><p style="font-size:26px;">Rank every scored frame by anomaly score. Take the best one, then the next best that is at least <b>N / (2K)</b> frames away from all chosen ones, until 8 are picked. Add 4 uniform context frames.</p></div>
+<div class="card in" style="--i:2"><p class="k">COST</p><h3>No extra encoder calls</h3><p style="font-size:26px;">Uses exactly the frames Fast-ATS already scored (coarse + refined, re-scored jointly). Only the final choice of 12 changes.</p></div>
+</div>
+<p class="formula in" style="--i:3; font-size:28px;">S = top-score frames with |f<sub>i</sub> − f<sub>j</sub>| ≥ N/(2K) for all chosen pairs  ∪  4 uniform frames ,   K = 12</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-08  FAST-ATS-D</span><span>08 / 22</span></div>
+<aside>The benchmark showed one weakness of density-based selection, both in ATS and in plain Fast-ATS: the chosen frames bunch together inside the strongest burst of anomaly score. So I added a variant, Fast-ATS-D, D for diverse. It uses exactly the same scanned frames as Fast-ATS, so it costs nothing extra. The difference is the final pick: it ranks the scored frames by anomaly score and takes them greedily, skipping any frame closer than N over 2K frames to one already chosen, like non-maximum suppression. That gives 8 anomaly-focused frames spread over different peaks, plus the same 4 uniform context frames.</aside>
+</section>

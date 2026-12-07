@@ -1,0 +1,11 @@
+<section id="rqs">
+<p class="eyebrow">Research questions</p>
+<h2>What the thesis asks</h2>
+<div class="col" style="gap:28px;">
+<div class="row in" style="--i:0; align-items:baseline; gap:40px;"><p class="mono" style="font-size:36px; color:#9A5D0B; width:110px;">RQ1</p><div class="col"><h3>Can the ATS encoder cost be cut without losing the anomaly?</h3><p class="soft">Fast-ATS: coarse scan every 48th frame, refine the 4 most suspicious regions, keep 4 context frames. Measured by encoder calls, detection AUROC / AP and event recall of the 12 frames.</p></div></div>
+<div class="row in" style="--i:1; align-items:baseline; gap:40px;"><p class="mono" style="font-size:36px; color:#9A5D0B; width:110px;">RQ2</p><div class="col"><h3>Does the sampler change the explanation?</h3><p class="soft">Hold HolmesVAU-2B and the prompt fixed, swap only the frames. Score anomaly judgement, category accuracy and text similarity to HIVAU-70k references.</p></div></div>
+<div class="row in" style="--i:2; align-items:baseline; gap:40px;"><p class="mono" style="font-size:36px; color:#9A5D0B; width:110px;">RQ3</p><div class="col"><h3>Can the model ask for the evidence it is missing?</h3><p class="soft">Next phase: a feedback loop where an uncertain explanation triggers a targeted second look at a few more frames, at a fixed frame and compute budget.</p></div></div>
+</div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-20  RESEARCH QUESTIONS</span><span>20 / 21</span></div>
+<aside>The limitations translate into three research questions. RQ1: can we reduce the encoder cost of ATS without losing the anomaly? That is Fast-ATS. RQ2: does changing the sampler change the explanation, holding everything else fixed? RQ1 and RQ2 are what part two answers with real benchmark data. RQ3 is the next phase: letting the model request more evidence when its explanation is uncertain.</aside>
+</section>

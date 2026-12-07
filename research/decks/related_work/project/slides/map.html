@@ -1,0 +1,11 @@
+<section id="map" class="dark">
+<p class="eyebrow">How the closest work is organised</p>
+<h2>Two families, two different goals</h2>
+<div class="ladder" style="grid-template-columns: repeat(2, 1fr);">
+<div class="step hot in" style="--i:0"><p class="out">GOAL → detect or explain anomalies at lower cost</p><h3>Anomaly models that choose frames</h3><p class="soft">Spend the costly step only on frames that look abnormal.</p><p class="small soft">Holmes-VAU (CVPR 2025) · SAAF (WACV 2027)</p></div>
+<div class="step in" style="--i:1"><p class="out">GOAL → better long-video question answering</p><h3>Keyframe selection for video LLMs</h3><p class="soft">Find the few frames that answer a question.</p><p class="small soft">AKS (CVPR 2025) · Q-Frame (ICCV 2025) · VideoMiner (ICCV 2025)</p></div>
+</div>
+<p class="lede">Fast-ATS sits between them: an anomaly-aware sampler, made cheaper with a coarse-to-fine search known from keyframe selection.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-02  TAXONOMY</span><span>02 / 07</span></div>
+<aside>I grouped the five papers by what they are trying to improve. The first family is anomaly models that decide where to spend computation: Holmes-VAU, which I build on, and SAAF. The second family is general long-video question answering, where keyframe selection, including coarse-to-fine search, is already well studied. Fast-ATS takes the goal of the first family and the search idea of the second.</aside>
+</section>

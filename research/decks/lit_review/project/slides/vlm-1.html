@@ -1,0 +1,11 @@
+<section id="vlm-1">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 3 · Vision-language detection</p><p class="mono small soft">Papers 1–2 of 3 · results keep each paper’s protocol</p></div>
+<h2>Text concepts name the anomaly</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>VadCLIP: Adapting Vision-Language Models for Weakly Supervised Video Anomaly Detection</b></td><td>P. Wu et al.</td><td>AAAI 2024</td><td>Combine CLIP visual classification with image-text alignment for coarse and fine anomaly categories.</td><td>CLIP visual-classification branch plus video-text alignment branch.</td><td>UCF-Crime AUROC 88.02%; XD-Violence AP 84.51%.</td><td>Text similarities help categorization, but they are not a causal or evidence-grounded narrative.</td></tr>
+<tr><td><b>Open-Vocabulary Video Anomaly Detection</b></td><td>P. Wu et al.</td><td>CVPR 2024</td><td>Separate class-agnostic detection from text-aligned categorization; synthesize possible unseen anomalies.</td><td>Class-agnostic detector; text-aligned classifier; synthetic unseen classes.</td><td>UCF-Crime AUROC 86.40%; XD-Violence AP 66.53% in Holmes comparison.</td><td>Open-vocabulary labels remain constrained by text concepts and do not explain why a scene is suspicious.</td></tr>
+</table>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-08  VISION-LANGUAGE DETECTION</span><span>08 / 21</span></div>
+<aside>The third family brings in language. VadCLIP and open-vocabulary VAD align video features with text descriptions of anomaly classes, so the system can name the event, even unseen classes. LAVIDA goes zero-shot with a multimodal LLM trained on synthetic anomalies. Output is a category, still not an explanation an operator can check.</aside>
+</section>

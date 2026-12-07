@@ -1,0 +1,14 @@
+<section id="threats">
+<p class="eyebrow">Limits of this evidence</p>
+<h2>What these results do not show yet</h2>
+<table class="papers" style="font-size:26px;">
+<tr><th style="width:26%">Threat</th><th style="width:40%">Why it matters</th><th style="width:34%">How it is handled</th></tr>
+<tr><td><b>Baseline gap</b></td><td>Our released-model AUROC is 2.3 points under the paper’s 88.96</td><td>All samplers share one scorer and one feature cache, so comparisons are like for like</td></tr>
+<tr><td><b>Tuning on test data</b></td><td>Fast-ATS-D settings were chosen while looking at UCF-Crime</td><td>XD-Violence held out with settings unchanged: AP holds and precision gains carry over (799 of 800 videos)</td></tr>
+<tr><td><b>Long anomalies</b></td><td>UCF-Crime events cover a median 15% of a video, which favours uniform sampling</td><td>Precision (frames on the anomaly) is reported beside event hit</td></tr>
+<tr><td><b>Text metrics</b></td><td>BLEU / ROUGE reward wording, not truth</td><td>Category and judgement accuracy added; 150 explanation videos is small; human checks are future work</td></tr>
+<tr><td><b>Cost model</b></td><td>Seconds are estimated from measured per-frame encode and decode time</td><td>Encoder calls are exact counts; the pilot’s live timings agree in direction</td></tr>
+</table>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-23  THREATS</span><span>23 / 24</span></div>
+<aside>To be clear about what these results do and do not establish. First, my reproduction of the released Holmes-VAU scorer is about 2.3 AUROC points below the paper; that affects absolute numbers but not the comparison, because every sampler uses the same scorer and the same cached features. Second, I chose the Fast-ATS-D settings while looking at UCF-Crime, so XD-Violence is my held-out check, and the gains in detection cost and frame precision hold there. Third, UCF-Crime anomalies are long, which flatters uniform sampling; that is why I report precision as well. Fourth, text-overlap metrics reward wording rather than truth. And fifth, seconds are estimated from measured per-frame times, while encoder-call counts are exact.</aside>
+</section>

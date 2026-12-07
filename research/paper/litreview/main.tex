@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\fats}{Fast-ATS}
+\newcommand{\fatsd}{Fast-ATS-D}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1.}~}
+
+\title{\textbf{Frame Selection for Video Anomaly Understanding and Video LLMs}\\[4pt]
+\large A Literature Review of the Work Closest to Fast-ATS}
+\author{Yashwanth P (22084025)\\
+Supervisor: Dr.\ Amrita Chaturvedi\\
+Department of Computer Science and Engineering, IIT (BHU) Varanasi}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Multimodal models that explain video anomalies, and video large language models (LLMs) in general, can look at only a handful of frames, so the method that chooses those frames largely decides what they can say. This review examines the five peer-reviewed papers at CVPR, ICCV and WACV that are closest to this thesis's method, Fast-ATS: Holmes-VAU~\cite{holmesvau}, SAAF~\cite{saaf}, AKS~\cite{aks}, Q-Frame~\cite{qframe} and VideoMiner~\cite{videominer}. For each paper it describes the problem, the method, the reported evaluation, strengths and limitations, and its relation to Fast-ATS. A comparison on four properties (the selection signal, coarse-to-fine search, reduction of frame-encoding cost, and whether the rest of the model is held fixed) shows that every individual idea in Fast-ATS has a precedent, but no reviewed method combines all four. The review ends with the research gap this thesis addresses.
+\end{abstract}
+
+\section{Introduction}
+\subsection{Why frame selection matters}
+A multimodal LLM receives a video as a small set of frames, typically 8--32, because every frame becomes hundreds of visual tokens. For a several-minute surveillance recording this means keeping well under one percent of the frames. If the anomaly is not among the chosen frames, the model cannot describe it, however capable it is. Frame selection is therefore the first point at which an explanation can fail, and it is also where much of the computation is spent when frames must be encoded before they can be ranked.
+
+\subsection{Scope and selection criteria}
+The review covers methods that decide which frames of a video a downstream model uses, under two conditions:
+\begin{itemize}
+\item \textbf{Venue.} Papers published at, or accepted to, CVPR, ICCV or WACV. SAAF's WACV 2027 acceptance is taken from its arXiv record; the others are in the CVF proceedings.
+\item \textbf{Relevance.} The method either selects frames for an anomaly model, or performs keyframe selection for a video LLM in a way comparable to Fast-ATS (coarse-to-fine search, coverage constraints or cost reduction).
+\end{itemize}
+Recent arXiv preprints on anomaly-aware frame selection (for example learned evidence selection~\cite{tes} and anomaly-guided observation~\cite{agobs}) and efficient detection with other venues (MoG-VLM~\cite{mogvlm}, BMVC 2026) were found in the same search but are outside this scope; they are cited in the thesis report.
+
+\subsection{How the papers were found}
+Candidate papers were collected through Google Scholar and arXiv searches on combinations of \emph{video anomaly}, \emph{frame selection}, \emph{keyframe}, \emph{temporal sampling}, \emph{coarse-to-fine} and \emph{efficient}, plus forward citations of Holmes-VAU. Bibliographic details were verified against DOI records and the CVF open-access pages. Method descriptions and results below follow each paper's own reporting; numbers are quoted under the paper's own protocol and are not directly comparable across papers.
+
+\section{Background: the ATS Sampler in Holmes-VAU}
+Holmes-VAU's anomaly-focused temporal sampler (ATS) is the reference point for every comparison. For a video of $N$ frames it encodes the grid $\{0,16,32,\dots\}$ with the InternViT vision encoder~\cite{internvl}, scores each encoded frame with a UR-DMU head~\cite{urdmu} to obtain $s_i\in[0,1]$, and forms the cumulative density
+\begin{equation}
+C(t)=\sum_{i\le t}\left(s_i+\tau\right),\qquad \tau=0.1 .
+\end{equation}
+It returns the $K=12$ frames at which $C$ crosses equally spaced levels. High-scoring regions therefore receive more frames, while $\tau$ keeps some frames on normal footage. Two properties matter for this review: the encoder cost is about $N/16$ calls per video (around 240 for a UCF-Crime test video), and density sampling can place most of the budget on one long, high-scoring burst.
+
+\section{Taxonomy}
+The five papers fall into two families, distinguished by their goal (Table~\ref{tab:tax}).
+
+\begin{table}[h]
+\centering
+\caption{The two families of closest work.}
+\label{tab:tax}
+\begin{tabularx}{\textwidth}{p{3.6cm}YY}
+\toprule
+& \textbf{Anomaly models that choose frames} & \textbf{Keyframe selection for video LLMs}\\
+\midrule
+Goal & Detect or explain anomalies while spending the costly step only where needed & Answer a question about a long video with a few frames\\
+Selection signal & Anomaly score & Relevance to the question, or captions\\
+Papers & Holmes-VAU (CVPR 2025), SAAF (WACV 2027) & AKS (CVPR 2025), Q-Frame (ICCV 2025), VideoMiner (ICCV 2025)\\
+What Fast-ATS takes & The goal and the anomaly-score signal & The ideas of coverage and coarse-to-fine search\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Family 1: Anomaly Models that Choose Frames}
+
+\subsection{Holmes-VAU (CVPR 2025)}
+\field{Citation} H.~Zhang, X.~Xu, X.~Wang, J.~Zuo, X.~Huang, C.~Gao, S.~Zhang, L.~Yu and N.~Sang, ``Holmes-VAU: Towards Long-term Video Anomaly Understanding at Any Granularity,'' CVPR 2025~\cite{holmesvau}.
+\field{Problem} Earlier explainable anomaly methods work on short clips and a single level of detail, whereas real incidents unfold over minutes and need explanations at several time scales.
+\field{Method}
+\begin{itemize}
+\item \textbf{HIVAU-70k}, a hierarchical instruction dataset built on UCF-Crime and XD-Violence with clip-level captions, event-level descriptions and video-level summaries, produced semi-automatically and checked by people.
+\item \textbf{ATS}, the anomaly-focused temporal sampler of Section~2: InternViT features, a UR-DMU anomaly scorer and density sampling of 12 frames.
+\item An \textbf{InternVL2-2B} multimodal LLM fine-tuned on HIVAU-70k (LoRA), which answers judgement and description questions from the sampled frames.
+\end{itemize}
+\field{Evaluation} UCF-Crime frame-level AUROC 88.96\% and XD-Violence AP 87.68\%; explanation quality on HIVAU-70k at clip, event and video level with BLEU, METEOR, ROUGE-L and CIDEr.
+\field{Strengths} Handles long videos; explains at three granularities; code, checkpoint and data are public; competitive detection alongside explanation.
+\field{Limitations}
+\begin{itemize}
+\item Selection cost grows linearly with video length because every 16th frame is encoded before any is chosen.
+\item Density sampling can bunch frames on one burst and miss a second, shorter event.
+\item Selection is one pass: the language model cannot ask for more frames.
+\item The paper evaluates the final text, not whether the selected frames contain the anomaly.
+\item Reproduction note (this thesis): the released sampler leaves dropout active at inference, so scores vary between runs; with dropout off the released checkpoint gives 86.63 AUROC on UCF-Crime.
+\end{itemize}
+\field{Relation to Fast-ATS} This is the baseline. Fast-ATS keeps its scorer and language model unchanged and replaces only the sampler.
+
+\subsection{SAAF: Signal-Aware Adaptive Fusion (WACV 2027)}
+\field{Citation} K.~W.~Dawoud and M.~H.~Khan, ``Efficient Zero-Shot Video Anomaly Detection via Signal-Aware Adaptive Fusion,'' accepted at WACV 2027 (arXiv 2610.32486)~\cite{saaf}.
+\field{Problem} Zero-shot anomaly detection with large vision-language models is accurate but expensive when every frame, or every window, goes through the costly model.
+\field{Method} A four-stage cascade:
+\begin{enumerate}
+\item dual-signal adaptive frame selection;
+\item cheap frame-level anomaly scoring;
+\item conditional video-level temporal fusion, run only when frame-level scores pass a threshold;
+\item propagation of the sparse anchor scores to dense per-frame predictions, with refinement.
+\end{enumerate}
+\field{Evaluation} Zero-shot frame-level detection on standard anomaly benchmarks, with efficiency gains reported against running the full analysis everywhere. Exact figures were not verified for this review.
+\field{Strengths} Training-free; spends expensive computation only where cheap evidence suggests an anomaly; produces dense scores from sparse analysis.
+\field{Limitations} Detection only, with no natural-language explanation; it is a new zero-shot model, so its savings cannot be separated from its other design choices; it does not measure whether the frames it analyses contain the anomaly.
+\field{Relation to Fast-ATS} The closest work in goal. Its cheap-then-costly cascade parallels Fast-ATS's coarse pass followed by refinement. The difference is the setting: Fast-ATS applies the idea inside an existing explanation system, with the scorer and language model fixed, and must re-score refined frames jointly because its scorer is temporal.
+
+\section{Family 2: Keyframe Selection for Video LLMs}
+
+\subsection{AKS: Adaptive Keyframe Sampling (CVPR 2025)}
+\field{Citation} X.~Tang, J.~Qiu, L.~Xie, Y.~Tian, J.~Jiao and Q.~Ye, ``Adaptive Keyframe Sampling for Long Video Understanding,'' CVPR 2025~\cite{aks}.
+\field{Problem} Uniformly sampled frames often miss the moments a question is about, while picking only the most relevant frames loses the rest of the story.
+\field{Method} Each candidate frame is scored for relevance to the prompt with a vision-language matching model. Frame selection then optimises relevance together with temporal coverage: the video is split recursively, and in each segment the method decides whether to take the most relevant frames there or to split further and share the budget between halves. AKS is a plug-and-play module placed in front of an existing video LLM.
+\field{Evaluation} Long-video question answering benchmarks, including LongVideoBench and Video-MME, with consistent accuracy gains over uniform sampling for several video LLMs.
+\field{Strengths} Training-free; model-agnostic; explicitly balances relevance against coverage.
+\field{Limitations} Needs a question to score against; every candidate frame must still be scored, so it does not reduce the cost of looking at the video; it has no notion of an event or an anomaly.
+\field{Relation to Fast-ATS} Its relevance-plus-coverage objective is the same intuition as Fast-ATS-D's minimum-gap rule, applied to a question rather than an anomaly score. Its recursive splitting is a loose form of coarse-to-fine search.
+
+\subsection{Q-Frame (ICCV 2025)}
+\field{Citation} S.~Zhang, J.~Yang, J.~Yin, Z.~Luo and J.~Luan, ``Q-Frame: Query-aware Frame Selection and Multi-Resolution Adaptation for Video-LLMs,'' ICCV 2025 (arXiv 2506.22139)~\cite{qframe}.
+\field{Problem} Video LLMs receive frames chosen without regard to the question, and every frame costs the same number of tokens whether or not it matters.
+\field{Method} Frames are ranked by text--image similarity with the query, using a CLIP-style matching model, and sampled according to that relevance. The most relevant frames are then passed at high resolution and the rest at lower resolution, so more frames fit within the same token budget. The method is training-free.
+\field{Evaluation} Long-video question answering benchmarks such as MLVU and Video-MME, with gains for both open and proprietary video LLMs.
+\field{Strengths} Training-free and plug-and-play; makes better use of a fixed token budget.
+\field{Limitations} Query-driven; every frame is still scored; the saving is in language-model tokens, not in frame encoding; no temporal model of events.
+\field{Relation to Fast-ATS} Shares the aim of spending a fixed budget where it matters, but the budget it saves (tokens) is different from the one Fast-ATS saves (encoder calls), and it has no anomaly signal.
+
+\subsection{VideoMiner (ICCV 2025)}
+\field{Citation} X.~Cao, H.~Guo, J.~Qian, G.~Nan, C.~Wang, Y.~Pan, T.~Hou, X.~Wang and Y.~Gao, ``VideoMiner: Iteratively Grounding Key Frames of Hour-Long Videos via Tree-Based Group Relative Policy Optimization,'' ICCV 2025~\cite{videominer}.
+\field{Problem} Hour-long videos contain too many frames for direct analysis, and a single pass of selection either misses details or wastes budget.
+\field{Method} The video is segmented, the segments are captioned and clustered, and the result is organised as a tree from coarse to fine. A policy trained with tree-based group relative policy optimisation (T-GRPO) decides which nodes to expand, so the search zooms in on promising parts of the video before key frames are chosen.
+\field{Evaluation} Long-video question answering, with improvements over earlier keyframe-selection methods on hour-long videos.
+\field{Strengths} A genuine coarse-to-fine search that adapts to the question; scales to very long videos.
+\field{Limitations} Requires reinforcement-learning training; many captioning calls per video, so the search itself is costly; designed for question answering, not anomalies.
+\field{Relation to Fast-ATS} The clearest prior art for coarse-to-fine frame search, which is why Fast-ATS does not claim that idea as new. Fast-ATS differs in being training-free, using an anomaly score, and reducing rather than adding computation.
+
+\section{Comparative Analysis}
+Table~\ref{tab:cmp} compares the reviewed methods with Fast-ATS-D on four properties.
+\begin{itemize}
+\item \textbf{Selection signal}: what decides which frames are used.
+\item \textbf{Coarse-to-fine search}: whether the method looks roughly first and then closely.
+\item \textbf{Cuts frame-encoding cost}: whether fewer frames go through the expensive encoder or model.
+\item \textbf{Rest of model held fixed}: whether the selector can be swapped into an existing system unchanged, so any gain belongs to the selector.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Comparison of the reviewed methods with Fast-ATS-D.}
+\label{tab:cmp}
+\small
+\begin{tabularx}{\textwidth}{p{2.4cm}YYYY}
+\toprule
+Method & Selection signal & Coarse-to-fine & Cuts encoding cost & Rest of model fixed\\
+\midrule
+Holmes-VAU ATS & Anomaly score of every 16th frame & No: one dense pass & No: $\sim$240 calls per video & Not applicable: full system\\
+SAAF & Anomaly score from a cheap scorer & Yes: costly stage only on high scores & Yes: costly stage skipped elsewhere & No: new zero-shot detector\\
+AKS & Question relevance plus coverage & Partly: recursive splitting & No: every candidate scored & Yes: plug-in\\
+Q-Frame & Question relevance & No: ranks all frames & No: saves tokens, not encoding & Yes: training-free plug-in\\
+VideoMiner & Captions of clustered segments & Yes: learned tree search & No: many captioning calls & No: trained policy\\
+\midrule
+\textbf{\fatsd{}} & Anomaly score with a minimum gap & Yes: stride 48, refine 4 peaks & Yes: 43--46\% fewer calls & Yes: same scorer and MLLM\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Observations}
+\begin{enumerate}
+\item \textbf{The signal splits the field.} Anomaly methods select by an anomaly score; general video-LLM methods select by relevance to a question. Surveillance explanation has no question at selection time, so query-driven selectors cannot be used directly.
+\item \textbf{Coarse-to-fine is established, but usually adds computation.} VideoMiner and AKS search coarse-to-fine to find better frames, not to encode fewer. SAAF is the only reviewed method that uses a cascade to save cost.
+\item \textbf{Coverage is a recognised need.} AKS's coverage term and Fast-ATS-D's minimum gap both stop the budget from collapsing onto one region; ATS's density sampling does not enforce this.
+\item \textbf{Temporal scorers complicate sparse scoring.} None of the reviewed methods has to re-score a subset of frames with a temporal model. In Fast-ATS, scoring refined frames apart from their context loses 0.7--0.9 AUROC/AP; joint re-scoring recovers it.
+\item \textbf{Frame evidence is rarely measured.} The reviewed papers evaluate the final detection score or answer accuracy. Whether the selected frames actually contain the event is not reported by any of them.
+\end{enumerate}
+
+\section{Research Gap and Positioning of Fast-ATS}
+The review identifies a gap at the intersection of the two families: a training-free selector that uses the anomaly score of an existing explanation system, reduces the number of frames that must be encoded, keeps the selection spread across events, and is evaluated on whether its frames contain the anomaly. Fast-ATS and Fast-ATS-D address this gap:
+\begin{itemize}
+\item \textbf{Method.} A stride-48 coarse scan, refinement at stride 16 around up to four anomaly-score peaks, and joint re-scoring of all encoded frames (Fast-ATS); greedy selection with a minimum gap of $N/(2K)$ frames (Fast-ATS-D).
+\item \textbf{Results.} Detection equal to dense ATS (86.76 vs.\ 86.63 AUROC on UCF-Crime; 86.85 vs.\ 86.90 AP on held-out XD-Violence) with 46\% and 43\% fewer encoder calls; 4--9 points more selected frames inside ground-truth anomalies than ATS at every budget on both datasets; explanation accuracy equal to ATS at about half the cost.
+\item \textbf{Evaluation.} Exact replay on cached features, so every sampler shares one scorer and one feature cache, with paired bootstrap confidence intervals.
+\end{itemize}
+The comparisons a reviewer would still expect are AKS and a SAAF-style cascade run inside the same replay benchmark, which is planned future work together with an evidence feedback loop that lets the model request more frames when its explanation is not supported.
+
+\section{Conclusion}
+Among CVPR, ICCV and WACV papers, no reviewed method does what Fast-ATS does, but each of its ideas has a neighbour. Holmes-VAU provides the setting and the anomaly signal, SAAF the cheap-then-costly principle, AKS the coverage objective, and VideoMiner the coarse-to-fine search. The contribution of this thesis is to combine these in a training-free sampler for an existing explanation model, to make coarse-to-fine scoring work with a temporal anomaly scorer, and to measure the evidence in the selected frames directly.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

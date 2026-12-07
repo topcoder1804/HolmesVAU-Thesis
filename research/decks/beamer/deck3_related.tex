@@ -1,0 +1,142 @@
+\documentclass[10pt,t]{beamer}
+\usepackage{bhutheme}
+\title[Related work]{Closest Related Work}
+\subtitle{Frame selection in CVPR, ICCV and WACV papers}
+\author[Yashwanth P]{\textbf{Yashwanth P} (22084025)\\[2pt]{\small Supervisor: Dr.\ Amrita Chaturvedi}}
+\institute[IIT (BHU)]{Department of Computer Science and Engineering\\IIT (BHU) Varanasi}
+\date[]{\small Code and results: \href{https://github.com/topcoder1804/HolmesVAU-Thesis}{\textcolor{bhu}{\texttt{github.com/topcoder1804/HolmesVAU-Thesis}}}}
+
+\begin{document}
+
+% 1 -------------------------------------------------------------------
+\begin{frame}[c]
+\titlepage
+\note{This short deck places Fast-ATS among the closest published work. I restricted it to five papers from CVPR, ICCV and WACV that decide which frames a model sees, either to find anomalies or to answer questions about long videos.}
+\end{frame}
+
+% 2 -------------------------------------------------------------------
+\begin{frame}{Two Families of Related Work}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{1. Anomaly models that select frames}
+\textbf{Goal:} detect or explain anomalies at lower cost.\\[3pt]
+Spend the costly step only on frames that look abnormal.\\[3pt]
+\textit{Holmes-VAU} (CVPR 2025)\\
+\textit{SAAF} (WACV 2027)
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{2. Keyframe selection for video LLMs}
+\textbf{Goal:} better long-video question answering.\\[3pt]
+Find the few frames that answer a question.\\[3pt]
+\textit{AKS} (CVPR 2025)\\
+\textit{Q-Frame} (ICCV 2025)\\
+\textit{VideoMiner} (ICCV 2025)
+\end{block}
+\end{column}
+\end{columns}
+\vspace{5mm}
+\textbf{Fast-ATS sits between them:} an anomaly-aware sampler, made cheaper with the coarse-to-fine search known from keyframe selection.
+\note{The closest work falls into two families with different goals. The first is anomaly models that choose frames, so the costly step runs only where something looks abnormal: Holmes-VAU, my baseline, and SAAF. The second is keyframe selection for video language models, which picks the few frames that answer a question: AKS, Q-Frame and VideoMiner. Fast-ATS sits between them: it is an anomaly-aware sampler, made cheaper with a coarse-to-fine search that is known from keyframe selection.}
+\end{frame}
+
+% 3 -------------------------------------------------------------------
+\begin{frame}{Anomaly Models That Select Frames}
+\relax
+{\small
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}YYY@{}}
+\toprule
+\textbf{Paper} & \textbf{Method} & \textbf{Reported results} & \textbf{Gap Fast-ATS addresses}\\
+\midrule
+\textbf{Holmes-VAU}\newline {\scriptsize Zhang et al., CVPR 2025} & Score every 16th frame with UR-DMU; density-sample 12 frames for an MLLM & UCF-Crime AUC 88.96; XD-Violence AP 87.68 & Encodes every 16th frame before choosing; frames bunch on one burst. \textit{Our baseline.}\\
+\addlinespace
+\textbf{SAAF}\newline {\scriptsize Dawoud \& Khan, WACV 2027} & Cheap frame scoring first; costly temporal analysis only on high-scoring frames & Zero-shot detection; efficiency gains claimed & Detection only, a different model; no explanations or frame-evidence test\\
+\bottomrule
+\end{tabularx}}
+\vspace{5mm}
+\begin{block}{Takeaway}
+Cheap-then-costly works for detection (SAAF). Fast-ATS brings it \textbf{inside} Holmes-VAU's sampler, with the explainer held fixed.
+\end{block}
+{\scriptsize\soft{Results as each paper reports them. SAAF's WACV 2027 acceptance is from its arXiv record.}}
+\note{Holmes-VAU scores every 16th frame with the UR-DMU scorer and density-samples 12 frames for its language model. It reports 88.96 AUC on UCF-Crime and 87.68 AP on XD-Violence. Its weakness for my purpose is that it encodes every 16th frame before choosing, and its frames bunch on one burst. SAAF, at WACV 2027, scores frames cheaply first and runs the costly temporal analysis only on high-scoring frames. That is the same broad cascade idea as my coarse pass, but SAAF is a new zero-shot detector, so it neither explains nor tests whether its frames contain the anomaly. Fast-ATS brings the cheap-then-costly idea inside Holmes-VAU's sampler, with the explainer unchanged.}
+\end{frame}
+
+% 4 -------------------------------------------------------------------
+\begin{frame}{Keyframe Selection for Video LLMs}
+\relax
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}YYY@{}}
+\toprule
+\textbf{Paper} & \textbf{Method} & \textbf{Reported results} & \textbf{Gap Fast-ATS addresses}\\
+\midrule
+\textbf{AKS}\newline {\scriptsize Tang et al., CVPR 2025} & Maximise question relevance plus coverage; split the video recursively & Gains on LongVideoBench and Video-MME & Needs a question; scores every candidate; no anomaly notion\\
+\addlinespace
+\textbf{Q-Frame}\newline {\scriptsize Zhang et al., ICCV 2025} & Rank frames by text--image match; more resolution for relevant frames & Gains on MLVU and Video-MME; training-free & Query-driven; every frame still scored\\
+\addlinespace
+\textbf{VideoMiner}\newline {\scriptsize Cao et al., ICCV 2025} & Coarse-to-fine tree of captioned segments; learned policy (T-GRPO) expands it & Better hour-long video QA & Needs RL training and many captioning calls\\
+\bottomrule
+\end{tabularx}}
+\vspace{2mm}
+\begin{block}{Prior art}
+Coverage (AKS) and coarse-to-fine search (VideoMiner) are established. Fast-ATS cites both and applies them to an \textbf{anomaly scorer}.
+\end{block}
+\note{The second family is keyframe selection for long-video question answering. AKS balances relevance to the question against coverage of the video. Q-Frame ranks frames by how well they match the question and spends resolution on the relevant ones. VideoMiner builds a coarse-to-fine tree of captioned segments and learns where to expand it. These are the reason I do not claim coarse-to-fine search or coverage as new: I cite them as prior art. What they lack is an anomaly scorer: they need a question, and AKS and Q-Frame still score every frame, so they do not cut encoding cost.}
+\end{frame}
+
+% 5 -------------------------------------------------------------------
+\begin{frame}{Side-by-Side Comparison}
+\relax
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}YYYY@{}}
+\toprule
+\textbf{Method} & \textbf{Selection signal} & \textbf{Coarse-to-fine} & \textbf{Cuts encoding cost} & \textbf{Rest of model fixed}\\
+\midrule
+Holmes-VAU ATS & Anomaly score, every 16th frame & \no: one dense pass & \no: $\sim$240 calls/video & \soft{n/a: full system}\\
+SAAF & Anomaly score, cheap scorer & \yes: costly stage on peaks & \yes: costly stage skipped & \no: new detector\\
+AKS & Question relevance + coverage & \partly: recursive split & \no: all candidates scored & \yes: plug-in\\
+Q-Frame & Question relevance & \no: ranks all frames & \no: saves tokens only & \yes: training-free\\
+VideoMiner & Segment captions & \yes: learned tree & \no: many caption calls & \no: trained policy\\
+\midrule
+\rowcolor{bhulight}\ours{Fast-ATS-D} & Anomaly score + minimum gap & \yes: stride 48, refine 4 peaks & \yes: 43--46\% fewer calls & \yes: same scorer and MLLM\\
+\bottomrule
+\end{tabularx}}
+\vspace{5mm}
+\begin{itemize}\small
+\item \textbf{Selection signal:} what decides which frames are used.
+\item \textbf{Rest of model fixed:} any gain comes from the selector alone.
+\item Fast-ATS-D is the only row with all four properties.
+\end{itemize}
+\note{This table compares the five papers on four questions. First, what signal decides which frames are used: an anomaly score for Holmes-VAU, SAAF and Fast-ATS, but question relevance or captions for the keyframe methods. Second, whether the method looks roughly first and then closely: SAAF and VideoMiner do, and AKS partly does. Third, whether it actually sends fewer frames through the expensive encoder: only SAAF and Fast-ATS do, while AKS and Q-Frame still score every frame. Fourth, whether the rest of the model is held fixed, so any gain belongs to the selector: true for the keyframe plug-ins and for Fast-ATS, which keeps the Holmes-VAU scorer and language model unchanged. Fast-ATS-D is the only row with all four.}
+\end{frame}
+
+% 6 -------------------------------------------------------------------
+\begin{frame}{Contributions of This Thesis}
+\begin{enumerate}
+\item \textbf{Coarse-to-fine inside an anomaly sampler.} Refined frames are re-scored jointly with their context; scoring them apart loses 0.8--0.9 AUC/AP.
+\item \textbf{Minimum-gap selection at no extra cost.} 4--9 points more selected frames inside the anomaly than ATS, on both datasets.
+\item \textbf{The sampler measured on its own.} Exact replay on cached features, frames checked against ground truth, bootstrap intervals, held-out XD-Violence.
+\end{enumerate}
+\vspace{5mm}
+\begin{block}{Still missing}
+A head-to-head with AKS and a SAAF-style cascade in the same replay benchmark.
+\end{block}
+\note{So what does this thesis add? First, coarse-to-fine search inside an anomaly sampler. This is not a direct transfer, because the scorer is temporal: refined frames must be re-scored jointly with their context, and scoring them apart loses about 0.8 to 0.9 points of AUC or AP. Second, the minimum-gap selection rule, which costs nothing extra and puts 4 to 9 points more of the selected frames inside the anomaly on both datasets. Third, an evaluation of the sampler on its own: exact replay, frames checked against ground truth, bootstrap intervals and a held-out dataset. What is still missing is a head-to-head run of AKS and a SAAF-style cascade in the same benchmark.}
+\end{frame}
+
+% 7 -------------------------------------------------------------------
+\begin{frame}{Summary}
+\begin{itemize}
+\item \textbf{Closest in goal: SAAF.} Cheap scoring first, costly analysis only where it matters; but zero-shot detection with a different model.
+\item \textbf{Closest in structure: VideoMiner and AKS.} Coarse-to-fine search and coverage; but for questions, not anomalies.
+\item \textbf{Fast-ATS-D:} the combination is new, and its prior art is cited.
+\end{itemize}
+\vspace{5mm}
+\begin{block}{Next}
+Add AKS and a SAAF-style cascade to the replay benchmark; then the evidence feedback loop.
+\end{block}
+\note{To sum up. Closest in goal is SAAF: cheap scoring first and costly analysis only where it matters, but for zero-shot detection with a different model. Closest in structure are VideoMiner and AKS: coarse-to-fine search and coverage, but for questions rather than anomalies. The combination in Fast-ATS-D is new, and the ideas it borrows are cited. The next step is to add AKS and a SAAF-style cascade to the replay benchmark, and then the evidence feedback loop. Thank you.}
+\end{frame}
+
+\end{document}

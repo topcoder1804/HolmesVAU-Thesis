@@ -1,0 +1,12 @@
+<section id="famA">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 1 · Anomaly models that choose frames</p><p class="mono small soft">2 papers · results as each paper reports them</p></div>
+<h2>Spend the costly step only where the anomaly is</h2>
+<table class="papers lit">
+<tr><th style="width:20%">Paper &amp; authors</th><th style="width:10%">Venue</th><th style="width:25%">Main method</th><th style="width:20%">Results reported</th><th style="width:25%">Gap that Fast-ATS addresses</th></tr>
+<tr class="ours"><td><b>Holmes-VAU</b><br>H. Zhang et al.</td><td>CVPR 2025</td><td>Score every 16th frame with UR-DMU; density-sample 12 frames for an instruction-tuned MLLM.</td><td>UCF-Crime AUROC 88.96%; XD-Violence AP 87.68%.</td><td>Encodes every 16th frame before choosing; frames bunch on one burst. <i>Our baseline.</i></td></tr>
+<tr><td><b>SAAF: Signal-Aware Adaptive Fusion</b><br>K. W. Dawoud, M. H. Khan</td><td>WACV 2027</td><td>Cheap frame scoring first; costly temporal analysis only on high-scoring frames; scores propagated to every frame.</td><td>Zero-shot detection; efficiency gains claimed (not checked here).</td><td>Cascade idea is shared; detection only, different model, no explanations or frame-evidence test.</td></tr>
+</table>
+<div class="implication in" style="--i:0;"><p class="tag">TAKEAWAY</p><p>Cheap-then-costly works for detection (SAAF). Fast-ATS brings it inside Holmes-VAU’s sampler, with the explainer held fixed.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-03  ANOMALY MODELS</span><span>03 / 07</span></div>
+<aside>Two anomaly papers at these venues decide where to spend computation. Holmes-VAU, at CVPR 2025, is my baseline: it encodes every sixteenth frame and samples twelve by anomaly-score density. SAAF, accepted at WACV 2027, is a cheap-then-costly cascade for zero-shot detection, the same broad idea as my coarse pass. But SAAF changes the whole model and only detects; it does not choose frames for an explanation model or check whether those frames contain the anomaly.</aside>
+</section>

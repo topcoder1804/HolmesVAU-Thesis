@@ -1,0 +1,34 @@
+% chapters/ch0.tex
+\chapter{Introduction}\label{Introduction}
+
+The rapid expansion of digital platforms has led to social networks that span multiple interaction environments, where users engage, communicate, and form relationships in more than one online space. These networks do not exist as isolated structures; instead, they form \emph{multilayer systems} in which each layer corresponds to a distinct platform, relationship type, or interaction pattern. In such settings, understanding how connections form across layers is essential for analysing user behaviour and the evolution of social ecosystems. Link prediction becomes significantly more challenging when information is distributed unevenly across multiple layers. % :contentReference[oaicite:1]{index=1}
+
+Traditional approaches for predicting links—such as common neighbours, Katz similarity, FriendLink, and other path-based or similarity-based metrics—provide useful insights but remain tied to fixed formulas and assumptions. As shown in the referenced studies, methods based on Katz extensions, random-walk variants, and boosting ensembles can capture certain structural patterns but fall short when interlayer relationships become complex, asymmetric, or noisy. Since users often behave differently across platforms, a single handcrafted metric cannot reliably infer how information from one layer should influence another.
+
+To address these limitations, this work investigates a learning-based approach for multilayer link prediction, aiming to move beyond static similarity functions. By using graph neural networks capable of learning representations from raw multilayer structure, we seek to build models that can adapt to diverse patterns of interaction. Our proposed framework, \textbf{LAMP-GNN} (Layer-Adaptive Message Passing with Learnable Interaction Matrices), uses per-layer GNN encoders and learnable cross-layer transformation matrices to model how information flows between layers, rather than enforcing any manually defined rule. This provides a flexible foundation for predicting missing or future links in systems where structural signals vary from layer to layer.
+
+The broader goal of this chapter is to introduce the context in which our methodology operates and highlight why a learning-driven, layer-aware approach is essential for modern multilayer networks.
+
+\section{Motivation}
+
+The motivation behind this work arises from the limitations observed in widely used link prediction techniques and the growing need for models that can adapt to the complexities of multilayer networks. Link prediction benefits from incorporating information across layers, but classical methods often struggle with this requirement because they rely on fixed formulas or manually assigned weights (see the project slides for a concise survey). % :contentReference[oaicite:2]{index=2}
+
+Methods based on Katz similarity or its multilayer variants count paths between nodes but cannot adjust dynamically to varying interlayer influences. Random-walk-based techniques, including semi-local and Lévy-flight extensions, provide finer exploration strategies but remain sensitive to sparsity, noise, and irregular cross-platform behaviour. Boosting-based classifiers and meta-path techniques, while powerful, depend heavily on feature engineering and lack an end-to-end mechanism to learn layer-specific interactions. These drawbacks highlight a broader challenge: multilayer networks require models that can understand \emph{how much} and \emph{in what form} each layer contributes to the formation of new links.
+
+In fast-evolving social platforms, users may present different identities, interests, or activity levels across layers, making it necessary for models to learn representations that reflect these nuanced behaviours. This is precisely where a GNN-based strategy becomes promising. By letting the model learn interlayer transformations and selectively control information flow using gating mechanisms, we aim to construct a predictive system that matches the dynamic and heterogeneous nature of multilayer social environments.
+
+\section{Objectives}\label{sec1.3}
+
+The objectives of this project are shaped around developing and evaluating a robust framework for link prediction in multilayer networks. The key goals are:
+
+\begin{enumerate}
+  \item \textbf{Analyse multilayer social network structure.} Study how users interact across multiple platforms and examine how structural signals differ from layer to layer, including intralayer connections, interlayer alignments, and variation in activity patterns.
+  \item \textbf{Evaluate limitations of existing link prediction methods.} Reproduce and analyze the shortcomings of similarity-based, path-based, and random-walk approaches, especially under sparsity, noise, and asymmetric cross-layer influence.
+  \item \textbf{Develop a layer-adaptive GNN framework (LAMP-GNN).} Design and implement a model that includes per-layer GNN encoders, learnable interaction matrices \(R_{ab}\) for interlayer translation, gating functions \(g_{ab}\) to control cross-layer messages, and a fusion mechanism to combine signals effectively.
+  \item \textbf{Build an end-to-end link prediction head.} Integrate an MLP-based scorer that uses fused multilayer embeddings to predict missing or future links by learning structural dependencies directly from data.
+  \item \textbf{Perform experiments and ablation studies.} Evaluate the proposed framework on standard multilayer benchmarks (e.g., Twitter–Foursquare, RATTUS), compare with classical baselines, and quantify the effect of interaction matrices, gating, and encoder variations.
+  \item \textbf{Explore generalization and scalability.} Test the model across diverse multilayer networks and investigate strategies for scaling (e.g., low-rank \(R_{ab}\), parameter sharing) and for improving robustness to noisy layers.
+\end{enumerate}
+
+% End of chapter
+\bigskip

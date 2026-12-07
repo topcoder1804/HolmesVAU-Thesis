@@ -1,0 +1,11 @@
+<section id="xvau-2">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 4 · Explainable VAU</p><p class="mono small soft">Paper 3 of 3 · results keep each paper’s protocol</p></div>
+<h2>Say what happened, when, and why</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>VADER: Towards Causal Video Anomaly Understanding with Relation-Aware Large Language Models</b></td><td>Y. Cheng et al.</td><td>WACV 2026</td><td>Combine anomaly scoring, context-aware keyframes and object relations to describe event causes.</td><td>Anomaly scorer, context-aware sampler, contrastive relation encoder, LLM.</td><td>CUVA MMEval: description 78.89; causes 66.30; effects 63.26 (paper setting).</td><td>The authors note dependence on upstream modules and bias toward high-motion or object-centric events.</td></tr>
+</table>
+<div class="implication"><p class="tag">RESEARCH IMPLICATION</p><p>All three agree that the quality of an explanation is capped by the evidence the model is shown.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-11  EXPLAINABLE VIDEO ANOMALY UNDERSTANDING</span><span>11 / 21</span></div>
+<aside>The fourth family is where my thesis sits. CUVA defined the what, why and how task. Holmes-VAU is the first to do it for long videos at clip, event and video level while detecting competitively. VADER adds object relations for causal explanations. Every one of these depends on which frames reach the language model, which is the gap I work on.</aside>
+</section>

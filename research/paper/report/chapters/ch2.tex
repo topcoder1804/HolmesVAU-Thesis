@@ -1,0 +1,39 @@
+\chapter{Related Work}
+\label{ch:related}
+
+\section{Weakly Supervised Anomaly Detection}
+Early unsupervised methods learn the regularity of normal motion, for example with convolutional autoencoders, and flag frames that deviate from it~\cite{hasan2016}. Sultani et al.~\cite{sultani2018} introduced UCF-Crime and framed anomaly detection as multiple-instance learning: each training video carries only a video-level label, and a ranking loss pushes the highest-scoring segment of an anomalous video above every segment of a normal one. Zhong et al.~\cite{zhong2019} treat the weak labels as noisy snippet labels and clean them with a graph convolutional network. RTFM~\cite{rtfm} learns from the magnitude of temporal features, which separates abnormal snippets more robustly. UR-DMU~\cite{urdmu} stores normal and abnormal patterns in two memory banks and models uncertainty to suppress noisy normal frames; it is the frame scorer used inside Holmes-VAU's sampler. VadCLIP~\cite{vadclip} adapts a vision-language model (CLIP) to the same weakly supervised task. XD-Violence~\cite{wu2020xd} extends the setting to a larger, multi-source dataset with audio.
+
+\section{Explainable Anomaly Understanding}
+LAVAD~\cite{lavad} detects anomalies without training by captioning frames and asking an LLM to score them. VERA~\cite{vera} learns verbal guidance questions for a frozen vision-language model. Holmes-VAD~\cite{holmesvad} fine-tunes an MLLM on instruction data about anomalies, and Holmes-VAU~\cite{holmesvau} extends it to long videos with the HIVAU-70k hierarchical instruction dataset and the anomaly-focused temporal sampler studied here.
+
+Recent preprints question the anomaly-score sampler for explanation. A learned Q-Former sampler improves generation on HIVAU-70k~\cite{tes}, and anomaly-score peaks can seed iterative observation by a frozen VLM~\cite{agobs}. Neither targets the encoder cost of selection, which is the focus of this project.
+
+\section{Efficient Anomaly Detection with Large Models}
+MoG-VLM~\cite{mogvlm} uses motion cues to decide where to spend dense VLM reasoning. SAAF~\cite{saaf} runs a cheap frame-level scorer before costly analysis and fuses the two signals. QVAD~\cite{qvad} replaces large models with prompt-refined small ones in a question-centred agent. These methods change the model pipeline. In contrast, this project keeps the Holmes-VAU scorer and MLLM fixed and reduces only the encoder calls that the sampler itself needs, so the gain can be attributed to frame selection alone.
+
+\section{Keyframe Selection for Video LLMs}
+General video question answering faces the same problem of choosing a few frames from a long video. Adaptive keyframe sampling (AKS)~\cite{aks} balances relevance to the prompt against temporal coverage. Q-Frame~\cite{qframe} selects frames by their similarity to the question and adapts their resolution. VideoMiner~\cite{videominer} builds a tree over the video and learns to descend it. FOCUS~\cite{focus} treats coarse-to-fine keyframe search as a bandit problem.
+
+Coarse-to-fine search is therefore an established idea. The contribution here is its use inside an anomaly-score sampler, joint re-scoring for a temporal scorer, the minimum-gap selection rule, and an evaluation with an evidence measure tied to ground-truth anomaly intervals on two datasets.
+
+\section{Summary}
+Table~\ref{tab:related} positions this work against the closest related methods.
+
+\begin{table}[!htbp]
+\centering
+\caption{Positioning of this work against the closest related methods.}
+\label{tab:related}
+\small
+\begin{tabular}{p{3.2cm}p{4.2cm}p{5.2cm}}
+\toprule
+Method & What it changes & Difference from this work\\
+\midrule
+Holmes-VAU~\cite{holmesvau} & MLLM + dense ATS sampler & Baseline; dense encoding of every 16th frame\\
+TES~\cite{tes} & Learned frame selector & Targets quality, not encoder cost; needs training\\
+MoG-VLM~\cite{mogvlm}, SAAF~\cite{saaf} & Cheap gating before a VLM & Change the pipeline; different models\\
+FOCUS~\cite{focus}, AKS~\cite{aks} & Coarse-to-fine / adaptive keyframes & Generic video QA; no anomaly scorer or anomaly evidence metric\\
+\textbf{\fats{} / \fatsd{}} & Coarse-to-fine anomaly sampler with min-gap selection & Training-free, same scorer and MLLM, exact replay on two datasets\\
+\bottomrule
+\end{tabular}
+\end{table}

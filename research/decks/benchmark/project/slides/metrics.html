@@ -1,0 +1,12 @@
+<section id="metrics">
+<p class="eyebrow">Protocol · what is measured</p>
+<h2>Four questions, four metrics</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+<div class="card in" style="--i:0; padding:24px 28px; gap:10px;"><p class="k">DETECTION · DOES IT FIND ANOMALOUS FRAMES?</p><p class="formula" style="font-size:28px; padding:12px 20px;">AUROC (UCF) · AP (XD), frame level</p><p>Scores at scored frames are interpolated to every frame and compared with the official labels, as in the Holmes-VAU paper.</p></div>
+<div class="card in" style="--i:1; padding:24px 28px; gap:10px;"><p class="k">EVIDENCE · DO THE 12 FRAMES CONTAIN IT?</p><p class="formula" style="font-size:28px; padding:12px 20px;">EventHit = (1/|E|) Σ<sub>e</sub> 1[ ∃ f ∈ S : f ∈ e ]</p><p>Share of ground-truth anomaly events with at least one selected frame inside. Also: any-hit and in-anomaly precision.</p></div>
+<div class="card in" style="--i:2; padding:24px 28px; gap:10px;"><p class="k">COST · HOW MUCH WORK?</p><p class="formula" style="font-size:28px; padding:12px 20px;">encoder calls / video → seconds on T4</p><p>Frames passed through InternViT before the LLM runs; seconds from measured decode + encode time per frame.</p></div>
+<div class="card in" style="--i:3; padding:24px 28px; gap:10px;"><p class="k">EXPLANATION · IS THE TEXT RIGHT?  <span class="mono" style="font-size:20px; color:#1F7A99; border:2px solid #1F7A99; border-radius:4px; padding:1px 8px; margin-left:6px;">DONE</span></p><p class="formula" style="font-size:28px; padding:12px 20px;">judgement · category · BLEU · METEOR · ROUGE-L · CIDEr</p><p>HolmesVAU-2B answers the HIVAU-70k video-level questions from each sampler’s frames.</p></div>
+</div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-11  METRICS</span><span>11 / 22</span></div>
+<aside>I measure four things. Detection: frame-level AUROC on UCF-Crime and average precision on XD-Violence, the same metrics the paper reports. Evidence: the fraction of ground-truth anomaly events that have at least one of the 12 selected frames inside them. This is the measurement the paper never reports, and it is the one that matters for grounding. Cost: number of encoder calls per video, converted to seconds. And explanation quality, scored against the reference answers in HIVAU-70k.</aside>
+</section>

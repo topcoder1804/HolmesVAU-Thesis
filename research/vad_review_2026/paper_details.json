@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "authors": "W. Liu et al.",
+    "objective": "Detect unusual events without collecting anomaly examples by learning to predict the next normal frame.",
+    "detail": "A U-Net-like generator predicts the next RGB frame from preceding frames. Appearance and optical-flow constraints encourage sharp and dynamically plausible predictions; an adversarial discriminator sharpens the output. At test time, low prediction quality indicates a departure from learned normal video dynamics. The method is scene dependent and produces a score rather than an incident account.",
+    "model": "Predicted frame: x̂(t+1) = G(x(t−T+1), …, x(t)); anomaly score rises as PSNR(x̂, x) falls.",
+    "model_note": "Conceptual form of the paper's prediction and PSNR scoring rule.",
+    "result": "Reported frame AUROC: UCSD Ped2 95.4%, Avenue 85.1%, ShanghaiTech 72.8% (also reproduced in HF2-VAD's comparison table).",
+    "slide_model": "U-Net-like future-frame generator; appearance, flow and adversarial losses.",
+    "slide_result": "Frame AUROC: Ped2 95.4%; Avenue 85.1%; ShanghaiTech 72.8%. AUROC = ∫ TPR dFPR."
+  },
+  {
+    "id": 2,
+    "authors": "D. Gong et al.",
+    "objective": "Prevent an autoencoder from simply reconstructing anomalies by restricting reconstruction to learned normal prototypes.",
+    "detail": "An encoder maps an input into a latent query. Attention retrieves a sparse combination from a memory bank learned on normal data, and a decoder reconstructs the image or video feature from this memory-supported code. High reconstruction error is the anomaly signal. The key design is the memory bottleneck, which reduces the identity-mapping shortcut of ordinary autoencoders.",
+    "model": "Memory read: m̂ = Σᵢ aᵢmᵢ; anomaly score ≈ ∥x − D(m̂)∥.",
+    "model_note": "Compact representation of the memory read and residual used in the paper.",
+    "result": "Reported frame AUROC: UCSD Ped2 94.1%, Avenue 83.3%, ShanghaiTech 71.2% (HF2-VAD comparison table).",
+    "slide_model": "Encoder, sparse normal-prototype memory, decoder; residual score.",
+    "slide_result": "Frame AUROC: Ped2 94.1%; Avenue 83.3%; ShanghaiTech 71.2%. AUROC = ∫ TPR dFPR."
+  },
+  {
+    "id": 3,
+    "authors": "Z. Liu et al.",
+    "objective": "Improve normality-based VAD by modeling both motion and appearance instead of relying on either alone.",
+    "detail": "The first branch reconstructs optical flow using a multilevel memory-augmented autoencoder with skip connections, encouraging normal-motion prototypes. The second branch uses reconstructed flow to condition a variational predictor of the next frame. Flow reconstruction and frame prediction errors are fused to score abnormal frames. The two branches help when a visual change is weak in one modality but clear in the other.",
+    "model": "Score(t) ≈ α·flow reconstruction error + β·future-frame prediction error.",
+    "model_note": "Schematic fusion; consult the paper for the exact normalized score.",
+    "result": "The paper reports frame AUROC of 99.3% on UCSD Ped2, 91.1% on Avenue, and 76.2% on ShanghaiTech.",
+    "slide_model": "Memory-augmented flow AE plus flow-guided conditional VAE for next frame.",
+    "slide_result": "Frame AUROC: Ped2 99.3%; Avenue 91.1%; ShanghaiTech 76.2%."
+  },
+  {
+    "id": 4,
+    "authors": "W. Sultani et al.",
+    "objective": "Learn to locate real surveillance anomalies using only video-level normal/abnormal labels.",
+    "detail": "Each video is a bag of temporal segments. A feature encoder and score network give each segment an anomaly score. Multiple-instance learning ranks the highest-scoring segment in an anomalous video above the highest-scoring segment in a normal video; sparsity and temporal smoothness regularize scores. The paper also introduced UCF-Crime, a large real-world surveillance benchmark with 13 anomaly categories.",
+    "model": "MIL ranking: max(0, 1 − maxᵢ s(aᵢ) + maxⱼ s(nⱼ)) + λ·sparsity + γ·smoothness.",
+    "model_note": "Abbreviated form of the ranking objective; the paper defines the full loss.",
+    "result": "UCF-Crime frame AUROC 75.41%; the paper also reports a 1.9% false-alarm rate on normal test videos at its stated threshold. UCF-Crime contains 1,900 videos and about 128 hours.",
+    "slide_model": "C3D segment features; MIL ranking with sparsity and temporal smoothness.",
+    "slide_result": "UCF-Crime frame AUROC 75.41%; normal-video false alarms 1.9% at stated threshold."
+  },
+  {
+    "id": 5,
+    "authors": "Y. Tian et al.",
+    "objective": "Use reliable feature magnitude to identify anomalous segments under coarse video-level labels.",
+    "detail": "An I3D backbone extracts segment features. A temporal network aggregates local and long-range context, then robust temporal feature magnitude learning selects top-k feature magnitudes from positive and negative bags. The objective pushes magnitudes of likely anomalous segments above normal ones, while the scoring branch learns frame-level predictions. This mitigates noisy pseudo-positive segments in standard MIL.",
+    "model": "Top-k margin: L ≈ max(0, m − mean(topk ∥f⁺∥) + mean(topk ∥f⁻∥)).",
+    "model_note": "Schematic of the feature-magnitude separation objective.",
+    "result": "Reported frame AUROC 84.30% on UCF-Crime and AP 77.81% on XD-Violence (Holmes-VAU comparison table).",
+    "slide_model": "I3D features; multiscale temporal network; top-k magnitude ranking.",
+    "slide_result": "UCF-Crime frame AUROC 84.30%; XD-Violence frame AP 77.81%."
+  },
+  {
+    "id": 6,
+    "authors": "H. Zhou et al.",
+    "objective": "Reduce confusion between normal and abnormal segments in weakly supervised VAD.",
+    "detail": "Dual memory units store normal and abnormal prototypes. An uncertainty regulation component discourages ambiguous normal features from contaminating the abnormal representation. Temporal features read from both memory banks, and the classifier combines the contrast with video-level supervision. The method directly improves discriminative scoring but does not produce natural-language event evidence.",
+    "model": "Memory contrast (sketch): sₜ = σ(g(fₜ, M abnormal, M normal, uncertaintyₜ)).",
+    "model_note": "Architecture shorthand rather than a verbatim paper equation.",
+    "result": "Holmes-VAU's common benchmark table lists UR-DMU at 86.97% UCF-Crime frame AUROC and 81.66% XD-Violence frame AP.",
+    "slide_model": "Normal/abnormal memory units with uncertainty regulation and segment classifier.",
+    "slide_result": "UCF-Crime AUROC 86.97%; XD-Violence AP 81.66%."
+  },
+  {
+    "id": 7,
+    "authors": "G. D'Amicantonio et al.",
+    "objective": "Recover more precise anomaly evidence from weak video labels by specializing temporal experts.",
+    "detail": "Gaussian temporal splatters create smooth temporal guidance from coarse labels and model predictions. A mixture of experts specializes on anomaly patterns, while a gating mechanism combines expert scores for each segment. The method improves ranking in difficult temporal regions but assumes training anomaly classes and adds inference cost.",
+    "model": "Expert fusion (sketch): sₜ = Σₑ gateₑ(fₜ)·expertₑ(fₜ).",
+    "model_note": "Schematic mixture-of-experts relation.",
+    "result": "Reported UCF-Crime frame AUROC 91.58%. The supplementary reports roughly 9.57 frames/s for the evaluated GS-MoE configuration versus 110.09 frames/s for UR-DMU; hardware and feature settings govern runtime comparisons.",
+    "slide_model": "Gaussian temporal guidance, anomaly-specialist experts, learned gate.",
+    "slide_result": "UCF-Crime frame AUROC 91.58%; supplementary inference 9.57 FPS in its setup."
+  },
+  {
+    "id": 8,
+    "authors": "A. Acharya et al.",
+    "objective": "Find anomalous segments that a weakly supervised model gives deceptively low scores.",
+    "detail": "The method explores segments using prediction uncertainty and temporal diversity, then clusters temporal evidence so training need not focus only on the current top-scoring instances. Its paper emphasizes recall at operating points with usable false-positive rates, exposing shortcomings of AUROC-only comparison. A supplementary variant fuses an InternVL3 model at test time; that added model must be counted when comparing compute.",
+    "model": "Exploration rule (sketch): select segments with high uncertainty plus temporal diversity under a fixed budget.",
+    "model_note": "The rule summarizes the paper's selection strategy, not its exact loss.",
+    "result": "Supplementary UCF-Crime table: dual exploration with I3D yields 85.63% AUROC and 36.42% AP; adding InternVL3 yields 87.80% AUROC and 38.33% AP. The main contribution includes recall at practical FPR.",
+    "slide_model": "Uncertainty-driven and diverse segment exploration; temporal clustering.",
+    "slide_result": "UCF-Crime: I3D 85.63% AUROC / 36.42% AP; +InternVL3 87.80% / 38.33%."
+  },
+  {
+    "id": 9,
+    "authors": "P. Wu et al.",
+    "objective": "Adapt CLIP to weakly supervised anomaly detection and text-aligned anomaly categories.",
+    "detail": "VadCLIP uses a dual branch: a visual classification branch learns temporal anomaly evidence, while an image-text alignment branch compares video features with anomaly-aware text prompts. Alignment gives category semantics that ordinary score networks lack. Its outputs still depend on the prompt vocabulary and do not independently verify a causal incident narrative.",
+    "model": "Video-text match (sketch): p(c|v) ∝ exp(cos(zᵥ,z text,c)/τ).",
+    "model_note": "Standard normalized similarity sketch for the language-alignment branch.",
+    "result": "The AAAI paper reports UCF-Crime frame AUROC 88.02% and XD-Violence frame AP 84.51%.",
+    "slide_model": "CLIP visual-classification branch plus video-text alignment branch.",
+    "slide_result": "UCF-Crime AUROC 88.02%; XD-Violence AP 84.51%."
+  },
+  {
+    "id": 10,
+    "authors": "P. Wu et al.",
+    "objective": "Detect and name anomalies whose category was absent from training.",
+    "detail": "The method separates class-agnostic anomaly localization from open-vocabulary category classification. Text embeddings represent seen and unseen classes; synthetic unseen anomaly examples improve category transfer. Keeping localization separate reduces the risk that an unseen label receives a low score simply because its text embedding is unfamiliar.",
+    "model": "Two-stage relation (sketch): anomaly score aₜ; category ĉₜ = argmax꜀ sim(zₜ, text(c)).",
+    "model_note": "Architecture shorthand for detection followed by text-aligned categorization.",
+    "result": "In Holmes-VAU's UCF-Crime comparison, OVVAD has 86.40% frame AUROC; its XD-Violence AP is listed as 66.53%. Open-vocabulary class metrics use a distinct protocol and should be compared within that protocol.",
+    "slide_model": "Class-agnostic detector; text-aligned classifier; synthetic unseen classes.",
+    "slide_result": "UCF-Crime AUROC 86.40%; XD-Violence AP 66.53% in Holmes comparison."
+  },
+  {
+    "id": 11,
+    "authors": "F. Li et al.",
+    "objective": "Improve detection and naming of unseen anomaly categories when video and text similarities are ambiguous.",
+    "detail": "Anomize combines visual representations at multiple levels with corresponding language information to reduce detection ambiguity. It also models relations among labels so unseen text embeddings are better positioned relative to known anomaly categories. The result is stronger open-vocabulary detection and categorization under the paper's split protocol.",
+    "model": "Open-vocabulary decision (sketch): sₜ = fusion(multi-level visual evidence, text match, label relations).",
+    "model_note": "High-level architectural relation, not a verbatim paper equation.",
+    "result": "The paper reports stronger open-vocabulary results on UCF-Crime and XD-Violence. Under the protocol reproduced in Alert-CLIP's comparison, UCF-Crime overall AP is 69.31% and overall AUROC is 84.49%. Do not compare these with standard weak-supervision AUROC without aligning splits.",
+    "slide_model": "Multi-level visual and text fusion with relational encoding of labels.",
+    "slide_result": "Open-vocabulary UCF-Crime overall AP 69.31%; AUROC 84.49% (protocol-specific)."
+  },
+  {
+    "id": 12,
+    "authors": "Y. Zhu et al.",
+    "objective": "Make CLIP sensitive to spatially localized and visually subtle video anomalies.",
+    "detail": "Alert-CLIP tunes abnormality-aware latent representations with global video-text alignment, regional feature alignment and hard-negative discrimination. The regional branch draws attention to anomaly locations rather than treating the whole frame as a single semantic unit. Its temporal encoder uses a 2-layer transformer in the supplementary implementation. It remains a detection/alignment method unless its predicted region and description are checked for factual support.",
+    "model": "Training relation: L = Lglobal + λ·Lregion + γ·Lhard-negative.",
+    "model_note": "Abbreviated loss composition from the paper.",
+    "result": "Weakly supervised protocol: UCF-Crime frame AUROC 89.32% and AP 33.57%. Zero-shot protocol: UCF-Crime AUROC 75.75% and XD-Violence AP 55.18%; these are different settings.",
+    "slide_model": "CLIP tuning with global, regional and hard-negative losses; 2-layer temporal transformer.",
+    "slide_result": "Weak UCF-Crime AUROC 89.32% / AP 33.57%; zero-shot UCF AUROC 75.75%."
+  },
+  {
+    "id": 13,
+    "authors": "Z. Dai et al.",
+    "objective": "Train a detector without real VAD anomaly data while preserving semantic understanding of unusual events.",
+    "detail": "LAVIDA generates pseudo anomalies by transforming segmented objects, then trains on those synthetic exposures. A multimodal language model supplies semantic context, a multiscale semantic projector bridges video and language representations, and reverse-attention token compression retains sparse anomalous evidence while limiting computation. The method evaluates frame and pixel detection, not whether generated reasons match source frames.",
+    "model": "Training signal (sketch): pseudo anomaly = transform(segmented object); score = MLLM(project(compressed tokens)).",
+    "model_note": "Pipeline sketch; the paper contains the full module equations.",
+    "result": "The CVPR paper reports zero-shot frame and pixel detection across four benchmarks. Its projector ablation lists 85.28% ShanghaiTech frame AUROC, 82.06% UCF-Crime frame AUROC, 90.62% XD-Violence AP, and 87.68% Ped2 pixel AUROC; use the paper's specific table protocol when citing.",
+    "slide_model": "Object-based pseudo anomaly exposure, MLLM, multiscale projector, reverse-attention token compression.",
+    "slide_result": "Projector ablation: ShanghaiTech frame AUROC 85.28%; UCF 82.06%; XD AP 90.62%; Ped2 pixel AUROC 87.68%."
+  },
+  {
+    "id": 14,
+    "authors": "A. Singh et al.",
+    "objective": "Localize an anomaly and explain which interpretable appearance or motion property departs from scene normality.",
+    "detail": "EVAL learns object-level attributes for appearance and motion from short video volumes. For each spatial region, it keeps exemplars of normal attributes. A test volume is compared with nearby normal exemplars; the largest abnormal attribute differences become the explanation. The model gives feature-level reasons such as unusual speed or direction, with spatial grounding, instead of a free-form causal story.",
+    "model": "Region score (sketch): s(r,t) = distance(attribute(r,t), nearest normal exemplar for r).",
+    "model_note": "Conceptual normal-exemplar distance; the paper specifies attribute models and aggregation.",
+    "result": "EVAL reports region- and track-based detection AUC (RBDC/TBDC), which assess spatial-temporal localization; on Street Scene, the paper reports a TBDC improvement of more than 11 percentage points over its prior comparator. Its frame AUROC is not the primary metric.",
+    "slide_model": "Learned object appearance/motion attributes plus scene-specific normal exemplars.",
+    "slide_result": "Region/track AUC is primary; Street Scene TBDC gain >11 points versus prior comparator."
+  },
+  {
+    "id": 15,
+    "authors": "L. Zanella et al.",
+    "objective": "Use language descriptions to detect unusual events without training a VAD-specific model.",
+    "detail": "A visual captioner describes sampled frames. Similarity-based caption cleaning replaces noisy captions with consistent descriptions from neighboring frames. An LLM summarizes temporal context and estimates anomaly likelihood from the cleaned captions. This gives a readable trace of what the system considered, but any object or action omitted or hallucinated by the captioner can propagate into both score and explanation.",
+    "model": "Caption pipeline (sketch): frames → cleaned captions → temporal summary → anomaly score.",
+    "model_note": "Pipeline figure in words, not a mathematical loss.",
+    "result": "Reported UCF-Crime frame AUROC 80.28% and XD-Violence frame AP 62.01% in Holmes-VAU's common comparison table.",
+    "slide_model": "Frozen captioner, cross-frame caption cleaning, LLM temporal summary and scoring.",
+    "slide_result": "UCF-Crime AUROC 80.28%; XD-Violence AP 62.01%."
+  },
+  {
+    "id": 16,
+    "authors": "H. Du et al.",
+    "objective": "Benchmark whether a system can describe what happened, why it happened and what followed in an anomalous video.",
+    "detail": "CUVA provides human annotations for anomaly events, causes and effects, plus evaluation methods for generated causal explanations. It probes video-language models with prompt baselines and an MMEval measure meant to better reflect human judgments than simple lexical overlap. It supplies a research target for explanation evaluation; it is not itself an anomaly detector.",
+    "model": "Evaluation structure: video → what happened; why it happened; how it affected the scene.",
+    "model_note": "Conceptual benchmark structure; no detector loss is applicable.",
+    "result": "The paper evaluates video-language baselines on its causation tasks and shows a gap between fluent descriptions and causal understanding. Report MMEval or human-rated what/why/how scores, not detection AUROC, when comparing on CUVA.",
+    "slide_model": "Human-labeled what/why/how benchmark with MMEval and prompted VLM baselines.",
+    "slide_result": "Benchmark result: causal-understanding gap; use MMEval and human what/why/how scores (no detector AUROC)."
+  },
+  {
+    "id": 17,
+    "authors": "H. Zhang et al.",
+    "objective": "Provide anomaly scores and explanations at clip, event and whole-video scales for long videos.",
+    "detail": "Holmes-VAU builds HIVAU-70k with hierarchical annotations, then trains an anomaly-focused temporal sampler (ATS) to keep informative frames under a budget. A multimodal LLM initialized from InternVL2-2B receives sampled frames and is instruction tuned with LoRA to produce multi-granularity accounts. Detection and language understanding are both evaluated. The published sampler is one pass, so omitted visual evidence cannot be recovered during the language response.",
+    "model": "ATS (sketch): S = topKₜ relevance(frameₜ | video); answer = MLLM(frames[S], question).",
+    "model_note": "Schematic sampling-to-answer relation; see paper Eq. 2 for the exact ATS threshold.",
+    "result": "The paper reports 88.96% UCF-Crime frame AUROC and 87.68% XD-Violence frame AP. HIVAU-70k contains more than 70,000 hierarchical anomaly annotations; language metrics are reported separately.",
+    "slide_model": "ATS temporal frame selection; InternVL2-2B; LoRA instruction tuning on HIVAU-70k.",
+    "slide_result": "UCF-Crime AUROC 88.96%; XD-Violence AP 87.68%; hierarchical VAU evaluation."
+  },
+  {
+    "id": 18,
+    "authors": "M. Ye, W. Liu and P. He",
+    "objective": "Find effective explainable-VAD prompts without updating the deployed VLM's weights.",
+    "detail": "VERA uses a verbalized-learning loop: a learner VLM answers guiding questions over sampled video segments; an optimizer VLM reads failures and revises those questions. Selected questions are fixed for inference with a frozen VLM. Segment anomaly judgments become frame scores through temporal aggregation and smoothing, while the model can give a sentence explaining its score. This saves task-specific fine tuning but relies on prompt transfer and adequate frame evidence.",
+    "model": "Prompt search (sketch): Q* = argmaxQ validation quality of frozen VLM(video, Q).",
+    "model_note": "Conceptual optimizer objective; the paper performs verbalized question updates rather than gradient optimization.",
+    "result": "The paper reports 86.55% UCF-Crime frame AUROC. Its supplementary also evaluates XD-Violence AP; prompt-transfer results depend on which dataset generated the questions.",
+    "slide_model": "Frozen VLM; learner and optimizer dialogue revises guiding questions; temporal score smoothing.",
+    "slide_result": "UCF-Crime frame AUROC 86.55%; XD-Violence and transfer evaluated separately."
+  },
+  {
+    "id": 19,
+    "authors": "Y. Cheng et al.",
+    "objective": "Ground causal accounts of anomalies in relevant video context and relations between entities.",
+    "detail": "VADER first obtains anomaly scores, then a context-aware event sampler chooses keyframes around the event. A relation extractor and contrastive relation encoder represent interactions among entities; an LLM uses these features to generate causal descriptions. The added context addresses single-frame ambiguity, although the paper's supplementary notes reliance on upstream detections and bias toward high-motion or object-centric events.",
+    "model": "Causal pipeline (sketch): score video → sample context → encode entity relations → generate cause/effect.",
+    "model_note": "Architecture flow rather than a verbatim objective.",
+    "result": "On CUVA, VADER reports MMEval scores for description, causes and effects; its table lists 78.89, 66.30 and 63.26, respectively, in its stated setting. These are explanation metrics, not frame-detection AUROC.",
+    "slide_model": "Anomaly scorer, context-aware sampler, contrastive relation encoder, LLM.",
+    "slide_result": "CUVA MMEval: description 78.89; causes 66.30; effects 63.26 (paper setting)."
+  },
+  {
+    "id": 20,
+    "authors": "S. Zou et al.",
+    "objective": "Get a frozen VLM to recognize CCTV anomalies by asking about concrete actions rather than abstract anomaly labels.",
+    "detail": "ASK-HINT groups anomaly categories by shared action semantics. A VLM generates class-specific fine-grained questions, and semantic compression produces a compact representative set. At inference, the frozen VLM answers these action-centric questions and returns an anomaly decision and interpretable trace. Prompts can transfer between UCF-Crime and XD-Violence, but static prompt sets may miss evolving temporal relations or evidence not sampled.",
+    "model": "Prompt compression (sketch): Q* = representative shared action questions from class-wise Qc.",
+    "model_note": "Conceptual compression relation, not the paper's exact algorithm.",
+    "result": "The paper reports 89.83% UCF-Crime AUROC with six guiding questions in an ablation; its cross-dataset table gives 89.93% UCF-Crime AUROC with UCF prompts and 90.31% XD-Violence AUROC with XD prompts. The transferred-prompt values are 81.86% and 87.11%, respectively.",
+    "slide_model": "Frozen VLM; class-wise action questions compressed to shared representative prompts.",
+    "slide_result": "UCF-Crime AUROC 89.83% (six-question ablation); XD AUROC 90.31% (in-domain prompts)."
+  }
+]

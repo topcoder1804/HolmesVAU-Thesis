@@ -1,0 +1,73 @@
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+This project studied the frame sampler of Holmes-VAU, which decides what evidence the language model sees. \fats{} halves the encoder work of the anomaly-focused sampler without losing detection accuracy: 46\% fewer calls on UCF-Crime and 43\% fewer on held-out XD-Violence, and about 60\% less selection time on videos longer than five minutes. \fatsd{} additionally puts significantly more of the selected frames on the anomaly, 4--9 points higher precision at every budget on both datasets. Explanations from \fatsd{} frames are as accurate as those from ATS frames at about half the cost; a clear gain in explanation quality is not yet shown.
+
+The main findings are:
+\begin{itemize}
+\item coarse-to-fine scoring recovers dense detection only when the refined frames are re-scored jointly with their context;
+\item a simple minimum-gap rule is enough to stop frames bunching on one burst, at no extra cost;
+\item the benefit grows with video length, which is the setting where VAU is most needed.
+\end{itemize}
+
+\section{Future Work: An Evidence Feedback Loop}
+\label{sec:loop}
+The main limitation that remains is that selection is a single pass. If the sampler misses an event, the MLLM explains the wrong frames and has no way to ask for more; Section~\ref{sec:explain-res} showed that better frames alone do not yet give significantly better explanations. The planned next phase therefore closes the loop between the explanation and the sampler. It is affordable because \fatsd{} already saves about 106 encoder calls per video relative to ATS, so part of that budget can be spent on a second look while total cost stays below ATS.
+
+\subsection{Proposed pipeline}
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, minimum height=13mm, text width=3.1cm, inner sep=3pt, fill=white},
+  hot/.style={box, draw=orange!80!black, fill=orange!8},
+  arr/.style={-{Stealth[length=2mm]}, black!70}]
+\node[box] (a) at (0,0) {Pass 1:\\\fatsd{}, 12 frames};
+\node[box] (b) at (4.3,0) {HolmesVAU-2B\\draft explanation};
+\node[hot] (c) at (8.6,0) {Evidence gate:\\supported and confident?};
+\node[box] (d) at (8.6,-2.6) {Stop:\\final explanation};
+\node[hot] (e) at (4.3,-2.6) {Pass 2:\\retrieve a few frames near the gap};
+\node[box] (f) at (0,-2.6) {Revise\\or abstain};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c);
+\draw[arr] (c) -- node[right, font=\scriptsize]{yes} (d);
+\draw[arr] (c.south west) -- node[above left, font=\scriptsize]{no} (e.north east);
+\draw[arr] (e) -- (f);
+\draw[arr] (f.north east) -- node[above left, font=\scriptsize]{re-run model} (b.south west);
+\end{tikzpicture}
+\caption{Planned evidence feedback loop. Highlighted steps are new; the loop runs at most once per video so the frame and compute budget stays fixed.}
+\label{fig:loop}
+\end{figure}
+
+The loop (Fig.~\ref{fig:loop}) has four steps:
+\begin{enumerate}
+\item \textbf{Draft.} Run \fatsd{} and HolmesVAU-2B as now, and additionally ask the model which selected frames support each claim (event, actor, category, time).
+\item \textbf{Gate.} Decide whether the draft is trustworthy. A claim is flagged if no selected frame supports it, or if the model is uncertain.
+\item \textbf{Retrieve.} For a flagged draft, encode a small number of extra frames (for example 4) near the gap: around an unsupported claim's time, around coarse peaks that received no selected frame, or in regions where the coarse and refined scores disagree.
+\item \textbf{Revise or abstain.} Re-run the model with the enlarged frame set and either revise the explanation or report that the evidence is insufficient.
+\end{enumerate}
+
+\subsection{Uncertainty signals for the gate}
+Candidate signals, all cheap to compute from what the pipeline already produces, are:
+\begin{itemize}
+\item low token probability of the anomaly category, or disagreement across a few paraphrased prompts;
+\item inconsistent descriptions when the frame set is slightly perturbed;
+\item disagreement between the UR-DMU score curve and the model's judgement (for example, a high-score peak with no selected frame and no mention in the explanation);
+\item weak temporal continuity between the frames cited as evidence.
+\end{itemize}
+If the draft is confident and consistent, the loop stops early, so easy videos cost no more than \fatsd{} today. This makes the system computationally adaptive instead of always processing the same number of frames.
+
+\subsection{Evaluation plan}
+\begin{itemize}
+\item \textbf{Grounding labels.} Annotate, for a subset of HIVAU-70k test videos, which time interval supports each reference claim, so that claim-level accuracy can be measured rather than text overlap.
+\item \textbf{Fixed budget.} Compare (a) ATS, (b) \fatsd{}, (c) \fatsd{} + loop, and (d) \fatsd{} with the extra frames spent uniformly, at the same total number of encoder calls and frames, so any gain is due to \emph{where} the extra frames go.
+\item \textbf{Metrics.} Claim accuracy, category and judgement accuracy, abstention rate and the accuracy of non-abstained answers, and end-to-end time.
+\item \textbf{Success criterion.} A statistically significant gain in category or claim accuracy over ATS (paired bootstrap) at no more than ATS cost.
+\end{itemize}
+
+\section{Other Directions}
+\begin{itemize}
+\item \textbf{Larger explanation study.} Evaluate explanations on more videos, with event- and clip-level questions and an LLM-based or human judgement of correctness rather than text overlap.
+\item \textbf{Adaptive budget.} Choose $R$ and the frame budget $K$ per video from the coarse score curve, instead of fixing them.
+\item \textbf{Other selectors.} Compare with motion-gated~\cite{mogvlm}, learned~\cite{tes} and query-aware~\cite{aks,qframe} selectors in the same replay benchmark.
+\item \textbf{Larger models.} Repeat the study with the 8B Holmes-VAU model and on newer GPU hardware.
+\end{itemize}

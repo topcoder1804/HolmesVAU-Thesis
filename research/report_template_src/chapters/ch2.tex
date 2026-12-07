@@ -1,0 +1,39 @@
+\chapter{Related Work}\label{ch2}
+The task of link prediction in complex and multilayer social networks has been investigated from several methodological perspectives, ranging from classical similarity indices and random-walk formulations to deep learning architectures designed for graph-structured data. Existing literature reflects a gradual shift from handcrafted topological features toward learning-based representations capable of capturing interdependent structural patterns across multiple layers. This chapter provides an overview of the most relevant contributions, emphasizing their methodological scope and limitations with respect to multilayer link prediction.
+
+\section{Classical Similarity and Random Walk Approaches}
+Early research in link prediction largely centred around similarity-based indices such as Common Neighbors, Jaccard Coefficient, Adamic–Adar, Katz-based measures, and their semi-local variants. These techniques rely on structural heuristics that quantify proximity between node pairs. Despite their computational simplicity, they often struggle in sparse or multilayer environments where local neighbourhood overlap is weak or inconsistent across layers.
+
+To address these issues, random-walk–based methods gained prominence due to their ability to capture broader diffusion patterns in networks. Local Random Walk (LRW), Superposed Random Walk (SRW), and their multiplex extensions have been widely employed to infer missing links. The LRW family builds upon the intuition that nodes frequently visited by a walker carry higher relational affinity. Subsequent efforts introduced weighted transition mechanisms, extended neighbourhoods, and layer-aware traversal policies to handle multiplex structures more effectively. For example, reliable path formulations assign weights to edges based on the stability or frequency of traversal, enabling more robust similarity estimation in networks with heterogeneous connectivity.
+
+\section{Advancements in Multilayer and Multiplex Link Prediction}
+As modern social platforms evolved into interconnected ecosystems, research began focusing on multilayer dependency modelling. Early multiplex studies proposed approaches that aggregate similarity measures across layers or adjust random-walk transitions using interlayer coupling parameters. These techniques improved upon single-layer models by leveraging auxiliary information, yet they remained limited by explicit mathematical formulations that fail to capture complex nonlinear cross-layer interactions.
+
+One notable direction in this space is the construction of reliable LRW metrics that combine intra-layer and inter-layer walk contributions. These models emphasise “trustworthy” paths---paths whose link weights reflect stability or layer-overlap consistency. Such formulations address some shortcomings of classical LRW but continue to rely heavily on hand-engineered similarity rules, restricting adaptability in large-scale or noisy networks.
+
+\section{Feature-Based and Machine Learning Approaches}
+The introduction of embedding techniques marked a significant shift from heuristic measures toward data-driven modelling. Approaches such as DeepWalk, LINE, node2vec, and matrix factorisation methods enabled the transformation of graph nodes into low-dimensional vectors preserving structural proximities. These embeddings facilitate supervised link prediction using classifiers trained on positive and negative edge samples.
+
+More advanced formulations incorporated multiplex information either by concatenating embeddings from each layer or by designing cross-network feature extraction pipelines. Methods based on meta-paths, ego-network descriptors, and SEM-paths extended the feature space to encode richer neighbourhood dependencies. While these approaches improved flexibility, they still required handcrafted feature engineering tailored to specific datasets.
+
+\section{Boosting and Reliable LRW for Multilayer Networks}
+Recent studies have explored hybrid frameworks combining similarity metrics with machine learning classifiers. One such method employs Reliable Local Random Walk (RLRW) to construct a weighted similarity matrix, followed by node2vec for embedding extraction and boosting-based classifiers for edge decision-making. The boosting ensemble addresses imbalanced datasets by aggregating multiple weak learners, while the reliable LRW metric integrates path trustworthiness across layers.
+
+Experiments on multilayer networks such as Twitter–Foursquare demonstrate that integrating reliable path estimation with supervised classification yields higher predictive accuracy than purely heuristic or purely feature-based methods. Nonetheless, these frameworks remain constrained by the expressiveness of LRW similarity functions and the limited capacity of shallow classifiers to generalise complex, nonlinear cross-layer dependencies.
+
+\section{Graph Neural Network Approaches}
+The rapid evolution of Graph Neural Networks (GNNs) introduced architectures capable of learning message-passing rules directly from graph structure. Surveys of GNN-based link prediction describe models such as Graph Convolutional Networks (GCN), Graph Attention Networks (GAT), Graph Autoencoders (GAE), and their temporal or heterogeneous extensions. These models replace handcrafted similarity functions with parameterised aggregation and update functions, enabling end-to-end optimisation for link prediction tasks.
+
+Multilayer GNNs further incorporate layer-aware propagation, attention-based interlayer fusion, and tensorized representations to model structural dependencies across layers. Despite these improvements, existing GNN methods often assume static or homogeneous interlayer interactions. Most architectures rely on fixed transformation matrices shared across layers, limiting their ability to adapt to asymmetric or context-dependent cross-layer influences.
+
+\section{Positioning of the Present Work}
+The works discussed above provide the foundation for link prediction research but highlight key limitations in multilayer settings:
+
+\begin{itemize}
+    \item Similarity-based and random-walk methods depend on predefined mathematical formulations and cannot flexibly model nonlinear interlayer interactions.
+    \item Feature-based machine learning pipelines require extensive handcrafted engineering and struggle with sparse or noisy layers.
+    \item Existing GNN models for multilayer networks typically use fixed interlayer transformation rules that do not adapt to differences in layer semantics, density, or relational patterns.
+\end{itemize}
+
+Addressing these gaps, the present study introduces a \textbf{Layer-Adaptive Message Passing framework} that combines per-layer GNN encoders with \textit{learnable interaction matrices} and \textit{gated cross-layer fusion}, enabling adaptive and data-driven modelling of interlayer dependencies. Unlike previous approaches, the proposed method learns both intra-layer propagation and inter-layer translation functions end-to-end, eliminating reliance on handcrafted similarity metrics while retaining the interpretability and structural grounding of GNN-based techniques.
+

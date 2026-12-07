@@ -1,0 +1,15 @@
+<section id="why-holmes" style="gap:28px;">
+<p class="eyebrow">Choosing the baseline</p>
+<h2>Why Holmes-VAU is the right model to build on</h2>
+<table class="papers" style="font-size:26px;">
+<tr><th style="width:22%">Criterion</th><th style="width:40%">Holmes-VAU</th><th style="width:38%">Why it matters here</th></tr>
+<tr><td><b>Long videos</b></td><td>Built for untrimmed, minutes-long footage via ATS</td><td>CCTV incidents unfold over minutes, not seconds</td></tr>
+<tr><td><b>Explanations</b></td><td>Clip, event and video-level text, trained on HIVAU-70k</td><td>Explanation is the endpoint, not an add-on</td></tr>
+<tr><td><b>Detection</b></td><td>88.96 AUROC on UCF-Crime, 87.68 AP on XD-Violence</td><td>No accuracy is traded for explainability</td></tr>
+<tr><td><b>Reproducible</b></td><td>Code, 2B checkpoint and scorer released; runs on a free Colab T4</td><td>I can run controlled experiments myself</td></tr>
+<tr><td><b>Modular</b></td><td>The sampler is a separate stage in front of a frozen LLM</td><td>Change the sampler, hold the model fixed, measure the effect</td></tr>
+</table>
+<div class="implication"><p class="tag">VERSUS VADER / CUVA</p><p>VADER needs extra object and relation modules; CUVA is a benchmark of short clips. Holmes-VAU is the only released long-video explainer I could reproduce end to end.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-18  BASELINE CHOICE</span><span>18 / 21</span></div>
+<aside>Five reasons. It is designed for long videos, which is the CCTV reality. Explanation is its core output. It still detects at the top of the field. Its code and a small 2B model are public and run on a free GPU, so I can actually experiment. And it is modular: the sampler sits in front of a frozen language model, so I can change only the sampler and attribute any difference in the output to that change. That last property is what makes a clean thesis experiment possible.</aside>
+</section>

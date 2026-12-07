@@ -1,0 +1,36 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Background}
+Video surveillance produces far more footage than people can watch. Video anomaly detection (VAD) addresses this by assigning every frame a score that indicates how abnormal it is, so that an operator can jump to suspicious moments~\cite{sultani2018,rtfm,urdmu}. A score alone, however, does not say \emph{what} happened, \emph{when} it started and ended, or \emph{why} it is abnormal. Video anomaly \emph{understanding} (VAU) closes this gap with multimodal large language models (MLLMs) that answer questions about a video in natural language~\cite{holmesvad,lavad,vera}.
+
+Holmes-VAU~\cite{holmesvau} is a recent VAU system that works on long videos and at three granularities (clip, event and video). Because an MLLM can attend to only a few frames, Holmes-VAU inserts an \emph{anomaly-focused temporal sampler} (ATS) between the video and the language model: a lightweight anomaly scorer rates densely sampled frames, and the frames passed to the MLLM are drawn in proportion to the anomaly score.
+
+\section{Motivation}
+ATS has two costs that matter in deployment.
+\begin{enumerate}
+\item \textbf{Encoder cost.} ATS runs the InternViT~\cite{internvl} vision encoder on every 16th frame of the video only to decide which 12 frames to keep. For a typical UCF-Crime test video this is about 240 encoder calls, and the cost grows linearly with video length. Long CCTV recordings are precisely where VAU is most useful and where this cost is highest.
+\item \textbf{Concentration.} Density sampling places frames where scores are high, so a single long, strong burst can absorb most of the frame budget while a second, shorter event is missed. The frames given to the MLLM then show the same moment many times over.
+\end{enumerate}
+
+\section{Objectives}
+The project asks whether the same frames, or better ones, can be chosen at a fraction of the encoder cost. Concretely, it aims to:
+\begin{enumerate}
+\item reduce the number of vision-encoder calls needed for frame selection without losing frame-level detection accuracy;
+\item increase the share of selected frames that actually show the anomaly;
+\item measure whether these changes affect the explanations produced by the Holmes-VAU model; and
+\item test that the findings hold on a second dataset that was not used to choose any setting.
+\end{enumerate}
+
+\section{Contributions}
+\begin{itemize}
+\item \textbf{\fats{}}, a coarse-to-fine variant of ATS that encodes a stride-48 grid, refines around up to four score peaks at stride 16, and re-scores all encoded frames jointly (Chapter~\ref{ch:method}).
+\item \textbf{\fatsd{}}, which replaces density sampling with greedy selection under a minimum temporal gap, at no extra encoder cost (Chapter~\ref{ch:method}).
+\item \textbf{An exact-replay benchmark} of nine samplers on the full UCF-Crime~\cite{sultani2018} and XD-Violence~\cite{wu2020xd} test sets that measures detection, the evidence contained in the selected frames, cost, and downstream explanation quality, with paired bootstrap confidence intervals (Chapters~\ref{ch:setup} and~\ref{ch:results}).
+\item \textbf{A reproducibility finding}: the released ATS scorer leaves dropout active at test time, which makes its scores change from run to run; a deterministic baseline is used and reported (Chapter~\ref{ch:background}).
+\item \textbf{An ablation over 216 settings} and an analysis of savings by video length, showing that the default settings are near the efficient frontier and that the saving grows with length (Chapter~\ref{ch:results}).
+\item \textbf{A literature check} against recent work in this area, which places the contribution relative to existing coarse-to-fine and efficient anomaly-analysis methods (Chapter~\ref{ch:related}).
+\end{itemize}
+
+\section{Organisation of the Report}
+Chapter~\ref{ch:related} reviews related work. Chapter~\ref{ch:background} describes Holmes-VAU and its ATS sampler. Chapter~\ref{ch:method} presents \fats{} and \fatsd{}. Chapter~\ref{ch:setup} describes the datasets, the replay benchmark, the metrics and the compute used. Chapter~\ref{ch:results} reports and analyses the results. Chapter~\ref{ch:conclusion} concludes and outlines future work.

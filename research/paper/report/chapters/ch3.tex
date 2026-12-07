@@ -1,0 +1,42 @@
+\chapter{Holmes-VAU and the ATS Sampler}
+\label{ch:background}
+
+\section{Problem Formulation}
+Let a video have $N$ frames at frame rate $\phi$. A \emph{selector} $\sigma$ returns a set $S\subset\{0,\dots,N-1\}$ of $|S|=K$ frame indices that are passed to the multimodal LLM ($K=12$ in Holmes-VAU). To choose $S$, the selector may encode a set $\mathcal{E}_\sigma$ of frames with the vision encoder; its \emph{encoder cost} is $c(\sigma)=|\mathcal{E}_\sigma|$. Uniform and random selection have $c=0$, whereas score-based selectors must encode frames before they can rank them. The goal of this work is a selector with low $c(\sigma)$ whose frames (i) support frame-level detection as well as dense scoring, (ii) fall inside the annotated anomaly, and (iii) lead to correct explanations.
+
+\section{System Overview}
+Holmes-VAU~\cite{holmesvau} has three parts:
+\begin{enumerate}
+\item \textbf{Vision encoder.} InternViT~\cite{internvl}, a vision transformer~\cite{vit}, splits a frame into patches and turns it into a sequence of tokens. Its class (CLS) token, a single vector that summarises the whole frame, is used by the anomaly scorer, and its patch tokens are passed to the language model. The encoder processes each frame independently, so the features of a frame do not depend on which other frames are encoded.
+\item \textbf{Anomaly scorer.} A UR-DMU~\cite{urdmu} head takes the sequence of CLS features of the encoded frames and outputs one anomaly score $s_i\in[0,1]$ per frame. Because UR-DMU is a temporal model, each score depends on the neighbouring frames in the sequence.
+\item \textbf{Multimodal LLM.} HolmesVAU-2B (built on InternVL2 and fine-tuned with LoRA~\cite{lora} on HIVAU-70k) receives the selected frames and a question, and answers in natural language: whether the video is anomalous, what kind of anomaly it is, and a description of what happens.
+\end{enumerate}
+
+\section{The Anomaly-Focused Temporal Sampler}
+Let a video have $N$ frames. ATS encodes the grid $\mathcal{G}_{16}=\{0,16,32,\dots\}$, scores each encoded frame with UR-DMU, and forms the cumulative density
+\begin{equation}
+C(t)=\sum_{i\le t}\left(s_i+\tau\right),\qquad \tau=0.1 .
+\label{eq:density}
+\end{equation}
+The constant $\tau$ ensures that low-scoring regions still receive some probability. ATS then returns the $K$ frames at equally spaced levels of $C$,
+\begin{equation}
+t_k=C^{-1}\!\left(1+\frac{(k-1)\,\bigl(C(T)-1\bigr)}{K-1}\right),\quad k=1,\dots,K,
+\label{eq:levels}
+\end{equation}
+where $T$ is the last candidate and $C^{-1}$ is computed by linear interpolation, as in the released implementation (\texttt{holmesvau/ATS/Temporal\_Sampler.py}). A high-score region makes $C$ rise steeply, so more of the levels fall inside it. The default budget is $K=12$.
+
+The encoder cost of ATS is $|\mathcal{G}_{16}|\approx N/16$ calls, because $C(T)$ is only known after every candidate has been scored; a ten-minute 30\,fps video needs about 1{,}100 calls. For the UCF-Crime test set this averages about 240 calls per video; for XD-Violence it is about 183.
+
+\section{Observations from Reproducing Holmes-VAU}
+Reproducing the released code revealed two details that matter for a fair comparison.
+\begin{itemize}
+\item \textbf{Dropout at inference.} The released sampler leaves dropout active in the UR-DMU head at inference time, so the scores, and hence the selected frames, change from run to run. Three runs gave UCF-Crime AUROC between 86.84 and 87.08.
+\item \textbf{Deterministic baseline.} With the scorer in evaluation mode the AUROC is 86.63, which is 2.3 points below the 88.96 reported in the paper. All comparisons in this report use this deterministic scorer, so every sampler sees exactly the same scores for the same frames.
+\end{itemize}
+
+\section{Limitations Addressed in This Work}
+Two properties of ATS motivate the methods of Chapter~\ref{ch:method}:
+\begin{enumerate}
+\item Most of the 240 encoder calls fall on normal footage, which contributes little to the final selection because its scores are low.
+\item Density sampling allocates frames in proportion to score mass, so one long high-scoring burst can take most of the budget, and the selected frames are often near-duplicates.
+\end{enumerate}

@@ -1,0 +1,285 @@
+{
+ "meta": {
+  "dataset": "xd",
+  "n_videos": 683,
+  "n_anomalous": 419,
+  "total_hours": 22.07732638888893,
+  "mean_sec_per_vit": 0.0977320414763339,
+  "ats_fallback": {},
+  "scorer_eval_mode": true
+ },
+ "detection": [
+  {
+   "schedule": "Dense s=16 (ATS scorer)",
+   "AP": 86.9397947765954,
+   "vit_calls": 119615,
+   "vit_per_video": 175.13177159590043
+  },
+  {
+   "schedule": "Sparse grid s=32",
+   "AP": 86.64353201043959,
+   "vit_calls": 59996,
+   "vit_per_video": 87.84187408491947
+  },
+  {
+   "schedule": "Sparse grid s=48",
+   "AP": 85.83580294495486,
+   "vit_calls": 40173,
+   "vit_per_video": 58.818448023426065
+  },
+  {
+   "schedule": "Sparse grid s=64",
+   "AP": 85.36426349914672,
+   "vit_calls": 30174,
+   "vit_per_video": 44.17862371888726
+  },
+  {
+   "schedule": "Sparse grid s=96",
+   "AP": 83.39473133362837,
+   "vit_calls": 20271,
+   "vit_per_video": 29.67935578330893
+  },
+  {
+   "schedule": "Sparse grid s=128",
+   "AP": 81.57658570020128,
+   "vit_calls": 15238,
+   "vit_per_video": 22.3103953147877
+  },
+  {
+   "schedule": "Fast-ATS",
+   "AP": 86.27808296129493,
+   "vit_calls": 69421,
+   "vit_per_video": 101.64128843338214
+  },
+  {
+   "schedule": "Fast-ATS (joint)",
+   "AP": 87.03304818338816,
+   "vit_calls": 69421,
+   "vit_per_video": 101.64128843338214
+  }
+ ],
+ "evidence": {
+  "8": [
+   {
+    "method": "ATS (Holmes-VAU)",
+    "event_hit": 81.281,
+    "any_hit": 95.227,
+    "precision": 49.851,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Coarse-ATS (s=48)",
+    "event_hit": 79.044,
+    "any_hit": 93.317,
+    "precision": 47.971,
+    "vit_per_video": 58.818,
+    "sel_s_per_video": 5.908
+   },
+   {
+    "method": "Fast-ATS",
+    "event_hit": 78.491,
+    "any_hit": 94.749,
+    "precision": 44.66,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Fast-ATS (joint)",
+    "event_hit": 78.888,
+    "any_hit": 95.704,
+    "precision": 45.495,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Fast-ATS-D",
+    "event_hit": 81.927,
+    "any_hit": 97.136,
+    "precision": 57.697,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Random",
+    "event_hit": 68.667,
+    "any_hit": 86.778,
+    "precision": 41.414,
+    "vit_per_video": 0.0,
+    "sel_s_per_video": 0.0
+   },
+   {
+    "method": "Top-k",
+    "event_hit": 66.203,
+    "any_hit": 90.931,
+    "precision": 76.78,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Top-k + NMS",
+    "event_hit": 84.854,
+    "any_hit": 96.897,
+    "precision": 58.801,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Uniform",
+    "event_hit": 79.393,
+    "any_hit": 94.988,
+    "precision": 44.093,
+    "vit_per_video": 0.0,
+    "sel_s_per_video": 0.0
+   }
+  ],
+  "12": [
+   {
+    "method": "ATS (Holmes-VAU)",
+    "event_hit": 86.178,
+    "any_hit": 97.136,
+    "precision": 51.432,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Coarse-ATS (s=48)",
+    "event_hit": 85.203,
+    "any_hit": 96.659,
+    "precision": 48.309,
+    "vit_per_video": 58.818,
+    "sel_s_per_video": 5.908
+   },
+   {
+    "method": "Fast-ATS",
+    "event_hit": 84.542,
+    "any_hit": 97.852,
+    "precision": 49.065,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Fast-ATS (joint)",
+    "event_hit": 84.785,
+    "any_hit": 97.613,
+    "precision": 50.159,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Fast-ATS-D",
+    "event_hit": 84.804,
+    "any_hit": 97.375,
+    "precision": 57.339,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Random",
+    "event_hit": 80.106,
+    "any_hit": 94.32,
+    "precision": 43.123,
+    "vit_per_video": 0.0,
+    "sel_s_per_video": 0.0
+   },
+   {
+    "method": "Top-k",
+    "event_hit": 70.122,
+    "any_hit": 93.079,
+    "precision": 73.568,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Top-k + NMS",
+    "event_hit": 88.173,
+    "any_hit": 98.568,
+    "precision": 56.842,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Uniform",
+    "event_hit": 86.97,
+    "any_hit": 98.091,
+    "precision": 44.61,
+    "vit_per_video": 0.0,
+    "sel_s_per_video": 0.0
+   }
+  ],
+  "16": [
+   {
+    "method": "ATS (Holmes-VAU)",
+    "event_hit": 90.007,
+    "any_hit": 98.807,
+    "precision": 52.267,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Coarse-ATS (s=48)",
+    "event_hit": 88.323,
+    "any_hit": 97.852,
+    "precision": 47.942,
+    "vit_per_video": 58.818,
+    "sel_s_per_video": 5.908
+   },
+   {
+    "method": "Fast-ATS",
+    "event_hit": 87.652,
+    "any_hit": 98.091,
+    "precision": 51.014,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Fast-ATS (joint)",
+    "event_hit": 87.586,
+    "any_hit": 98.329,
+    "precision": 52.342,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Fast-ATS-D",
+    "event_hit": 87.647,
+    "any_hit": 98.568,
+    "precision": 56.474,
+    "vit_per_video": 101.641,
+    "sel_s_per_video": 10.128
+   },
+   {
+    "method": "Random",
+    "event_hit": 84.26,
+    "any_hit": 96.325,
+    "precision": 43.562,
+    "vit_per_video": 0.0,
+    "sel_s_per_video": 0.0
+   },
+   {
+    "method": "Top-k",
+    "event_hit": 73.616,
+    "any_hit": 95.465,
+    "precision": 70.773,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Top-k + NMS",
+    "event_hit": 90.036,
+    "any_hit": 98.807,
+    "precision": 55.862,
+    "vit_per_video": 175.132,
+    "sel_s_per_video": 17.594
+   },
+   {
+    "method": "Uniform",
+    "event_hit": 89.126,
+    "any_hit": 98.329,
+    "precision": 44.242,
+    "vit_per_video": 0.0,
+    "sel_s_per_video": 0.0
+   }
+  ]
+ }
+}

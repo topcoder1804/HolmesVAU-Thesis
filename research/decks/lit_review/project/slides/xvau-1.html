@@ -1,0 +1,11 @@
+<section id="xvau-1">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 4 · Explainable VAU</p><p class="mono small soft">Papers 1–2 of 3 · results keep each paper’s protocol</p></div>
+<h2>Say what happened, when, and why</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>Uncovering What Why and How: A Comprehensive Benchmark for Causation Understanding of Video Anomaly</b></td><td>H. Du et al.</td><td>CVPR 2024</td><td>Benchmark and prompt baseline with human labels for event, cause and effect; includes an explanation metric.</td><td>Human-labeled what/why/how benchmark with MMEval and prompted VLM baselines.</td><td>Benchmark result: causal-understanding gap; use MMEval and human what/why/how scores (no detector AUROC).</td><td>Primarily a benchmark, so it should not be compared with detectors as if it were a trained model.</td></tr>
+<tr style="background:#F6E3C2;"><td><b>Holmes-VAU: Towards Long-term Video Anomaly Understanding at Any Granularity</b></td><td>H. Zhang et al.</td><td>CVPR 2025</td><td>Use anomaly-focused temporal sampling and HIVAU-70k instruction tuning for clip, event and video explanations.</td><td>ATS temporal frame selection; InternVL2-2B; LoRA instruction tuning on HIVAU-70k.</td><td>UCF-Crime AUROC 88.96%; XD-Violence AP 87.68%; hierarchical VAU evaluation.</td><td>The VLM cannot explain evidence omitted by the initial sampler; text may be fluent without being grounded.</td></tr>
+</table>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-10  EXPLAINABLE VIDEO ANOMALY UNDERSTANDING</span><span>10 / 21</span></div>
+<aside>The fourth family is where my thesis sits. CUVA defined the what, why and how task. Holmes-VAU is the first to do it for long videos at clip, event and video level while detecting competitively. VADER adds object relations for causal explanations. Every one of these depends on which frames reach the language model, which is the gap I work on.</aside>
+</section>

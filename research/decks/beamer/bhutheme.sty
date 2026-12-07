@@ -1,0 +1,39 @@
+% Shared look for the thesis decks: Madrid layout, IIT (BHU) maroon.
+\usetheme{Madrid}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\definecolor{bhu}{RGB}{166,25,46}
+\definecolor{bhudark}{RGB}{118,35,47}
+\definecolor{bhulight}{RGB}{237,235,229}
+\definecolor{atsblue}{RGB}{31,78,121}
+\definecolor{softgrey}{RGB}{110,110,110}
+\setbeamercolor{structure}{fg=bhu}
+\setbeamercolor{frametitle}{bg=bhu,fg=white}
+\setbeamercolor{title}{bg=bhu,fg=white}
+\setbeamercolor{author in head/foot}{bg=bhudark,fg=white}
+\setbeamercolor{title in head/foot}{bg=bhulight,fg=black}
+\setbeamercolor{date in head/foot}{bg=bhudark,fg=white}
+\setbeamercolor{block title}{bg=bhu,fg=white}
+\setbeamercolor{block body}{bg=bhulight,fg=black}
+\setbeamercolor{alerted text}{fg=bhu}
+\setbeamercolor{item projected}{bg=bhu,fg=white}
+\setbeamertemplate{items}[ball]
+\setbeamertemplate{enumerate items}[ball]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries,size=\small}
+\usepackage{booktabs,tabularx,array,colortbl,amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\newcommand{\ours}[1]{\textcolor{bhu}{\textbf{#1}}}
+\newcommand{\soft}[1]{\textcolor{softgrey}{#1}}
+\newcommand{\yes}{\textcolor{green!45!black}{\textbf{Yes}}}
+\newcommand{\no}{\textcolor{softgrey}{No}}
+\newcommand{\partly}{\textcolor{orange!80!black}{\textbf{Partly}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\leftmargini}{1.4em}
+\tikzset{box/.style={draw=bhu, rounded corners=2pt, fill=bhulight, align=center, inner sep=3pt, font=\scriptsize},
+         hot/.style={box, fill=bhu, text=white},
+         arr/.style={-{Stealth[length=4pt]}, thick, bhudark}}

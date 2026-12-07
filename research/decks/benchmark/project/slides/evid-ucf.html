@@ -1,0 +1,74 @@
+<section id="evid-ucf" style="gap:24px;">
+<p class="eyebrow">Result · evidence in the 12 frames · UCF-Crime, 140 anomalous videos</p>
+<h2>Fast-ATS-D matches ATS coverage and puts more frames on the anomaly</h2>
+<div style="display:flex; gap:18px; align-items:flex-end;">
+<p style="width:330px;" class="axis">sampler</p><p style="width:414px;" class="axis">event hit % (events with ≥1 frame)</p><p style="width:414px;" class="axis">precision % (frames inside anomaly)</p><p style="width:150px; text-align:right;" class="axis">calls/video</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px;"><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px;">Uniform</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:283px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">94.3</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:107px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">21.3</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">0</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px;">Random</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:239px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">79.7</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:96px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">19.1</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">0</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px;">Top-k</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:200px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">66.8</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:233px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">46.5</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">240</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px;">Top-k + NMS</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:272px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">90.7</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:143px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">28.6</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">240</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px; font-weight:600;">ATS (Holmes-VAU)</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:267px; height:26px; background:#8796B0; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">88.9</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:123px; height:26px; background:#8796B0; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">24.5</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">240</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px;">Coarse-ATS (s=48)</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:269px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">89.6</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:116px; height:26px; background:#B9C2D3; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">23.3</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">80</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px; font-weight:600;">Fast-ATS</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:269px; height:26px; background:#E9A23B; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">89.6</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:124px; height:26px; background:#E9A23B; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">24.7</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">130</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px; font-weight:600;">Fast-ATS (joint)</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:266px; height:26px; background:#E9A23B; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">88.6</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:124px; height:26px; background:#E9A23B; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">24.9</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">130</p>
+</div><div style="display:flex; align-items:center; gap:18px;">
+<p style="width:330px; font-size:26px; font-weight:600;">Fast-ATS-D</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:267px; height:26px; background:#E9A23B; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">88.9</p>
+<div style="width:300px; height:26px; background:var(--paper-2); border-radius:4px;"><div style="width:153px; height:26px; background:#E9A23B; border-radius:4px;"></div></div>
+<p class="mono" style="width:96px; font-size:26px;">30.7</p>
+<p class="mono" style="width:150px; font-size:26px; text-align:right;">130</p>
+</div></div>
+<p style="font-size:26px;" class="soft">Uniform covers 94.3% of events because UCF-Crime anomalies are long, but only 21.3% of its frames land on them. Fast-ATS-D: 88.9% coverage, 30.7% precision, 130 calls vs ATS 88.9% / 24.5% / 240.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-14  EVIDENCE · UCF-CRIME</span><span>14 / 22</span></div>
+<aside>This is the measurement the paper does not report: do the 12 frames given to the language model actually contain the anomaly? Left bars: the share of ground-truth anomaly events with at least one selected frame inside. Right bars: the share of selected frames that are inside an anomaly. Top-k concentrates on one burst, high precision but it misses events. Uniform covers events well on this dataset because anomalies are long, but most of its frames show normal footage. ATS sits in between. Fast-ATS-D keeps ATS-level coverage, 88.9 versus 88.9, while putting 30.7 percent of its frames on the anomaly versus 24.5, at 130 encoder calls per video instead of 240.</aside>
+</section>

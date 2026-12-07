@@ -1,0 +1,11 @@
+<section id="weak-2">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 2 · Weak supervision</p><p class="mono small soft">Paper 3 of 3 · results keep each paper’s protocol</p></div>
+<h2>Video-level labels, frame-level scores</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>The Road Less Seen: Segment Exploration for Weakly Supervised Video Anomaly Detection</b></td><td>A. Acharya et al.</td><td>CVPR 2026</td><td>Explore temporally diverse and uncertain low-scoring segments; assess recall at useful false-alarm rates.</td><td>Uncertainty-driven and diverse segment exploration; temporal clustering.</td><td>UCF-Crime: I3D 85.63% AUROC / 36.42% AP; +InternVL3 87.80% / 38.33%.</td><td>Targets detection and missed segments, but does not generate evidence-linked natural-language explanations.</td></tr>
+</table>
+<div class="implication"><p class="tag">RESEARCH IMPLICATION</p><p>Low-scoring segments should be included when evaluating a sampler.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-07  WEAK SUPERVISION</span><span>07 / 21</span></div>
+<aside>Weak supervision made real CCTV tractable: you only need to know whether a whole video contains an anomaly. Sultani et al. introduced UCF-Crime and multiple-instance ranking. UR-DMU matters for my work because Holmes-VAU uses the UR-DMU architecture as its anomaly scorer. The Road Less Seen shows such models under-explore low-scoring segments, a warning for any sampler that trusts scores too much.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="limits" class="dark">
+<p class="eyebrow">What this thesis targets</p>
+<h2>Three limitations of the Holmes-VAU sampler</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:0"><p class="k">L1 · COST</p><h3>Encoding scales with length</h3><p>ATS encodes every 16th frame before choosing. On our 5 example videos this took up to 211 s for a single 4.5-minute video on a T4.</p></div>
+<div class="card in" style="--i:1"><p class="k">L2 · ONE PASS</p><h3>Missed evidence stays missed</h3><p>The LLM cannot ask for more frames. If the sampler skips the event, the explanation is built on the wrong frames.</p></div>
+<div class="card in" style="--i:2"><p class="k">L3 · UNMEASURED</p><h3>Sampler quality is never reported</h3><p>The paper reports detection and text metrics, not whether the 12 chosen frames actually contain the anomaly.</p></div>
+</div>
+<p class="lede">This work: <b style="color:var(--amber);">Fast-ATS</b> attacks L1 with a coarse-to-fine scan, and the benchmark below adds the missing measurement for L3. L2 is the next phase.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-05  LIMITATIONS</span><span>05 / 22</span></div>
+<aside>From reading the paper and running the code, I see three limitations. First, cost: every 16th frame goes through a 300 million parameter encoder; on my earlier run the American-fire example took 211 seconds for one video on a T4. Second, ATS is one pass: the language model has no way to request more evidence. Third, the paper never measures whether the selected frames contain the anomaly; it only measures the final text. Fast-ATS targets the first, and the benchmark that follows provides the measurement for the third.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="hivau" class="dark2">
+<p class="eyebrow">HIVAU-70k · the training data</p>
+<h2>One video, explained at three time scales</h2>
+<div class="row">
+<div class="card in" style="--i:0"><p class="k">CLIP · SECONDS</p><p class="big">55,806</p><p>Captions of what is visible in a short clip</p><p class="small soft">“A man in a grey coat takes a stick from his back…”</p></div>
+<div class="card in" style="--i:1"><p class="k">EVENT · AN INCIDENT</p><p class="big">27,804</p><p>Judgement, description and reasoning for each anomalous event</p><p class="small soft">“The anomaly is animal abuse: the postman beats the dog.”</p></div>
+<div class="card in" style="--i:2"><p class="k">VIDEO · THE WHOLE STORY</p><p class="big">13,548</p><p>Summary across all events, with the basis for calling it abnormal</p><p class="small soft">“…approaches, raises the stick, strikes repeatedly…”</p></div>
+</div>
+<p class="lede">Training instructions per level, built on UCF-Crime and XD-Violence (97,158 in total; 3,339 more held out for testing). The test split ships with reference answers, which Part 2 uses to score explanations.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-17  HIVAU-70K</span><span>17 / 21</span></div>
+<aside>The other half of Holmes-VAU is its data. HIVAU-70k annotates the same UCF-Crime and XD-Violence videos at three levels: short clips, whole events, and the full video. The counts here are instruction pairs I counted from the released files: about 56 thousand at clip level, 28 thousand at event level, 13.5 thousand at video level. The example captions are from a real test video, Abuse028. Importantly for me, the test split has reference answers, so I can score generated explanations objectively.</aside>
+</section>

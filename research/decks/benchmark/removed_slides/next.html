@@ -1,0 +1,22 @@
+<section id="next" class="dark">
+<p class="eyebrow">Status and next phase</p>
+<h2>From one pass to a second look</h2>
+<div class="pipe" style="justify-content:space-between;">
+<div class="node in" style="--i:0; width:290px;"><p class="nm">PASS 1</p><p class="nt">Fast-ATS-D</p><p class="nd">12 frames at ~half the ATS cost</p></div>
+<x-shape kind="arrow-right" style="background:#5B6B8C; width:56px; height:28px;"></x-shape>
+<div class="node in" style="--i:1; width:290px;"><p class="nm">EXPLAIN</p><p class="nt">HolmesVAU-2B</p><p class="nd">Draft explanation + which frames support each claim</p></div>
+<x-shape kind="arrow-right" style="background:#5B6B8C; width:56px; height:28px;"></x-shape>
+<div class="node hot in" style="--i:2; width:290px;"><p class="nm">CHECK</p><p class="nt">Evidence gate</p><p class="nd">Unsupported claim or low confidence?</p></div>
+<x-shape kind="arrow-right" style="background:#5B6B8C; width:56px; height:28px;"></x-shape>
+<div class="node hot in" style="--i:3; width:290px;"><p class="nm">PASS 2</p><p class="nt">Targeted retrieval</p><p class="nd">A few more frames near the gap; revise or abstain</p></div>
+</div>
+<table class="papers" style="font-size:25px; color:var(--text-light);">
+<tr><th style="width:24%">Step</th><th style="width:46%">Work</th><th style="width:16%">Measure</th><th style="width:14%">Status</th></tr>
+<tr><td>0 · UCF-Crime</td><td>Detection, evidence, cost, ablation for 9 samplers</td><td>AUC, event hit, calls</td><td><span class="mono" style="font-size:20px; color:#3FA7C9; border:2px solid #3FA7C9; border-radius:4px; padding:1px 8px;">DONE</span></td></tr>
+<tr><td>1 · Held-out check</td><td>XD-Violence, settings unchanged: 799 of 800 test videos</td><td>AP, event hit, cost</td><td><span class="mono" style="font-size:20px; color:#3FA7C9; border:2px solid #3FA7C9; border-radius:4px; padding:1px 8px;">DONE</span></td></tr>
+<tr><td>2 · Explanations</td><td>HolmesVAU-2B on each sampler’s 12 frames: 60 UCF + 90 XD videos, 1,500 answers</td><td>category acc., CIDEr</td><td><span class="mono" style="font-size:20px; color:#3FA7C9; border:2px solid #3FA7C9; border-radius:4px; padding:1px 8px;">DONE</span></td></tr>
+<tr><td>3 · Second look</td><td>Grounding labels, then gate + retrieval at a fixed frame budget</td><td>claim accuracy, time</td><td><span class="mono" style="font-size:20px; color:#AEB8C8; border:2px solid #AEB8C8; border-radius:4px; padding:1px 8px;">PLANNED</span></td></tr>
+</table>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-24  NEXT</span><span>24 / 24</span></div>
+<aside>The next phase addresses the second limitation from part one: a single pass cannot recover missed evidence. Fast-ATS-D frees about half of the selection budget. I want to spend part of it on a second look: after a draft explanation, check whether each claim is supported by a selected frame, and if not, retrieve a few frames near the gap and revise, or abstain. Where things stand: the UCF-Crime analysis is complete, and the held-out XD-Violence check on 799 of the 800 test videos confirms the cost and precision results, and the explanation comparison on 150 videos shows answers are as accurate at about half the cost, without a significant gain. That is exactly the gap the second-look loop is meant to close.</aside>
+</section>

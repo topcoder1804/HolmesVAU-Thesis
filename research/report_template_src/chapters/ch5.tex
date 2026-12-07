@@ -1,0 +1,29 @@
+\chapter{Conclusion}\label{Conclusion}
+\fontsize{12pt}{14pt}\selectfont
+This work presents a learning-based framework for link prediction in multilayer social networks, addressing the limitations of classical similarity measures and random-walk-driven techniques. By introducing a Layer-Adaptive Message Passing Graph Neural Network, the study demonstrates a principled way of modelling both intra-layer structural patterns and cross-layer relational dependencies. The design of the framework rests on three central components: per-layer graph encoders that capture local structure, learnable interaction matrices that translate information between layers, and an adaptive gating mechanism that regulates the extent of cross-layer influence. Together, these components provide a flexible and data-driven approach to understanding how links form and evolve across multiple platforms.
+
+The formulation of LAMP-GNN moves beyond hand-engineered similarity rules and fixed interlayer weighting schemes. Instead, it allows the model to infer how different layers contribute to the formation of potential links, making it suitable for networks where behavioural patterns vary significantly across platforms. The methodological steps—from initialization, to message passing, to embedding fusion and supervised prediction—offer a structured pipeline that can generalize to a wide range of multilayer datasets. Even in the absence of a numerical evaluation at this stage, the theoretical advantages of the architecture provide a strong foundation for future empirical validation.
+
+A key strength of the proposed framework lies in its adaptability. The interaction matrices provide a mechanism for capturing asymmetric layer influence, while the gating functions make it possible to suppress noisy interlayer signals. This flexibility positions the model well for real-world multilayer networks, where layer relevance, density, and structural coherence differ considerably. The modularity of the approach also allows it to incorporate alternative encoders, additional message-passing schemes, or task-specific objectives without altering the overall structure.
+
+Although the present work focuses primarily on the formulation and methodological development of the model, it establishes a clear direction for subsequent experimental evaluations. The framework is designed for extensibility, supporting comparisons across multiple datasets, varying layer counts, and diverse structural configurations. As larger and more complex multilayer datasets become available, the model is expected to provide deeper insights into cross-platform connectivity patterns and the generative processes underlying link formation.
+
+\section{Future Works}
+\fontsize{12pt}{14pt}\selectfont
+Several promising research directions emerge from this study, each aimed at strengthening the empirical and theoretical foundations of the proposed framework:
+
+\begin{itemize}
+    \item \textbf{Evaluation on Diverse Multilayer Datasets:} A natural next step is to test the model on a range of publicly available multilayer networks, including social, communication, transportation, and biological datasets. This will help assess its robustness across varying structural densities and interlayer alignment patterns.
+
+    \item \textbf{Exploration of Alternative GNN Encoders:} The current formulation allows flexibility in the choice of graph encoder. Future work will involve benchmarking different architectures—such as GAT, GraphSAGE, APPNP, and GCNII—to understand how encoder design influences multilayer representation learning.
+
+    \item \textbf{Analysis of Gating Mechanisms:} Since the gating module determines how cross-layer information is integrated, evaluating alternative gating functions (e.g., attention-based gates, learned temperature gates, or multiplicative gates) may reveal more efficient or expressive ways of controlling interlayer influence.
+
+    \item \textbf{Ablation Studies and Sensitivity Analysis:} A detailed experimental investigation into the role of interaction matrices, the number of message-passing layers, and the effect of embedding dimensionality will help identify which components contribute most strongly to predictive performance.
+
+
+    \item \textbf{Scalable Low-Rank Interaction Learning:} For networks with many layers, the number of interaction matrices grows quadratically. Incorporating low-rank factorizations may significantly improve scalability without sacrificing representational power.
+
+\end{itemize}
+
+Overall, this study contributes a foundational step toward adaptive, learning-based multilayer link prediction. As the framework is further expanded and empirically validated, it has the potential to deepen our understanding of cross-platform interactions and support a broad range of applications involving multilayer network analysis.

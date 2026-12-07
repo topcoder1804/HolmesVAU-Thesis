@@ -1,0 +1,12 @@
+<section id="gap" class="amber">
+<p class="eyebrow" style="color:var(--ink);">Where Fast-ATS fits</p>
+<h2>Three things this thesis adds</h2>
+<div class="row" style="align-items:stretch;">
+<div class="card in" style="--i:0; background:#F3F4F0;"><p class="k">1 · METHOD</p><h3>Coarse-to-fine inside an anomaly sampler</h3><p>Refined frames are re-scored jointly with their context; scoring them apart loses 0.7–0.9 AUROC/AP.</p></div>
+<div class="card in" style="--i:1; background:#F3F4F0;"><p class="k">2 · SELECTION</p><h3>Minimum gap at no extra cost</h3><p>4–9 points more selected frames inside the anomaly than ATS, on both datasets, every budget.</p></div>
+<div class="card in" style="--i:2; background:#F3F4F0;"><p class="k">3 · EVALUATION</p><h3>The sampler measured alone</h3><p>Exact replay on cached features, frames checked against ground truth, bootstrap intervals, held-out XD-Violence.</p></div>
+</div>
+<p style="font-size:28px;"><b>What reviewers will still ask:</b> a head-to-head with AKS and a SAAF-style cascade in the same replay benchmark.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-06  POSITION</span><span>06 / 07</span></div>
+<aside>So the contribution is not the idea of searching coarsely, which I cite. It is three specific things. First, making coarse-to-fine work inside an anomaly sampler, which only holds detection if the refined frames are re-scored together with their context. Second, the minimum-gap rule, which puts significantly more of the selected frames on the anomaly at no extra cost. Third, an evaluation that isolates the sampler and checks its frames against ground truth on two datasets. The honest gap is that I have not yet run AKS or a SAAF-style cascade inside my replay benchmark, and a reviewer would ask for that.</aside>
+</section>

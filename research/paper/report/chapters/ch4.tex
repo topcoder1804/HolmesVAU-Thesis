@@ -1,0 +1,111 @@
+\chapter{Proposed Method}
+\label{ch:method}
+
+\section{\fats{}: Coarse-to-Fine Scoring}
+\fats{} spends encoder calls only where they are likely to matter. Its steps are:
+\begin{enumerate}
+\item \textbf{Coarse pass.} Encode and score the grid $\mathcal{G}_{48}$, which costs about $N/48$ calls, one third of ATS.
+\item \textbf{Peak selection.} Pick up to $R=4$ coarse frames in descending order of score, each at least $r=8$\,s from those already chosen. This finds up to four separate candidate events.
+\item \textbf{Refinement.} Encode every frame of $\mathcal{G}_{16}$ that lies within $\pm r$ of each peak and has not been encoded yet. Around a peak the resolution is therefore the same as in ATS.
+\item \textbf{Scoring.} Two variants are compared. The \emph{joint} variant re-scores all encoded frames (coarse and refined) as one time-ordered sequence, so UR-DMU sees the refined frames in their temporal context. The \emph{faithful} variant keeps the coarse scores and scores the new frames as a separate sequence.
+\item \textbf{Selection.} Take $K-4$ frames by density sampling (Eq.~\ref{eq:density}) over the encoded frames, and add 4 uniformly spaced context frames so the MLLM also sees how the video begins and ends.
+\end{enumerate}
+
+The encoding and scoring steps are summarised in Algorithm~\ref{alg:fats}.
+
+\begin{algorithm}[!htbp]
+\caption{\fats{} (joint) encoding and scoring}
+\label{alg:fats}
+\begin{algorithmic}[1]
+\Require video of $N$ frames at rate $\phi$; number of peaks $R$; radius $r$ (seconds)
+\State $\mathcal{E}\gets\mathcal{G}_{48}$; \quad $s\gets\textsc{UR-DMU}(\textsc{Enc}(\mathcal{E}))$
+\State $P\gets\emptyset$
+\For{$f\in\mathcal{E}$ in descending order of $s_f$}
+  \If{$|f-p|\ge r\phi$ for all $p\in P$} \State $P\gets P\cup\{f\}$ \EndIf
+  \If{$|P|=R$} \textbf{break} \EndIf
+\EndFor
+\For{$p\in P$} \State $\mathcal{E}\gets\mathcal{E}\cup\{g\in\mathcal{G}_{16}: |g-p|\le r\phi\}$ \EndFor
+\State $s\gets\textsc{UR-DMU}(\textsc{Enc}(\mathcal{E}))$ \Comment{one time-ordered sequence}
+\State \Return $\mathcal{E}$, $s$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Encoder Cost}
+The cost of \fats{} is bounded by
+\begin{equation}
+c(\textsc{Fast-ATS})\;\le\;\frac{N}{48}+R\left(\frac{2r\phi}{16}+1\right),
+\label{eq:cost}
+\end{equation}
+with equality when the refinement windows neither overlap nor touch the ends of the video. With $R=4$, $r=8$\,s and $\phi=30$, the refinement term is at most 124 calls regardless of video length. For long videos the cost therefore approaches one third of ATS ($N/48$ against $N/16$), while for very short videos the windows cover most of the video and the cost approaches that of ATS; Section~\ref{sec:length} confirms both regimes. Refined frames do not require the coarse frames to be encoded again, because CLS tokens are computed per frame, so joint re-scoring adds only one pass of the small UR-DMU scorer.
+
+\section{\fatsd{}: Minimum-Gap Selection}
+Density sampling can place most of the budget on one long, high-scoring burst. \fatsd{} keeps the joint scores and the cost of \fats{} but selects greedily: frames are visited in descending order of score and accepted only if they lie at least
+\begin{equation}
+g=\frac{N}{2K}
+\label{eq:gap}
+\end{equation}
+frames from every frame already accepted, until $K-4$ are chosen. Four uniform context frames complete the budget. The gap $g$ is half the spacing that uniform sampling would use, which allows several frames on one long event but forbids near-duplicates. The procedure is given in Algorithm~\ref{alg:fatsd} and illustrated in Fig.~\ref{fig:pipeline}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\small, node distance=4mm and 4mm,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=white},
+  hot/.style={box, draw=orange!80!black, fill=orange!8},
+  arr/.style={-{Stealth[length=2mm]}, black!70}]
+\node[box] (v) {Video\\$N$ frames};
+\node[box, right=of v] (c) {Coarse grid\\stride 48};
+\node[hot, right=of c] (p) {Top-$R$ peaks\\$\ge r$ apart};
+\node[hot, right=of p] (f) {Refine $\pm r$\\stride 16};
+\node[box, below=7mm of f] (j) {Joint UR-DMU\\re-scoring};
+\node[hot, left=of j] (d) {Min-gap greedy\\$K{-}4$ frames};
+\node[box, left=of d] (u) {+4 uniform\\context};
+\node[box, left=of u] (m) {HolmesVAU-2B\\explanation};
+\draw[arr] (v) -- (c); \draw[arr] (c) -- (p); \draw[arr] (p) -- (f); \draw[arr] (f) -- (j);
+\draw[arr] (j) -- (d); \draw[arr] (d) -- (u); \draw[arr] (u) -- (m);
+\end{tikzpicture}
+\caption{The \fatsd{} pipeline. Encoder calls are spent on a coarse grid and on windows around score peaks only; the final selection enforces a minimum temporal gap. Highlighted boxes differ from ATS.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{algorithm}[!htbp]
+\caption{\fatsd{} frame selection}
+\label{alg:fatsd}
+\begin{algorithmic}[1]
+\Require frames $\mathcal{E}$ encoded by \fats{} with joint scores $s$, video length $N$, budget $K$
+\State $g \gets N/(2K)$; \quad $S \gets \emptyset$
+\For{$f \in \mathcal{E}$ in descending order of $s_f$}
+  \If{$|f-f'|\ge g$ for all $f'\in S$} \State $S\gets S\cup\{f\}$ \EndIf
+  \If{$|S|=K-4$} \textbf{break} \EndIf
+\EndFor
+\State \Return $S\,\cup$ 4 uniformly spaced frames (filled to $K$ if needed)
+\end{algorithmic}
+\end{algorithm}
+
+\section{Design Choices}
+\begin{itemize}
+\item \textbf{Why stride 48.} In the 216-setting ablation (Section~\ref{sec:ablation}) it gives the highest mean event hit; stride 64 and 96 save further calls but cover fewer events.
+\item \textbf{Why joint re-scoring.} UR-DMU is a temporal model. Scoring refined frames separately removes their context and lowers detection by 0.8--0.9 points (Chapter~\ref{ch:results}).
+\item \textbf{Why four uniform frames.} They give the MLLM global context (scene, people, before and after) at a fixed small cost, matching the Holmes-VAU practice of mixing anomaly-focused and uniform frames.
+\item \textbf{Training-free.} Neither method changes any model weights, so both can replace ATS in an existing Holmes-VAU deployment directly.
+\end{itemize}
+All settings (Table~\ref{tab:settings}) were chosen on UCF-Crime and then frozen before XD-Violence was evaluated.
+
+\begin{table}[!htbp]
+\centering
+\caption{Default settings of \fats{} and \fatsd{}.}
+\label{tab:settings}
+\begin{tabular}{llc}
+\toprule
+Symbol & Meaning & Value\\
+\midrule
+$K$ & frames passed to the MLLM & 12\\
+--- & coarse stride (frames) & 48\\
+--- & refinement stride (frames) & 16\\
+$R$ & maximum number of refined peaks & 4\\
+$r$ & refinement radius and peak separation & 8\,s\\
+--- & uniform context frames & 4\\
+$g$ & minimum gap in \fatsd{} & $N/(2K)$\\
+$\tau$ & density floor (as in ATS) & 0.1\\
+\bottomrule
+\end{tabular}
+\end{table}

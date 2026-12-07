@@ -1,0 +1,117 @@
+\chapter{Experimental Setup}\label{ExperimentalSetup}
+
+\section{Overview}
+\fontsize{12pt}{14pt}\selectfont
+This chapter presents the overall experimental setup used for evaluating the performance of the proposed multilayer link prediction framework. The design of the experiments focuses on understanding how structural information flows across layers, how the proposed model learns these interactions, and how the learned representations contribute to improved link prediction accuracy. Since multilayer networks differ widely in density, interlayer alignment, and neighbourhood structure, it is essential to construct a setup that isolates these variations and allows systematic analysis.
+
+The implementation was carried out using Python and graph learning libraries supporting message passing architectures. All models were trained under identical conditions to ensure fairness in comparison. The remainder of this chapter describes the dataset structure assumed in the experiments, the proposed solution approach, and the methodological steps adopted to train, evaluate, and analyze the model.
+
+\section{Dataset Structure}
+\fontsize{12pt}{14pt}\selectfont
+Although multilayer networks can originate from diverse real-world platforms, their structural representation remains consistent: each layer describes a distinct type of interaction, and nodes may participate in multiple layers. For the purpose of modelling, each layer is treated as an independent graph sharing a common (or partially overlapping) set of nodes.
+
+Each layer $G^{(a)} = (V, E^{(a)})$ contains:
+\begin{itemize}
+    \item a common node set $V$ representing users or entities,
+    \item an edge set $E^{(a)}$ representing layer-specific relationships,
+    \item optional node or edge attributes if available.
+\end{itemize}
+
+Multilayer link prediction focuses on inferring missing or future edges within individual layers while allowing information from neighbouring layers to contribute to prediction. This requires a model capable of representing:
+\begin{enumerate}
+    \item intra-layer structural patterns,
+    \item cross-layer similarity and behavioural variation,
+    \item adaptive influence between different layers.
+\end{enumerate}
+
+\section{Proposed Solution: LAMP-GNN}
+\fontsize{12pt}{14pt}\selectfont
+The proposed solution, termed \textbf{LAMP-GNN} (Layer-Adaptive Message Passing with Learnable Interaction Matrices), is built on the principle that connections in one layer may provide information about potential connections in another. Instead of manually defining how layers relate to one another, the model learns these relationships directly from data through a combination of per-layer encoders and trainable cross-layer transformations.
+
+The approach is divided into three major components:
+\begin{enumerate}
+    \item \textbf{Layer-specific graph encoders:} each layer is equipped with a Graph Neural Network that captures its structural characteristics.
+    \item \textbf{Learnable interaction matrices:} these matrices translate structural signals from one layer into another, enabling the model to identify meaningful interlayer dependencies.
+    \item \textbf{Adaptive gating:} a gating mechanism controls how much cross-layer information should influence each node in each layer.
+\end{enumerate}
+
+Through these components, the model constructs fused multilayer embeddings that serve as a compact representation of each node's structural position across the network. These embeddings are then fed into a link prediction module for final scoring.
+
+\section{Methodology}
+\fontsize{12pt}{14pt}\selectfont
+The methodology consists of several sequential stages, from initial graph processing to the final prediction stage. The steps are described below.
+
+\subsection{1. Layer-wise Graph Initialization}
+Each layer is loaded with its adjacency matrix $A^{(a)}$, edge list, and node features if available. Basic preprocessing steps include removal of self-loops, normalization of adjacency matrices, and generating train-validation-test splits for edges.
+
+\subsection{2. Intra-Layer Message Passing}
+For each layer $a$, a graph encoder (GCN, GAT, or similar) computes node embeddings that reflect the local structure:
+\[
+h_i^{(a)} = \mathrm{GNN}_a\left(h_i, \{h_j : j \in \mathcal{N}_a(i)\}\right).
+\]
+This stage captures short-range dependencies and layer-specific neighbourhood patterns.
+
+\subsection{3. Cross-Layer Interaction Modelling}
+To enable communication between layers, the model employs a learnable interaction matrix $R_{ab}$ for every ordered pair of layers $(a,b)$:
+\[
+m_i^{(a \to b)} = R_{ab} \, h_i^{(a)}.
+\]
+This translation allows the representation from layer $a$ to be expressed in the embedding space of layer $b$, reflecting how structural cues from one layer influence another.
+
+\subsection{4. Adaptive Gating Mechanism}
+Since not all layers contribute equally, an adaptive gating function determines the degree of influence:
+\[
+g_{ab}(i) = \sigma\left(\mathrm{MLP} \big( [ h_i^{(a)} \parallel h_i^{(b)} ] \big) \right).
+\]
+The updated embedding for layer $b$ becomes:
+\[
+\tilde{h}_i^{(b)} = h_i^{(b)} + g_{ab}(i)\, m_i^{(a \to b)}.
+\]
+This ensures that only structurally meaningful cross-layer information is incorporated.
+
+\subsection{5. Embedding Fusion}
+After multiple rounds of message passing and interlayer translation, final embeddings are produced by combining layer outputs. Depending on the configuration, fusion may involve averaging, concatenation, or a trainable weighted combination.
+
+\subsection{6. Link Prediction Head}
+The final step uses a multi-layer perceptron (MLP) to compute link likelihood:
+\[
+\mathrm{score}(u,v) = \sigma\big(\mathrm{MLP}( [h_u \parallel h_v \parallel |h_u - h_v| \parallel h_u \odot h_v] )\big).
+\]
+Positive and negative pairs are fed into this module during training using binary cross-entropy loss.
+
+\section{Training and Evaluation Protocol}
+\fontsize{12pt}{14pt}\selectfont
+The training routine follows standard supervised link prediction procedures. Positive samples correspond to existing edges, while negative samples are generated by random node pairing. The evaluation metrics include:
+\begin{itemize}
+    \item AUC-ROC,
+    \item Average Precision (AP),
+    \item Precision@K,
+    \item Recall@K.
+\end{itemize}
+
+The model is trained for multiple epochs, with early stopping based on validation metrics. Hyperparameters such as embedding size, number of layers, learning rate, batch size, and interaction matrix rank are tuned experimentally.
+
+\section{Mathematical Formulation of LAMP-GNN}
+
+\subsection{Intra-Layer Update}
+\[
+h_i^{(a,t+1)} = \mathrm{GNN}_a\left(h_i^{(a,t)}, \mathcal{N}_a(i)\right).
+\]
+
+\subsection{Inter-Layer Translation}
+\[
+m_i^{(a \to b)} = R_{ab}\, h_i^{(a)}.
+\]
+
+\subsection{Gated Fusion}
+\[
+h_i^{(b)} \leftarrow h_i^{(b)} + g_{ab}(i)\, m_i^{(a \to b)}.
+\]
+
+\subsection{Link Prediction}
+\[
+\mathrm{score}(u,v) = \sigma\left(\mathrm{MLP}\left([h_u \parallel h_v \parallel h_u-h_v \parallel h_u \odot h_v]\right)\right).
+\]
+
+The combination of structural encoding, layer translation, adaptive gating, and supervised scoring provides a principled approach to multilayer link prediction that moves beyond static similarity measures.
+

@@ -1,0 +1,13 @@
+<section id="families" class="dark">
+<p class="eyebrow">How the literature is organised</p>
+<h2>Four families, each adding a richer output</h2>
+<div class="ladder">
+<div class="step in" style="--i:0"><p class="out">OUTPUT → error score</p><h3>Normality learning</h3><p class="soft">Learn what normal looks like; flag reconstruction or prediction error.</p><p class="small soft">FFP · MemAE · HF2-VAD</p></div>
+<div class="step in" style="--i:1"><p class="out">OUTPUT → frame score</p><h3>Weak supervision</h3><p class="soft">Train from video-level labels; rank snippets inside each video.</p><p class="small soft">UCF-Crime MIL · UR-DMU · Road Less Seen</p></div>
+<div class="step in" style="--i:2"><p class="out">OUTPUT → score + category</p><h3>Vision-language detection</h3><p class="soft">Align video with text concepts to detect and name anomalies.</p><p class="small soft">VadCLIP · OVVAD · LAVIDA</p></div>
+<div class="step hot in" style="--i:3"><p class="out">OUTPUT → explanation</p><h3>Explainable VAU</h3><p class="soft">Describe what happened, when, and why it is abnormal.</p><p class="small soft">CUVA · Holmes-VAU · VADER</p></div>
+</div>
+<p class="lede">Moving right, the system says more. It also has more ways to be wrong, so grounding the explanation in the right frames becomes the central issue.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-03  TAXONOMY</span><span>03 / 21</span></div>
+<aside>I grouped twelve peer-reviewed papers into four families by what the system outputs. Normality learning outputs an error score. Weak supervision outputs a per-frame score learned from video-level labels. Vision-language detection adds a category name. Explainable video anomaly understanding outputs a natural-language account. The richer the output, the more useful it is to a person, but the more important it becomes that the explanation is grounded in the frames the model actually saw. That is the thread through my thesis.</aside>
+</section>

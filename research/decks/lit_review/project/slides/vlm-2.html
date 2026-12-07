@@ -1,0 +1,11 @@
+<section id="vlm-2">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 3 · Vision-language detection</p><p class="mono small soft">Paper 3 of 3 · results keep each paper’s protocol</p></div>
+<h2>Text concepts name the anomaly</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>No Need For Real Anomaly: MLLM Empowered Zero-Shot Video Anomaly Detection</b></td><td>Z. Dai et al.</td><td>CVPR 2026</td><td>Train with synthetic object anomalies; use an MLLM and token compression for zero-shot frame and pixel detection.</td><td>Object-based pseudo anomaly exposure, MLLM, multiscale projector, reverse-attention token compression.</td><td>Projector ablation: ShanghaiTech frame AUROC 85.28%; UCF 82.06%; XD AP 90.62%; Ped2 pixel AUROC 87.68%.</td><td>Synthetic anomalies may miss real CCTV event structure; the paper evaluates detection, not explanation faithfulness.</td></tr>
+</table>
+<div class="implication"><p class="tag">RESEARCH IMPLICATION</p><p>Synthetic anomaly training helps transfer, while explanation faithfulness remains a separate question.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-09  VISION-LANGUAGE DETECTION</span><span>09 / 21</span></div>
+<aside>The third family brings in language. VadCLIP and open-vocabulary VAD align video features with text descriptions of anomaly classes, so the system can name the event, even unseen classes. LAVIDA goes zero-shot with a multimodal LLM trained on synthetic anomalies. Output is a category, still not an explanation an operator can check.</aside>
+</section>

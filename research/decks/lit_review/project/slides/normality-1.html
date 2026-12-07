@@ -1,0 +1,11 @@
+<section id="normality-1">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 1 · Normality learning</p><p class="mono small soft">Papers 1–2 of 3 · results keep each paper’s protocol</p></div>
+<h2>Learn normal, flag the error</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>Future Frame Prediction for Anomaly Detection – A New Baseline</b></td><td>W. Liu et al.</td><td>CVPR 2018</td><td>Predict the next frame from normal video; use appearance and optical-flow prediction error as anomaly evidence.</td><td>U-Net-like future-frame generator; appearance, flow and adversarial losses.</td><td>Frame AUROC: Ped2 95.4%; Avenue 85.1%; ShanghaiTech 72.8%. AUROC = ∫ TPR dFPR.</td><td>Unexpected but harmless motion can raise error; the score does not describe the event.</td></tr>
+<tr><td><b>Memorizing Normality to Detect Anomaly: Memory-Augmented Deep Autoencoder for Unsupervised Anomaly Detection</b></td><td>D. Gong et al.</td><td>ICCV 2019</td><td>Reconstruct input using a memory of normal prototypes; high residual signals a possible anomaly.</td><td>Encoder, sparse normal-prototype memory, decoder; residual score.</td><td>Frame AUROC: Ped2 94.1%; Avenue 83.3%; ShanghaiTech 71.2%. AUROC = ∫ TPR dFPR.</td><td>A reconstruction residual does not identify intent or cause; performance depends on the normal training scene.</td></tr>
+</table>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-04  NORMALITY LEARNING</span><span>04 / 21</span></div>
+<aside>The first family never sees an anomaly in training. It learns to predict or reconstruct normal frames and treats high error as suspicious. Results are very high on Ped2 and Avenue, single fixed scenes, and fall to the low seventies on ShanghaiTech with many scenes. The output is a number: it cannot tell an operator what happened.</aside>
+</section>

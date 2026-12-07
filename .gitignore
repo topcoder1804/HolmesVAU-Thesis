@@ -1,3 +1,13 @@
 HIVAU-70k
 *.pyc
 ckpts
+.DS_Store
+__pycache__/
+node_modules/
+research/results/*/features/
+*.aux
+*.log
+*.blg
+*.out
+*.synctex.gz
+research/vad_review_2026/.build/

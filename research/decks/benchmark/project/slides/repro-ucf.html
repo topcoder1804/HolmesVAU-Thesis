@@ -1,0 +1,12 @@
+<section id="repro-ucf" class="dark">
+<p class="eyebrow">Result · reproducing the baseline on UCF-Crime</p>
+<h2>Our measurement of the released Holmes-VAU scorer</h2>
+<div class="row">
+<div class="card"><p class="k">PAPER (REPORTED)</p><p class="big" style="color:var(--text-light-soft);">88.96</p><p>AUC reported by Holmes-VAU, CVPR 2025</p></div>
+<div class="card"><p class="k">RELEASED CODE, AS SHIPPED</p><p class="big">86.96</p><p>± 0.12 across 3 runs: the scorer’s dropout is left on, so scores change run to run</p></div>
+<div class="card"><p class="k">DETERMINISTIC (EVAL MODE)</p><p class="big big-amber">86.63</p><p>Same weights with dropout off; this is the baseline every sampler is compared against</p></div>
+</div>
+<p class="lede">We are 2.3 points below the paper with the public 2B checkpoint and scorer. The comparison between samplers is unaffected: all of them use the same scorer and features.</p>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-12  REPRODUCTION</span><span>12 / 22</span></div>
+<aside>Before comparing samplers I checked the baseline. The paper reports 88.96. With the released checkpoint and code I get 86.96 ± 0.12 across three runs. The spread exists because the released sampler never switches the scorer into evaluation mode, so its dropout layers stay active at test time. That is a reproducibility issue I found in the code. With dropout off the result is deterministic, 86.63, and that is the baseline I use. The gap to the paper is likely due to their evaluation setup, which is not fully released, but it does not affect the comparison between samplers, which all share the same scorer and features.</aside>
+</section>

@@ -1,0 +1,43 @@
+\chapter{Experimental Setup}
+\label{ch:setup}
+
+\section{Datasets}
+\begin{itemize}
+\item \textbf{UCF-Crime}~\cite{sultani2018}: all 290 test videos (140 anomalous, 13 anomaly classes such as road accidents, robbery and fighting; 10.3 hours in total, median length 1.0 minute, longest 60 minutes), evaluated with frame-level AUROC. This dataset was used to develop the method.
+\item \textbf{XD-Violence}~\cite{wu2020xd}: 799 of the 800 test videos (500 anomalous; one video failed to decode; 27.0 hours, median length 1.4 minutes, longest 23 minutes), evaluated with frame-level average precision (AP). This dataset was held out: no setting was changed after seeing its results.
+\item \textbf{HIVAU-70k}~\cite{holmesvau}: the video-level judgement and description questions for the 150 test videos that have them (60 from UCF-Crime and 90 from XD-Violence), used to evaluate explanations.
+\end{itemize}
+
+\section{Exact Replay Benchmark}
+Running the MLLM pipeline once per sampler would be slow and would mix sampler effects with run-to-run noise. Instead, the InternViT CLS feature of every 16th frame is cached once (HolmesVAU-2B checkpoint, fp16). Since the encoder processes frames independently, every sampler whose candidate frames lie on this grid can be replayed exactly on a CPU by re-running only UR-DMU on the frames that sampler would have encoded. All nine samplers therefore share one scorer and one feature cache, and differ only in which frames they encode and select.
+
+\section{Samplers Compared}
+\begin{enumerate}
+\item \textbf{Uniform}: $K$ equally spaced frames; no encoder calls.
+\item \textbf{Random}: $K$ random frames (five seeds); no encoder calls.
+\item \textbf{Top-$k$}: the $K$ highest-scoring frames on the dense grid.
+\item \textbf{Top-$k$ + min-gap}: Algorithm~\ref{alg:fatsd} applied to dense scores (an upper reference at full cost).
+\item \textbf{ATS}: the Holmes-VAU sampler (Chapter~\ref{ch:background}).
+\item \textbf{Coarse-ATS}: ATS on the stride-48 grid only.
+\item \textbf{\fats{} (faithful)} and \textbf{\fats{} (joint)}.
+\item \textbf{\fatsd{}}.
+\end{enumerate}
+Sparse uniform grids with strides 32, 48, 64 and 128 are also scored for the detection-versus-cost comparison.
+
+\section{Metrics}
+\begin{itemize}
+\item \textbf{Detection}: AUROC~\cite{fawcett} (UCF-Crime) or AP (XD-Violence) of the score curve interpolated to every frame and pooled over all test videos, following the protocol of Holmes-VAU~\cite{holmesvau}.
+\item \textbf{Evidence}, over anomalous videos: \emph{event hit}, the share of ground-truth anomaly intervals that contain at least one selected frame,
+\begin{equation}
+\text{EventHit}=\frac{1}{|\mathcal{A}|}\sum_{e\in\mathcal{A}}\mathbf{1}\!\left[\exists f\in S: f\in e\right],
+\end{equation}
+where $\mathcal{A}$ is the set of annotated intervals; and \emph{precision}, the share of selected frames that fall inside an anomaly.
+\item \textbf{Cost}: encoder calls per video (exact) and selection time, computed from measured per-frame decode and encode times (0.11\,s per frame on UCF-Crime and 0.10\,s on XD-Violence on the T4).
+\item \textbf{Explanation}: HolmesVAU-2B with greedy decoding answers each question once per sampler. Reported are judgement accuracy (anomalous vs.\ normal, keyword-matched), category accuracy on the 97 anomalous videos, and BLEU-4~\cite{bleu}, METEOR~\cite{meteor}, ROUGE-L~\cite{rouge} and CIDEr~\cite{cider}, computed with the COCO caption evaluation toolkit~\cite{cococap}.
+\item \textbf{Significance}: differences between two samplers are tested with a paired bootstrap over videos with 5{,}000 resamples~\cite{efron}; a 95\% interval that excludes zero is called significant.
+\end{itemize}
+
+\section{Implementation and Compute}
+All code for this thesis is in the public repository \url{https://github.com/topcoder1804/HolmesVAU-Thesis}. It contains the samplers, the feature-caching and exact-replay scripts, the explanation and evaluation scripts, the Colab and Kaggle notebooks, and the per-video results behind every table in this report. The README explains how to obtain the UCF-Crime and XD-Violence test videos from public mirrors of the official releases, and how to download the HolmesVAU-2B model from Hugging Face. The cached encoder features (about 430\,MB) are not committed, but can be regenerated with the feature-extraction script.
+
+Feature extraction and explanation generation ran on Kaggle notebooks with two NVIDIA T4 GPUs (fp16, since the T4 does not support bf16), using two shards in parallel. Videos were fetched from the Hugging Face hub with retry and back-off to handle rate limits, and interrupted runs were resumed from cached features and completed answers. Replay, metrics and statistics ran on a CPU. All code is in the project repository under \texttt{experiments/benchmark}.

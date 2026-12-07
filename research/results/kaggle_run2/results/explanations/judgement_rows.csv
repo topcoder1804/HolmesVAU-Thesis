@@ -1,0 +1,751 @@
+method,dataset,video,binary_correct,anomalous,category_correct
+Uniform,ucf-crime,Abuse028_x264,1,True,0.0
+Top-k,ucf-crime,Abuse028_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Abuse028_x264,1,True,0.0
+Fast-ATS,ucf-crime,Abuse028_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Abuse028_x264,1,True,0.0
+Uniform,ucf-crime,Arrest007_x264,1,True,0.0
+Top-k,ucf-crime,Arrest007_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Arrest007_x264,1,True,0.0
+Fast-ATS,ucf-crime,Arrest007_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Arrest007_x264,1,True,0.0
+Uniform,ucf-crime,Arson016_x264,1,True,1.0
+Top-k,ucf-crime,Arson016_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Arson016_x264,1,True,1.0
+Fast-ATS,ucf-crime,Arson016_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,Arson016_x264,1,True,1.0
+Uniform,ucf-crime,Arson011_x264,1,True,0.0
+Top-k,ucf-crime,Arson011_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Arson011_x264,1,True,0.0
+Fast-ATS,ucf-crime,Arson011_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Arson011_x264,1,True,0.0
+Uniform,ucf-crime,Assault010_x264,1,True,0.0
+Top-k,ucf-crime,Assault010_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Assault010_x264,1,True,0.0
+Fast-ATS,ucf-crime,Assault010_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Assault010_x264,1,True,0.0
+Uniform,ucf-crime,Burglary092_x264,1,True,0.0
+Top-k,ucf-crime,Burglary092_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Burglary092_x264,1,True,0.0
+Fast-ATS,ucf-crime,Burglary092_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Burglary092_x264,1,True,0.0
+Uniform,ucf-crime,Burglary079_x264,1,True,1.0
+Top-k,ucf-crime,Burglary079_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Burglary079_x264,1,True,0.0
+Fast-ATS,ucf-crime,Burglary079_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,Burglary079_x264,1,True,0.0
+Uniform,ucf-crime,Burglary024_x264,0,True,0.0
+Top-k,ucf-crime,Burglary024_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Burglary024_x264,0,True,0.0
+Fast-ATS,ucf-crime,Burglary024_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,Burglary024_x264,0,True,0.0
+Uniform,ucf-crime,Burglary037_x264,1,True,1.0
+Top-k,ucf-crime,Burglary037_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Burglary037_x264,1,True,0.0
+Fast-ATS,ucf-crime,Burglary037_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Burglary037_x264,1,True,0.0
+Uniform,ucf-crime,Explosion016_x264,1,True,1.0
+Top-k,ucf-crime,Explosion016_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Explosion016_x264,0,True,0.0
+Fast-ATS,ucf-crime,Explosion016_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,Explosion016_x264,1,True,1.0
+Uniform,ucf-crime,Explosion021_x264,1,True,0.0
+Top-k,ucf-crime,Explosion021_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Explosion021_x264,1,True,0.0
+Fast-ATS,ucf-crime,Explosion021_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Explosion021_x264,1,True,0.0
+Uniform,ucf-crime,Explosion028_x264,1,True,0.0
+Top-k,ucf-crime,Explosion028_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Explosion028_x264,1,True,0.0
+Fast-ATS,ucf-crime,Explosion028_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Explosion028_x264,1,True,0.0
+Uniform,ucf-crime,Explosion022_x264,1,True,0.0
+Top-k,ucf-crime,Explosion022_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Explosion022_x264,1,True,0.0
+Fast-ATS,ucf-crime,Explosion022_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Explosion022_x264,1,True,0.0
+Uniform,ucf-crime,Explosion035_x264,1,True,0.0
+Top-k,ucf-crime,Explosion035_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Explosion035_x264,1,True,0.0
+Fast-ATS,ucf-crime,Explosion035_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Explosion035_x264,1,True,0.0
+Uniform,ucf-crime,Fighting033_x264,1,True,1.0
+Top-k,ucf-crime,Fighting033_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Fighting033_x264,1,True,1.0
+Fast-ATS,ucf-crime,Fighting033_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,Fighting033_x264,1,True,1.0
+Uniform,ucf-crime,RoadAccidents122_x264,0,True,0.0
+Top-k,ucf-crime,RoadAccidents122_x264,0,True,0.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents122_x264,0,True,0.0
+Fast-ATS,ucf-crime,RoadAccidents122_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,RoadAccidents122_x264,0,True,0.0
+Uniform,ucf-crime,RoadAccidents125_x264,1,True,1.0
+Top-k,ucf-crime,RoadAccidents125_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents125_x264,1,True,1.0
+Fast-ATS,ucf-crime,RoadAccidents125_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,RoadAccidents125_x264,1,True,1.0
+Uniform,ucf-crime,RoadAccidents131_x264,1,True,1.0
+Top-k,ucf-crime,RoadAccidents131_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents131_x264,1,True,1.0
+Fast-ATS,ucf-crime,RoadAccidents131_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,RoadAccidents131_x264,1,True,1.0
+Uniform,ucf-crime,RoadAccidents016_x264,1,True,1.0
+Top-k,ucf-crime,RoadAccidents016_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents016_x264,1,True,1.0
+Fast-ATS,ucf-crime,RoadAccidents016_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,RoadAccidents016_x264,1,True,1.0
+Uniform,ucf-crime,RoadAccidents020_x264,1,True,1.0
+Top-k,ucf-crime,RoadAccidents020_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents020_x264,1,True,1.0
+Fast-ATS,ucf-crime,RoadAccidents020_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,RoadAccidents020_x264,1,True,1.0
+Uniform,ucf-crime,RoadAccidents021_x264,1,True,0.0
+Top-k,ucf-crime,RoadAccidents021_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents021_x264,1,True,0.0
+Fast-ATS,ucf-crime,RoadAccidents021_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,RoadAccidents021_x264,1,True,0.0
+Uniform,ucf-crime,RoadAccidents009_x264,0,True,0.0
+Top-k,ucf-crime,RoadAccidents009_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,RoadAccidents009_x264,0,True,0.0
+Fast-ATS,ucf-crime,RoadAccidents009_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,RoadAccidents009_x264,1,True,1.0
+Uniform,ucf-crime,Robbery050_x264,0,True,0.0
+Top-k,ucf-crime,Robbery050_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Robbery050_x264,1,True,0.0
+Fast-ATS,ucf-crime,Robbery050_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,Robbery050_x264,0,True,0.0
+Uniform,ucf-crime,Shooting034_x264,1,True,0.0
+Top-k,ucf-crime,Shooting034_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shooting034_x264,1,True,0.0
+Fast-ATS,ucf-crime,Shooting034_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shooting034_x264,1,True,0.0
+Uniform,ucf-crime,Shooting013_x264,1,True,0.0
+Top-k,ucf-crime,Shooting013_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shooting013_x264,1,True,0.0
+Fast-ATS,ucf-crime,Shooting013_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shooting013_x264,1,True,0.0
+Uniform,ucf-crime,Shooting046_x264,1,True,0.0
+Top-k,ucf-crime,Shooting046_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shooting046_x264,1,True,0.0
+Fast-ATS,ucf-crime,Shooting046_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shooting046_x264,1,True,0.0
+Uniform,ucf-crime,Shooting018_x264,1,True,0.0
+Top-k,ucf-crime,Shooting018_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shooting018_x264,1,True,0.0
+Fast-ATS,ucf-crime,Shooting018_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shooting018_x264,1,True,0.0
+Uniform,ucf-crime,Shooting033_x264,0,False,
+Top-k,ucf-crime,Shooting033_x264,0,False,
+ATS (Holmes-VAU),ucf-crime,Shooting033_x264,0,False,
+Fast-ATS,ucf-crime,Shooting033_x264,0,False,
+Fast-ATS-D,ucf-crime,Shooting033_x264,0,False,
+Uniform,ucf-crime,Shooting004_x264,1,True,0.0
+Top-k,ucf-crime,Shooting004_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Shooting004_x264,1,True,1.0
+Fast-ATS,ucf-crime,Shooting004_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shooting004_x264,1,True,0.0
+Uniform,ucf-crime,Shoplifting027_x264,1,True,0.0
+Top-k,ucf-crime,Shoplifting027_x264,0,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shoplifting027_x264,1,True,0.0
+Fast-ATS,ucf-crime,Shoplifting027_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shoplifting027_x264,1,True,0.0
+Uniform,ucf-crime,Shoplifting029_x264,0,True,0.0
+Top-k,ucf-crime,Shoplifting029_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shoplifting029_x264,0,True,0.0
+Fast-ATS,ucf-crime,Shoplifting029_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,Shoplifting029_x264,1,True,0.0
+Uniform,ucf-crime,Shoplifting031_x264,0,True,0.0
+Top-k,ucf-crime,Shoplifting031_x264,0,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shoplifting031_x264,0,True,0.0
+Fast-ATS,ucf-crime,Shoplifting031_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,Shoplifting031_x264,0,True,0.0
+Uniform,ucf-crime,Shoplifting007_x264,1,True,1.0
+Top-k,ucf-crime,Shoplifting007_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shoplifting007_x264,1,True,1.0
+Fast-ATS,ucf-crime,Shoplifting007_x264,0,True,0.0
+Fast-ATS-D,ucf-crime,Shoplifting007_x264,0,True,0.0
+Uniform,ucf-crime,Shoplifting010_x264,1,True,0.0
+Top-k,ucf-crime,Shoplifting010_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Shoplifting010_x264,0,True,0.0
+Fast-ATS,ucf-crime,Shoplifting010_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Shoplifting010_x264,1,True,0.0
+Uniform,ucf-crime,Shoplifting028_x264,1,True,0.0
+Top-k,ucf-crime,Shoplifting028_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Shoplifting028_x264,1,True,1.0
+Fast-ATS,ucf-crime,Shoplifting028_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,Shoplifting028_x264,1,True,1.0
+Uniform,ucf-crime,Stealing058_x264,1,True,1.0
+Top-k,ucf-crime,Stealing058_x264,1,True,1.0
+ATS (Holmes-VAU),ucf-crime,Stealing058_x264,1,True,1.0
+Fast-ATS,ucf-crime,Stealing058_x264,1,True,1.0
+Fast-ATS-D,ucf-crime,Stealing058_x264,1,True,1.0
+Uniform,ucf-crime,Vandalism028_x264,1,True,0.0
+Top-k,ucf-crime,Vandalism028_x264,1,True,0.0
+ATS (Holmes-VAU),ucf-crime,Vandalism028_x264,1,True,0.0
+Fast-ATS,ucf-crime,Vandalism028_x264,1,True,0.0
+Fast-ATS-D,ucf-crime,Vandalism028_x264,1,True,0.0
+Uniform,ucf-crime,Normal_Videos_439_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_439_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_439_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_439_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_439_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_453_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_453_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_453_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_453_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_453_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_909_x264,0,False,
+Top-k,ucf-crime,Normal_Videos_909_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_909_x264,0,False,
+Fast-ATS,ucf-crime,Normal_Videos_909_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_909_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_175_x264,0,False,
+Top-k,ucf-crime,Normal_Videos_175_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_175_x264,0,False,
+Fast-ATS,ucf-crime,Normal_Videos_175_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_175_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_365_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_365_x264,0,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_365_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_365_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_365_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_686_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_686_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_686_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_686_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_686_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_656_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_656_x264,0,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_656_x264,0,False,
+Fast-ATS,ucf-crime,Normal_Videos_656_x264,0,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_656_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_360_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_360_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_360_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_360_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_360_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_871_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_871_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_871_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_871_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_871_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_189_x264,0,False,
+Top-k,ucf-crime,Normal_Videos_189_x264,0,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_189_x264,0,False,
+Fast-ATS,ucf-crime,Normal_Videos_189_x264,0,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_189_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_931_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_931_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_931_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_931_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_931_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_641_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_641_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_641_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_641_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_641_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_203_x264,0,False,
+Top-k,ucf-crime,Normal_Videos_203_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_203_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_203_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_203_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_182_x264,0,False,
+Top-k,ucf-crime,Normal_Videos_182_x264,0,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_182_x264,0,False,
+Fast-ATS,ucf-crime,Normal_Videos_182_x264,0,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_182_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_018_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_018_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_018_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_018_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_018_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_902_x264,0,False,
+Top-k,ucf-crime,Normal_Videos_902_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_902_x264,0,False,
+Fast-ATS,ucf-crime,Normal_Videos_902_x264,0,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_902_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_196_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_196_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_196_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_196_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_196_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_904_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_904_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_904_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_904_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_904_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_010_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_010_x264,0,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_010_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_010_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_010_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_247_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_247_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_247_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_247_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_247_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_782_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_782_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_782_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_782_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_782_x264,0,False,
+Uniform,ucf-crime,Normal_Videos_935_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_935_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_935_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_935_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_935_x264,1,False,
+Uniform,ucf-crime,Normal_Videos_905_x264,1,False,
+Top-k,ucf-crime,Normal_Videos_905_x264,1,False,
+ATS (Holmes-VAU),ucf-crime,Normal_Videos_905_x264,1,False,
+Fast-ATS,ucf-crime,Normal_Videos_905_x264,1,False,
+Fast-ATS-D,ucf-crime,Normal_Videos_905_x264,1,False,
+Uniform,xd-violence,v=Hnfy9XhlIPM__#1_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=Hnfy9XhlIPM__#1_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=Hnfy9XhlIPM__#1_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=Hnfy9XhlIPM__#1_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=Hnfy9XhlIPM__#1_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=Y43UkfAe_bc__#00-00-00_00-01-40_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=Y43UkfAe_bc__#00-00-00_00-01-40_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=Y43UkfAe_bc__#00-00-00_00-01-40_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=Y43UkfAe_bc__#00-00-00_00-01-40_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=Y43UkfAe_bc__#00-00-00_00-01-40_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=ZnFlL84K7HE__#00-27-53_00-34-45_label_B4-0-0,1,True,0.0
+Top-k,xd-violence,v=ZnFlL84K7HE__#00-27-53_00-34-45_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=ZnFlL84K7HE__#00-27-53_00-34-45_label_B4-0-0,1,True,0.0
+Fast-ATS,xd-violence,v=ZnFlL84K7HE__#00-27-53_00-34-45_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=ZnFlL84K7HE__#00-27-53_00-34-45_label_B4-0-0,1,True,0.0
+Uniform,xd-violence,v=1io9Uh54Vhg__#1_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=1io9Uh54Vhg__#1_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=1io9Uh54Vhg__#1_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=1io9Uh54Vhg__#1_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=1io9Uh54Vhg__#1_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=3WmMhircZOc__#1_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=3WmMhircZOc__#1_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=3WmMhircZOc__#1_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=3WmMhircZOc__#1_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=3WmMhircZOc__#1_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=zI0q5UDP47g__#1_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=zI0q5UDP47g__#1_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=zI0q5UDP47g__#1_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=zI0q5UDP47g__#1_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=zI0q5UDP47g__#1_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=FRj2K0ulD8Q__#00-00-00_00-00-57_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=FRj2K0ulD8Q__#00-00-00_00-00-57_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=FRj2K0ulD8Q__#00-00-00_00-00-57_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=FRj2K0ulD8Q__#00-00-00_00-00-57_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=FRj2K0ulD8Q__#00-00-00_00-00-57_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=Dh-3BlhAOnE__#00-00-00_00-13-36_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=Dh-3BlhAOnE__#00-00-00_00-13-36_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=Dh-3BlhAOnE__#00-00-00_00-13-36_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=Dh-3BlhAOnE__#00-00-00_00-13-36_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=Dh-3BlhAOnE__#00-00-00_00-13-36_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=UzxuX79xq4s__#1_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=UzxuX79xq4s__#1_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=UzxuX79xq4s__#1_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=UzxuX79xq4s__#1_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=UzxuX79xq4s__#1_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=CoxsDkB-rWU__#00-07-06_00-10-30_label_B4-0-0,1,True,1.0
+Top-k,xd-violence,v=CoxsDkB-rWU__#00-07-06_00-10-30_label_B4-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=CoxsDkB-rWU__#00-07-06_00-10-30_label_B4-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=CoxsDkB-rWU__#00-07-06_00-10-30_label_B4-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=CoxsDkB-rWU__#00-07-06_00-10-30_label_B4-0-0,1,True,1.0
+Uniform,xd-violence,v=k98yVPXiYoU__#1_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=k98yVPXiYoU__#1_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=k98yVPXiYoU__#1_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=k98yVPXiYoU__#1_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=k98yVPXiYoU__#1_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=SMy2_qNO2Y0__#00-01-50_00-03-13_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=SMy2_qNO2Y0__#00-01-50_00-03-13_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=SMy2_qNO2Y0__#00-01-50_00-03-13_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=SMy2_qNO2Y0__#00-01-50_00-03-13_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=SMy2_qNO2Y0__#00-01-50_00-03-13_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=Q7NpJXOTiMY__#1_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=Q7NpJXOTiMY__#1_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=Q7NpJXOTiMY__#1_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=Q7NpJXOTiMY__#1_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=Q7NpJXOTiMY__#1_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=wPkBaI6vOv0__#00-00-00_00-01-00_label_G-0-0,1,True,0.0
+Top-k,xd-violence,v=wPkBaI6vOv0__#00-00-00_00-01-00_label_G-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,v=wPkBaI6vOv0__#00-00-00_00-01-00_label_G-0-0,1,True,0.0
+Fast-ATS,xd-violence,v=wPkBaI6vOv0__#00-00-00_00-01-00_label_G-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,v=wPkBaI6vOv0__#00-00-00_00-01-00_label_G-0-0,1,True,0.0
+Uniform,xd-violence,v=CUr-Mg8Hmh0__#1_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=CUr-Mg8Hmh0__#1_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=CUr-Mg8Hmh0__#1_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=CUr-Mg8Hmh0__#1_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=CUr-Mg8Hmh0__#1_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=v_LxqgpRouM__#1_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=v_LxqgpRouM__#1_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=v_LxqgpRouM__#1_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=v_LxqgpRouM__#1_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=v_LxqgpRouM__#1_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=qyTGi0N4OVg__#1_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=qyTGi0N4OVg__#1_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=qyTGi0N4OVg__#1_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=qyTGi0N4OVg__#1_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=qyTGi0N4OVg__#1_label_G-0-0,1,True,1.0
+Uniform,xd-violence,Spectre.2015__#02-15-30_02-16-05_label_G-0-0,1,True,1.0
+Top-k,xd-violence,Spectre.2015__#02-15-30_02-16-05_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Spectre.2015__#02-15-30_02-16-05_label_G-0-0,1,True,0.0
+Fast-ATS,xd-violence,Spectre.2015__#02-15-30_02-16-05_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Spectre.2015__#02-15-30_02-16-05_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=ONsmJAyFAAw__#1_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=ONsmJAyFAAw__#1_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=ONsmJAyFAAw__#1_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=ONsmJAyFAAw__#1_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=ONsmJAyFAAw__#1_label_G-0-0,1,True,1.0
+Uniform,xd-violence,v=ZkUciDD55kA__#00-00-00_00-00-30_label_G-0-0,1,True,1.0
+Top-k,xd-violence,v=ZkUciDD55kA__#00-00-00_00-00-30_label_G-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=ZkUciDD55kA__#00-00-00_00-00-30_label_G-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=ZkUciDD55kA__#00-00-00_00-00-30_label_G-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=ZkUciDD55kA__#00-00-00_00-00-30_label_G-0-0,1,True,1.0
+Uniform,xd-violence,The.Bourne.Ultimatum.2007__#01-26-27_01-28-03_label_B2-B6-0,1,True,1.0
+Top-k,xd-violence,The.Bourne.Ultimatum.2007__#01-26-27_01-28-03_label_B2-B6-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,The.Bourne.Ultimatum.2007__#01-26-27_01-28-03_label_B2-B6-0,1,True,1.0
+Fast-ATS,xd-violence,The.Bourne.Ultimatum.2007__#01-26-27_01-28-03_label_B2-B6-0,1,True,1.0
+Fast-ATS-D,xd-violence,The.Bourne.Ultimatum.2007__#01-26-27_01-28-03_label_B2-B6-0,1,True,1.0
+Uniform,xd-violence,Casino.Royale.2006__#01-46-40_01-47-14_label_B6-0-0,1,True,1.0
+Top-k,xd-violence,Casino.Royale.2006__#01-46-40_01-47-14_label_B6-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Casino.Royale.2006__#01-46-40_01-47-14_label_B6-0-0,1,True,1.0
+Fast-ATS,xd-violence,Casino.Royale.2006__#01-46-40_01-47-14_label_B6-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Casino.Royale.2006__#01-46-40_01-47-14_label_B6-0-0,1,True,1.0
+Uniform,xd-violence,v=qqsd-cZr01k__#00-06-10_00-07-19_label_B6-0-0,1,True,1.0
+Top-k,xd-violence,v=qqsd-cZr01k__#00-06-10_00-07-19_label_B6-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=qqsd-cZr01k__#00-06-10_00-07-19_label_B6-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=qqsd-cZr01k__#00-06-10_00-07-19_label_B6-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=qqsd-cZr01k__#00-06-10_00-07-19_label_B6-0-0,1,True,1.0
+Uniform,xd-violence,Casino.Royale.2006__#00-51-16_00-52-41_label_B1-B6-0,1,True,0.0
+Top-k,xd-violence,Casino.Royale.2006__#00-51-16_00-52-41_label_B1-B6-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Casino.Royale.2006__#00-51-16_00-52-41_label_B1-B6-0,1,True,0.0
+Fast-ATS,xd-violence,Casino.Royale.2006__#00-51-16_00-52-41_label_B1-B6-0,1,True,0.0
+Fast-ATS-D,xd-violence,Casino.Royale.2006__#00-51-16_00-52-41_label_B1-B6-0,1,True,0.0
+Uniform,xd-violence,v=uBXprlsmd18__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Top-k,xd-violence,v=uBXprlsmd18__#00-03-00_00-04-09_label_B6-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,v=uBXprlsmd18__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=uBXprlsmd18__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=uBXprlsmd18__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Uniform,xd-violence,v=iHuggczItBk__#00-03-00_00-03-55_label_B6-0-0,0,True,0.0
+Top-k,xd-violence,v=iHuggczItBk__#00-03-00_00-03-55_label_B6-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=iHuggczItBk__#00-03-00_00-03-55_label_B6-0-0,0,True,0.0
+Fast-ATS,xd-violence,v=iHuggczItBk__#00-03-00_00-03-55_label_B6-0-0,0,True,0.0
+Fast-ATS-D,xd-violence,v=iHuggczItBk__#00-03-00_00-03-55_label_B6-0-0,0,True,0.0
+Uniform,xd-violence,Fast.Furious.2009__#01-18-00_01-19-00_label_B2-B6-0,1,True,1.0
+Top-k,xd-violence,Fast.Furious.2009__#01-18-00_01-19-00_label_B2-B6-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,Fast.Furious.2009__#01-18-00_01-19-00_label_B2-B6-0,1,True,1.0
+Fast-ATS,xd-violence,Fast.Furious.2009__#01-18-00_01-19-00_label_B2-B6-0,1,True,1.0
+Fast-ATS-D,xd-violence,Fast.Furious.2009__#01-18-00_01-19-00_label_B2-B6-0,1,True,1.0
+Uniform,xd-violence,v=EOAfl8yMiN8__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Top-k,xd-violence,v=EOAfl8yMiN8__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=EOAfl8yMiN8__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=EOAfl8yMiN8__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=EOAfl8yMiN8__#00-03-00_00-04-09_label_B6-0-0,1,True,1.0
+Uniform,xd-violence,v=Dn_SDu22WpM__#00-08-35_00-10-05_label_B6-0-0,1,True,1.0
+Top-k,xd-violence,v=Dn_SDu22WpM__#00-08-35_00-10-05_label_B6-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=Dn_SDu22WpM__#00-08-35_00-10-05_label_B6-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=Dn_SDu22WpM__#00-08-35_00-10-05_label_B6-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=Dn_SDu22WpM__#00-08-35_00-10-05_label_B6-0-0,1,True,1.0
+Uniform,xd-violence,Skyfall.2012__#00-03-22_00-03-40_label_B6-0-0,1,True,1.0
+Top-k,xd-violence,Skyfall.2012__#00-03-22_00-03-40_label_B6-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Skyfall.2012__#00-03-22_00-03-40_label_B6-0-0,1,True,1.0
+Fast-ATS,xd-violence,Skyfall.2012__#00-03-22_00-03-40_label_B6-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Skyfall.2012__#00-03-22_00-03-40_label_B6-0-0,1,True,1.0
+Uniform,xd-violence,v=pMtu7fOHdII__#1_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,v=pMtu7fOHdII__#1_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=pMtu7fOHdII__#1_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=pMtu7fOHdII__#1_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=pMtu7fOHdII__#1_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,Casino.Royale.2006__#00-50-05_00-51-16_label_B1-B2-B6,1,True,1.0
+Top-k,xd-violence,Casino.Royale.2006__#00-50-05_00-51-16_label_B1-B2-B6,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Casino.Royale.2006__#00-50-05_00-51-16_label_B1-B2-B6,1,True,1.0
+Fast-ATS,xd-violence,Casino.Royale.2006__#00-50-05_00-51-16_label_B1-B2-B6,1,True,1.0
+Fast-ATS-D,xd-violence,Casino.Royale.2006__#00-50-05_00-51-16_label_B1-B2-B6,1,True,1.0
+Uniform,xd-violence,v=Y1hxr1MWLjM__#1_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,v=Y1hxr1MWLjM__#1_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=Y1hxr1MWLjM__#1_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=Y1hxr1MWLjM__#1_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=Y1hxr1MWLjM__#1_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,Ip.Man.3.2015__#00-46-08_00-54-20_label_B1-0-0,1,True,0.0
+Top-k,xd-violence,Ip.Man.3.2015__#00-46-08_00-54-20_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Ip.Man.3.2015__#00-46-08_00-54-20_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,Ip.Man.3.2015__#00-46-08_00-54-20_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Ip.Man.3.2015__#00-46-08_00-54-20_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,Deadpool.2.2018__#0-50-30_0-51-20_label_B1-0-0,1,True,0.0
+Top-k,xd-violence,Deadpool.2.2018__#0-50-30_0-51-20_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Deadpool.2.2018__#0-50-30_0-51-20_label_B1-0-0,1,True,0.0
+Fast-ATS,xd-violence,Deadpool.2.2018__#0-50-30_0-51-20_label_B1-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,Deadpool.2.2018__#0-50-30_0-51-20_label_B1-0-0,1,True,0.0
+Uniform,xd-violence,v=cuUK-3MNqtw__#1_label_B1-0-0,0,True,0.0
+Top-k,xd-violence,v=cuUK-3MNqtw__#1_label_B1-0-0,0,True,0.0
+ATS (Holmes-VAU),xd-violence,v=cuUK-3MNqtw__#1_label_B1-0-0,0,True,0.0
+Fast-ATS,xd-violence,v=cuUK-3MNqtw__#1_label_B1-0-0,0,True,0.0
+Fast-ATS-D,xd-violence,v=cuUK-3MNqtw__#1_label_B1-0-0,0,True,0.0
+Uniform,xd-violence,Fast.Furious.6.2013__#01-38-33_01-39-20_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,Fast.Furious.6.2013__#01-38-33_01-39-20_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Fast.Furious.6.2013__#01-38-33_01-39-20_label_B1-0-0,0,True,0.0
+Fast-ATS,xd-violence,Fast.Furious.6.2013__#01-38-33_01-39-20_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Fast.Furious.6.2013__#01-38-33_01-39-20_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,Deadpool.2016__#0-18-58_0-19-20_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,Deadpool.2016__#0-18-58_0-19-20_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Deadpool.2016__#0-18-58_0-19-20_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,Deadpool.2016__#0-18-58_0-19-20_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Deadpool.2016__#0-18-58_0-19-20_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,Ip.Man.2008__#01-14-31_01-15-24_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,Ip.Man.2008__#01-14-31_01-15-24_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Ip.Man.2008__#01-14-31_01-15-24_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,Ip.Man.2008__#01-14-31_01-15-24_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Ip.Man.2008__#01-14-31_01-15-24_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,v=MqrNCb2N5to__#1_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,v=MqrNCb2N5to__#1_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=MqrNCb2N5to__#1_label_B1-0-0,0,True,0.0
+Fast-ATS,xd-violence,v=MqrNCb2N5to__#1_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=MqrNCb2N5to__#1_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#01-18-40_01-19-00_label_B1-0-0,1,True,0.0
+Top-k,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#01-18-40_01-19-00_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Taken.2.UNRATED.EXTENDED.2012__#01-18-40_01-19-00_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#01-18-40_01-19-00_label_B1-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#01-18-40_01-19-00_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,v=q_DhkdHGXos__#1_label_B1-0-0,1,True,1.0
+Top-k,xd-violence,v=q_DhkdHGXos__#1_label_B1-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=q_DhkdHGXos__#1_label_B1-0-0,1,True,1.0
+Fast-ATS,xd-violence,v=q_DhkdHGXos__#1_label_B1-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=q_DhkdHGXos__#1_label_B1-0-0,1,True,1.0
+Uniform,xd-violence,City.of.God.2002__#01-52-20_01-54-32_label_B2-0-0,1,True,1.0
+Top-k,xd-violence,City.of.God.2002__#01-52-20_01-54-32_label_B2-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,City.of.God.2002__#01-52-20_01-54-32_label_B2-0-0,1,True,1.0
+Fast-ATS,xd-violence,City.of.God.2002__#01-52-20_01-54-32_label_B2-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,City.of.God.2002__#01-52-20_01-54-32_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Skyfall.2012__#01-57-40_01-58-00_label_B2-0-0,1,True,1.0
+Top-k,xd-violence,Skyfall.2012__#01-57-40_01-58-00_label_B2-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Skyfall.2012__#01-57-40_01-58-00_label_B2-0-0,1,True,1.0
+Fast-ATS,xd-violence,Skyfall.2012__#01-57-40_01-58-00_label_B2-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Skyfall.2012__#01-57-40_01-58-00_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Mission.Impossible.II.2000__#01-38-25_01-38-41_label_B2-B5-0,1,True,0.0
+Top-k,xd-violence,Mission.Impossible.II.2000__#01-38-25_01-38-41_label_B2-B5-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,Mission.Impossible.II.2000__#01-38-25_01-38-41_label_B2-B5-0,1,True,0.0
+Fast-ATS,xd-violence,Mission.Impossible.II.2000__#01-38-25_01-38-41_label_B2-B5-0,1,True,0.0
+Fast-ATS-D,xd-violence,Mission.Impossible.II.2000__#01-38-25_01-38-41_label_B2-B5-0,1,True,0.0
+Uniform,xd-violence,Rush.Hour.1998.BluRay__#00-08-08_00-09-15_label_B2-B6-G,1,True,0.0
+Top-k,xd-violence,Rush.Hour.1998.BluRay__#00-08-08_00-09-15_label_B2-B6-G,1,True,0.0
+ATS (Holmes-VAU),xd-violence,Rush.Hour.1998.BluRay__#00-08-08_00-09-15_label_B2-B6-G,1,True,0.0
+Fast-ATS,xd-violence,Rush.Hour.1998.BluRay__#00-08-08_00-09-15_label_B2-B6-G,1,True,0.0
+Fast-ATS-D,xd-violence,Rush.Hour.1998.BluRay__#00-08-08_00-09-15_label_B2-B6-G,1,True,0.0
+Uniform,xd-violence,The.Bourne.Ultimatum.2007__#01-44-02_01-44-11_label_B2-0-0,1,True,1.0
+Top-k,xd-violence,The.Bourne.Ultimatum.2007__#01-44-02_01-44-11_label_B2-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,The.Bourne.Ultimatum.2007__#01-44-02_01-44-11_label_B2-0-0,1,True,1.0
+Fast-ATS,xd-violence,The.Bourne.Ultimatum.2007__#01-44-02_01-44-11_label_B2-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,The.Bourne.Ultimatum.2007__#01-44-02_01-44-11_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Tropa.de.Elite.2.2010__#00-46-11_00-46-50_label_B2-0-0,1,True,1.0
+Top-k,xd-violence,Tropa.de.Elite.2.2010__#00-46-11_00-46-50_label_B2-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Tropa.de.Elite.2.2010__#00-46-11_00-46-50_label_B2-0-0,1,True,1.0
+Fast-ATS,xd-violence,Tropa.de.Elite.2.2010__#00-46-11_00-46-50_label_B2-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Tropa.de.Elite.2.2010__#00-46-11_00-46-50_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Sin.City.2005__#0-32-00_0-32-16_label_B2-0-0,1,True,1.0
+Top-k,xd-violence,Sin.City.2005__#0-32-00_0-32-16_label_B2-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Sin.City.2005__#0-32-00_0-32-16_label_B2-0-0,1,True,1.0
+Fast-ATS,xd-violence,Sin.City.2005__#0-32-00_0-32-16_label_B2-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,Sin.City.2005__#0-32-00_0-32-16_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Sin.City.2005__#0-43-45_0-44-01_label_B2-0-0,1,True,1.0
+Top-k,xd-violence,Sin.City.2005__#0-43-45_0-44-01_label_B2-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Sin.City.2005__#0-43-45_0-44-01_label_B2-0-0,1,True,1.0
+Fast-ATS,xd-violence,Sin.City.2005__#0-43-45_0-44-01_label_B2-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Sin.City.2005__#0-43-45_0-44-01_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Mission.Impossible.II.2000__#01-46-20_01-47-11_label_B2-B6-0,1,True,1.0
+Top-k,xd-violence,Mission.Impossible.II.2000__#01-46-20_01-47-11_label_B2-B6-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Mission.Impossible.II.2000__#01-46-20_01-47-11_label_B2-B6-0,1,True,1.0
+Fast-ATS,xd-violence,Mission.Impossible.II.2000__#01-46-20_01-47-11_label_B2-B6-0,1,True,1.0
+Fast-ATS-D,xd-violence,Mission.Impossible.II.2000__#01-46-20_01-47-11_label_B2-B6-0,1,True,1.0
+Uniform,xd-violence,The.Hurt.Locker.2008__#01-02-10_01-03-55_label_B2-0-0,0,True,0.0
+Top-k,xd-violence,The.Hurt.Locker.2008__#01-02-10_01-03-55_label_B2-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,The.Hurt.Locker.2008__#01-02-10_01-03-55_label_B2-0-0,0,True,0.0
+Fast-ATS,xd-violence,The.Hurt.Locker.2008__#01-02-10_01-03-55_label_B2-0-0,0,True,0.0
+Fast-ATS-D,xd-violence,The.Hurt.Locker.2008__#01-02-10_01-03-55_label_B2-0-0,1,True,1.0
+Uniform,xd-violence,Yellow.Sea.2010__#01-58-30_01-59-27_label_B5-0-0,1,True,0.0
+Top-k,xd-violence,Yellow.Sea.2010__#01-58-30_01-59-27_label_B5-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,Yellow.Sea.2010__#01-58-30_01-59-27_label_B5-0-0,1,True,0.0
+Fast-ATS,xd-violence,Yellow.Sea.2010__#01-58-30_01-59-27_label_B5-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,Yellow.Sea.2010__#01-58-30_01-59-27_label_B5-0-0,1,True,0.0
+Uniform,xd-violence,God.Bless.America.2011__#00-38-25_00-39-37_label_B2-B5-0,1,True,1.0
+Top-k,xd-violence,God.Bless.America.2011__#00-38-25_00-39-37_label_B2-B5-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,God.Bless.America.2011__#00-38-25_00-39-37_label_B2-B5-0,1,True,1.0
+Fast-ATS,xd-violence,God.Bless.America.2011__#00-38-25_00-39-37_label_B2-B5-0,1,True,1.0
+Fast-ATS-D,xd-violence,God.Bless.America.2011__#00-38-25_00-39-37_label_B2-B5-0,1,True,1.0
+Uniform,xd-violence,Sin.City.2005__#0-22-04_0-22-18_label_B5-0-0,1,True,0.0
+Top-k,xd-violence,Sin.City.2005__#0-22-04_0-22-18_label_B5-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Sin.City.2005__#0-22-04_0-22-18_label_B5-0-0,1,True,1.0
+Fast-ATS,xd-violence,Sin.City.2005__#0-22-04_0-22-18_label_B5-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Sin.City.2005__#0-22-04_0-22-18_label_B5-0-0,1,True,1.0
+Uniform,xd-violence,v=78u9uBJBqIw__#1_label_B4-B5-0,1,True,1.0
+Top-k,xd-violence,v=78u9uBJBqIw__#1_label_B4-B5-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,v=78u9uBJBqIw__#1_label_B4-B5-0,1,True,1.0
+Fast-ATS,xd-violence,v=78u9uBJBqIw__#1_label_B4-B5-0,1,True,1.0
+Fast-ATS-D,xd-violence,v=78u9uBJBqIw__#1_label_B4-B5-0,1,True,1.0
+Uniform,xd-violence,Operation.Red.Sea.2018__#01-20-58_01-22-00_label_B5-0-0,1,True,0.0
+Top-k,xd-violence,Operation.Red.Sea.2018__#01-20-58_01-22-00_label_B5-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,Operation.Red.Sea.2018__#01-20-58_01-22-00_label_B5-0-0,1,True,0.0
+Fast-ATS,xd-violence,Operation.Red.Sea.2018__#01-20-58_01-22-00_label_B5-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,Operation.Red.Sea.2018__#01-20-58_01-22-00_label_B5-0-0,1,True,0.0
+Uniform,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#00-13-42_00-14-16_label_B5-0-0,1,True,1.0
+Top-k,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#00-13-42_00-14-16_label_B5-0-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Taken.2.UNRATED.EXTENDED.2012__#00-13-42_00-14-16_label_B5-0-0,1,True,1.0
+Fast-ATS,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#00-13-42_00-14-16_label_B5-0-0,1,True,1.0
+Fast-ATS-D,xd-violence,Taken.2.UNRATED.EXTENDED.2012__#00-13-42_00-14-16_label_B5-0-0,1,True,1.0
+Uniform,xd-violence,Death.Proof.2007__#00-45-05_00-47-36_label_B5-0-0,0,True,0.0
+Top-k,xd-violence,Death.Proof.2007__#00-45-05_00-47-36_label_B5-0-0,1,True,0.0
+ATS (Holmes-VAU),xd-violence,Death.Proof.2007__#00-45-05_00-47-36_label_B5-0-0,1,True,0.0
+Fast-ATS,xd-violence,Death.Proof.2007__#00-45-05_00-47-36_label_B5-0-0,1,True,0.0
+Fast-ATS-D,xd-violence,Death.Proof.2007__#00-45-05_00-47-36_label_B5-0-0,1,True,0.0
+Uniform,xd-violence,City.of.God.2002__#00-37-20_00-38-02_label_B5-0-0,0,True,0.0
+Top-k,xd-violence,City.of.God.2002__#00-37-20_00-38-02_label_B5-0-0,0,True,0.0
+ATS (Holmes-VAU),xd-violence,City.of.God.2002__#00-37-20_00-38-02_label_B5-0-0,0,True,0.0
+Fast-ATS,xd-violence,City.of.God.2002__#00-37-20_00-38-02_label_B5-0-0,0,True,0.0
+Fast-ATS-D,xd-violence,City.of.God.2002__#00-37-20_00-38-02_label_B5-0-0,0,True,0.0
+Uniform,xd-violence,Death.Proof.2007__#01-40-41_01-42-17_label_B5-B6-0,1,True,1.0
+Top-k,xd-violence,Death.Proof.2007__#01-40-41_01-42-17_label_B5-B6-0,1,True,1.0
+ATS (Holmes-VAU),xd-violence,Death.Proof.2007__#01-40-41_01-42-17_label_B5-B6-0,1,True,1.0
+Fast-ATS,xd-violence,Death.Proof.2007__#01-40-41_01-42-17_label_B5-B6-0,1,True,1.0
+Fast-ATS-D,xd-violence,Death.Proof.2007__#01-40-41_01-42-17_label_B5-B6-0,1,True,1.0
+Uniform,xd-violence,v=NbNFfnVSIn8__#1_label_A,1,False,
+Top-k,xd-violence,v=NbNFfnVSIn8__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=NbNFfnVSIn8__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=NbNFfnVSIn8__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=NbNFfnVSIn8__#1_label_A,1,False,
+Uniform,xd-violence,Be.with.You.2018__#01-42-06_01-45-53_label_A,1,False,
+Top-k,xd-violence,Be.with.You.2018__#01-42-06_01-45-53_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Be.with.You.2018__#01-42-06_01-45-53_label_A,1,False,
+Fast-ATS,xd-violence,Be.with.You.2018__#01-42-06_01-45-53_label_A,1,False,
+Fast-ATS-D,xd-violence,Be.with.You.2018__#01-42-06_01-45-53_label_A,1,False,
+Uniform,xd-violence,v=ibYV3e17R5c__#1_label_A,1,False,
+Top-k,xd-violence,v=ibYV3e17R5c__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=ibYV3e17R5c__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=ibYV3e17R5c__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=ibYV3e17R5c__#1_label_A,1,False,
+Uniform,xd-violence,v=X60PecZRLGE__#1_label_A,1,False,
+Top-k,xd-violence,v=X60PecZRLGE__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=X60PecZRLGE__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=X60PecZRLGE__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=X60PecZRLGE__#1_label_A,1,False,
+Uniform,xd-violence,v=ldnLxTablA8__#1_label_A,1,False,
+Top-k,xd-violence,v=ldnLxTablA8__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=ldnLxTablA8__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=ldnLxTablA8__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=ldnLxTablA8__#1_label_A,1,False,
+Uniform,xd-violence,v=EeUTpfyb0qo__#1_label_A,1,False,
+Top-k,xd-violence,v=EeUTpfyb0qo__#1_label_A,0,False,
+ATS (Holmes-VAU),xd-violence,v=EeUTpfyb0qo__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=EeUTpfyb0qo__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=EeUTpfyb0qo__#1_label_A,1,False,
+Uniform,xd-violence,Black.Hawk.Down.2001__#00-06-44_00-07-39_label_A,1,False,
+Top-k,xd-violence,Black.Hawk.Down.2001__#00-06-44_00-07-39_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Black.Hawk.Down.2001__#00-06-44_00-07-39_label_A,1,False,
+Fast-ATS,xd-violence,Black.Hawk.Down.2001__#00-06-44_00-07-39_label_A,1,False,
+Fast-ATS-D,xd-violence,Black.Hawk.Down.2001__#00-06-44_00-07-39_label_A,1,False,
+Uniform,xd-violence,v=-tqHsoEoUyY__#1_label_A,1,False,
+Top-k,xd-violence,v=-tqHsoEoUyY__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=-tqHsoEoUyY__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=-tqHsoEoUyY__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=-tqHsoEoUyY__#1_label_A,1,False,
+Uniform,xd-violence,Love.Me.If.You.Dare.2003__#00-11-20_00-15-08_label_A,1,False,
+Top-k,xd-violence,Love.Me.If.You.Dare.2003__#00-11-20_00-15-08_label_A,0,False,
+ATS (Holmes-VAU),xd-violence,Love.Me.If.You.Dare.2003__#00-11-20_00-15-08_label_A,1,False,
+Fast-ATS,xd-violence,Love.Me.If.You.Dare.2003__#00-11-20_00-15-08_label_A,1,False,
+Fast-ATS-D,xd-violence,Love.Me.If.You.Dare.2003__#00-11-20_00-15-08_label_A,1,False,
+Uniform,xd-violence,v=y7JEq-kf-2I__#00-01-50_00-02-30_label_A,1,False,
+Top-k,xd-violence,v=y7JEq-kf-2I__#00-01-50_00-02-30_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=y7JEq-kf-2I__#00-01-50_00-02-30_label_A,1,False,
+Fast-ATS,xd-violence,v=y7JEq-kf-2I__#00-01-50_00-02-30_label_A,1,False,
+Fast-ATS-D,xd-violence,v=y7JEq-kf-2I__#00-01-50_00-02-30_label_A,1,False,
+Uniform,xd-violence,The.Secret.Life.of.Walter.Mitty.2013__#01-01-20_01-04-00_label_A,1,False,
+Top-k,xd-violence,The.Secret.Life.of.Walter.Mitty.2013__#01-01-20_01-04-00_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,The.Secret.Life.of.Walter.Mitty.2013__#01-01-20_01-04-00_label_A,1,False,
+Fast-ATS,xd-violence,The.Secret.Life.of.Walter.Mitty.2013__#01-01-20_01-04-00_label_A,1,False,
+Fast-ATS-D,xd-violence,The.Secret.Life.of.Walter.Mitty.2013__#01-01-20_01-04-00_label_A,1,False,
+Uniform,xd-violence,The.Bourne.Supremacy.2004__#0-58-18_01-00-58_label_A,1,False,
+Top-k,xd-violence,The.Bourne.Supremacy.2004__#0-58-18_01-00-58_label_A,0,False,
+ATS (Holmes-VAU),xd-violence,The.Bourne.Supremacy.2004__#0-58-18_01-00-58_label_A,1,False,
+Fast-ATS,xd-violence,The.Bourne.Supremacy.2004__#0-58-18_01-00-58_label_A,1,False,
+Fast-ATS-D,xd-violence,The.Bourne.Supremacy.2004__#0-58-18_01-00-58_label_A,1,False,
+Uniform,xd-violence,Taken.3.2014__#00-36-03_00-36-48_label_A,1,False,
+Top-k,xd-violence,Taken.3.2014__#00-36-03_00-36-48_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Taken.3.2014__#00-36-03_00-36-48_label_A,1,False,
+Fast-ATS,xd-violence,Taken.3.2014__#00-36-03_00-36-48_label_A,1,False,
+Fast-ATS-D,xd-violence,Taken.3.2014__#00-36-03_00-36-48_label_A,1,False,
+Uniform,xd-violence,v=vQ9AwVrM9pU__#1_label_A,1,False,
+Top-k,xd-violence,v=vQ9AwVrM9pU__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=vQ9AwVrM9pU__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=vQ9AwVrM9pU__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=vQ9AwVrM9pU__#1_label_A,1,False,
+Uniform,xd-violence,v=RarYGpz-blM__#1_label_A,1,False,
+Top-k,xd-violence,v=RarYGpz-blM__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=RarYGpz-blM__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=RarYGpz-blM__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=RarYGpz-blM__#1_label_A,1,False,
+Uniform,xd-violence,v=Yr41_8QOTF8__#00-09-00_00-12-00_label_A,1,False,
+Top-k,xd-violence,v=Yr41_8QOTF8__#00-09-00_00-12-00_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=Yr41_8QOTF8__#00-09-00_00-12-00_label_A,1,False,
+Fast-ATS,xd-violence,v=Yr41_8QOTF8__#00-09-00_00-12-00_label_A,1,False,
+Fast-ATS-D,xd-violence,v=Yr41_8QOTF8__#00-09-00_00-12-00_label_A,1,False,
+Uniform,xd-violence,v=9eME1y6V-T4__#01-00-00_01-06-00_label_A,1,False,
+Top-k,xd-violence,v=9eME1y6V-T4__#01-00-00_01-06-00_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=9eME1y6V-T4__#01-00-00_01-06-00_label_A,1,False,
+Fast-ATS,xd-violence,v=9eME1y6V-T4__#01-00-00_01-06-00_label_A,1,False,
+Fast-ATS-D,xd-violence,v=9eME1y6V-T4__#01-00-00_01-06-00_label_A,1,False,
+Uniform,xd-violence,v=mfFYGFJhBI4__#1_label_A,1,False,
+Top-k,xd-violence,v=mfFYGFJhBI4__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=mfFYGFJhBI4__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=mfFYGFJhBI4__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=mfFYGFJhBI4__#1_label_A,1,False,
+Uniform,xd-violence,Flipped.2010__#01-07-30_01-09-51_label_A,1,False,
+Top-k,xd-violence,Flipped.2010__#01-07-30_01-09-51_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Flipped.2010__#01-07-30_01-09-51_label_A,1,False,
+Fast-ATS,xd-violence,Flipped.2010__#01-07-30_01-09-51_label_A,1,False,
+Fast-ATS-D,xd-violence,Flipped.2010__#01-07-30_01-09-51_label_A,1,False,
+Uniform,xd-violence,v=p2ggHwtb-Zg__#00-21-00_00-24-00_label_A,1,False,
+Top-k,xd-violence,v=p2ggHwtb-Zg__#00-21-00_00-24-00_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=p2ggHwtb-Zg__#00-21-00_00-24-00_label_A,1,False,
+Fast-ATS,xd-violence,v=p2ggHwtb-Zg__#00-21-00_00-24-00_label_A,1,False,
+Fast-ATS-D,xd-violence,v=p2ggHwtb-Zg__#00-21-00_00-24-00_label_A,1,False,
+Uniform,xd-violence,Your.Name.2016__#00-05-52_00-08-22_label_A,1,False,
+Top-k,xd-violence,Your.Name.2016__#00-05-52_00-08-22_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Your.Name.2016__#00-05-52_00-08-22_label_A,1,False,
+Fast-ATS,xd-violence,Your.Name.2016__#00-05-52_00-08-22_label_A,1,False,
+Fast-ATS-D,xd-violence,Your.Name.2016__#00-05-52_00-08-22_label_A,1,False,
+Uniform,xd-violence,v=8SC55pYljMM__#1_label_A,1,False,
+Top-k,xd-violence,v=8SC55pYljMM__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=8SC55pYljMM__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=8SC55pYljMM__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=8SC55pYljMM__#1_label_A,1,False,
+Uniform,xd-violence,Bad.Boys.II.2003__#01-11-16_01-14-00_label_A,1,False,
+Top-k,xd-violence,Bad.Boys.II.2003__#01-11-16_01-14-00_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Bad.Boys.II.2003__#01-11-16_01-14-00_label_A,1,False,
+Fast-ATS,xd-violence,Bad.Boys.II.2003__#01-11-16_01-14-00_label_A,1,False,
+Fast-ATS-D,xd-violence,Bad.Boys.II.2003__#01-11-16_01-14-00_label_A,1,False,
+Uniform,xd-violence,Shoot.Em.Up.2007__#00-25-50_00-27-10_label_A,1,False,
+Top-k,xd-violence,Shoot.Em.Up.2007__#00-25-50_00-27-10_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Shoot.Em.Up.2007__#00-25-50_00-27-10_label_A,1,False,
+Fast-ATS,xd-violence,Shoot.Em.Up.2007__#00-25-50_00-27-10_label_A,0,False,
+Fast-ATS-D,xd-violence,Shoot.Em.Up.2007__#00-25-50_00-27-10_label_A,1,False,
+Uniform,xd-violence,v=bU86SW6L7Tc__#1_label_A,1,False,
+Top-k,xd-violence,v=bU86SW6L7Tc__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=bU86SW6L7Tc__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=bU86SW6L7Tc__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=bU86SW6L7Tc__#1_label_A,1,False,
+Uniform,xd-violence,Sin.City.2005__#01-43-21_01-44-21_label_A,1,False,
+Top-k,xd-violence,Sin.City.2005__#01-43-21_01-44-21_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Sin.City.2005__#01-43-21_01-44-21_label_A,1,False,
+Fast-ATS,xd-violence,Sin.City.2005__#01-43-21_01-44-21_label_A,1,False,
+Fast-ATS-D,xd-violence,Sin.City.2005__#01-43-21_01-44-21_label_A,1,False,
+Uniform,xd-violence,Tropa.de.Elite.2.2010__#01-30-51_01-32-30_label_A,1,False,
+Top-k,xd-violence,Tropa.de.Elite.2.2010__#01-30-51_01-32-30_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,Tropa.de.Elite.2.2010__#01-30-51_01-32-30_label_A,1,False,
+Fast-ATS,xd-violence,Tropa.de.Elite.2.2010__#01-30-51_01-32-30_label_A,1,False,
+Fast-ATS-D,xd-violence,Tropa.de.Elite.2.2010__#01-30-51_01-32-30_label_A,1,False,
+Uniform,xd-violence,v=S1meRf5BsEw__#1_label_A,1,False,
+Top-k,xd-violence,v=S1meRf5BsEw__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=S1meRf5BsEw__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=S1meRf5BsEw__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=S1meRf5BsEw__#1_label_A,1,False,
+Uniform,xd-violence,v=QBfO3qfo7zg__#1_label_A,1,False,
+Top-k,xd-violence,v=QBfO3qfo7zg__#1_label_A,1,False,
+ATS (Holmes-VAU),xd-violence,v=QBfO3qfo7zg__#1_label_A,1,False,
+Fast-ATS,xd-violence,v=QBfO3qfo7zg__#1_label_A,1,False,
+Fast-ATS-D,xd-violence,v=QBfO3qfo7zg__#1_label_A,1,False,

@@ -1,0 +1,7 @@
+\newpage
+\chapter*{\centering Abstract}
+{
+Multilayer social networks encode diverse interaction types across multiple platforms, and effective link prediction in such systems requires methods that can flexibly combine heterogeneous structural signals. Traditional techniques—path-counting metrics, random-walk scores, meta-path similarity, and feature-based ensembles—are constrained by fixed similarity formulas and limited capacity to model asymmetric, context-dependent cross-layer effects. We present LAMP-GNN, a Layer-Adaptive Message Passing architecture that learns to translate and fuse information between layers for robust link inference. The model employs separate per-layer GNN encoders to capture layer-specific structure, a set of trainable interaction matrices that map representations from one layer into another, and an adaptive gating mechanism that selectively weights cross-layer messages before fusion. A downstream MLP link scorer uses the resulting multilayer embeddings in an end-to-end supervised framework. LAMP-GNN is designed to improve resilience to sparsity and noise, capture nonlinear interlayer relationships, and provide interpretable interlayer influence patterns.}
+}
+
+ 

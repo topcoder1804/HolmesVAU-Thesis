@@ -1,0 +1,11 @@
+<section id="normality-2">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 1 · Normality learning</p><p class="mono small soft">Paper 3 of 3 · results keep each paper’s protocol</p></div>
+<h2>Learn normal, flag the error</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>A Hybrid Video Anomaly Detection Framework via Memory-Augmented Flow Reconstruction and Flow-Guided Frame Prediction</b></td><td>Z. Liu et al.</td><td>ICCV 2021</td><td>Combine normal optical-flow memory with conditional future-frame prediction; fuse both errors.</td><td>Memory-augmented flow AE plus flow-guided conditional VAE for next frame.</td><td>Frame AUROC: Ped2 99.3%; Avenue 91.1%; ShanghaiTech 76.2%.</td><td>Motion or camera changes can affect flow; output remains a score rather than a semantic account.</td></tr>
+</table>
+<div class="implication"><p class="tag">RESEARCH IMPLICATION</p><p>Combining appearance and motion can improve detection, but the output still lacks an event account.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-05  NORMALITY LEARNING</span><span>05 / 21</span></div>
+<aside>The first family never sees an anomaly in training. It learns to predict or reconstruct normal frames and treats high error as suspicious. Results are very high on Ped2 and Avenue, single fixed scenes, and fall to the low seventies on ShanghaiTech with many scenes. The output is a number: it cannot tell an operator what happened.</aside>
+</section>

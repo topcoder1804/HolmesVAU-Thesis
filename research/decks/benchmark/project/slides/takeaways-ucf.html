@@ -1,0 +1,13 @@
+<section id="takeaways-ucf" class="dark" style="gap:22px;">
+<p class="eyebrow">What the results show</p>
+<h2>Half the selection cost, no loss in detection, more frames on the anomaly</h2>
+<div class="row" style="gap:28px; align-items:stretch;">
+<div class="card in" style="--i:0"><p class="k">COST</p><p class="big big-amber" style="font-size:80px;">−46%</p><p style="font-size:26px;">encoder calls per video (240 → 130); selection time for the test set 2.2 h → 1.2 h, −62% on videos over 5 min</p></div>
+<div class="card in" style="--i:1"><p class="k">DETECTION</p><p class="big" style="font-size:80px;">86.76</p><p style="font-size:26px;">frame AUC for Fast-ATS (joint) vs 86.63 for dense ATS: no loss from scanning coarsely</p></div>
+<div class="card in" style="--i:2"><p class="k">EVIDENCE · 12 FRAMES</p><p class="big" style="font-size:80px;">30.7%</p><p style="font-size:26px;">of Fast-ATS-D frames on the anomaly vs 24.5% for ATS, at equal event coverage (88.9%)</p></div>
+<div class="card in" style="--i:3"><p class="k">EVIDENCE · 8 FRAMES</p><p class="big" style="font-size:80px;">+7.1</p><p style="font-size:26px;">points event coverage over ATS (85.4 vs 78.2) when the frame budget is tight</p></div>
+</div>
+<div class="implication in" style="--i:4; background:var(--ink-2);"><p class="tag">HONEST CAVEATS</p><p style="font-size:24px;">UCF-Crime: uniform covers more events (94.3%) since anomalies are long; at 16 frames ATS edges ahead. Held-out XD-Violence (799 videos): AP 86.85 vs 86.90 at 43% fewer calls, precision +5.9, coverage −1.8. Explanations (150 videos): category +4.1, not significant.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-21  TAKEAWAYS</span><span>21 / 22</span></div>
+<aside>To summarise UCF-Crime. Cost: Fast-ATS needs 46 percent fewer encoder calls, which cuts selection time for the whole test set from 2.2 to 1.2 hours, and by 62 percent on long videos. Detection is not hurt: the joint variant scores 86.76 AUC against 86.63 for dense ATS. Evidence: with 12 frames, Fast-ATS-D matches ATS on event coverage while putting a quarter more of its frames on the anomaly; with only 8 frames it covers 7 points more events. Two caveats I want to be upfront about: uniform sampling covers more events on this dataset because anomalies are long, and at 16 frames ATS edges ahead on coverage. Because I tuned on UCF-Crime, XD-Violence is the real test, and the pattern holds there: equal detection at 43 percent fewer calls, about six points more frames on the anomaly, and a small coverage loss of 1.8 points. On explanations, across 150 videos, the answers are as accurate as with ATS at about half the cost, with a category gain of 4 points that is not statistically significant.</aside>
+</section>

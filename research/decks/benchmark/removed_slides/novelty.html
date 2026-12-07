@@ -1,0 +1,14 @@
+<section id="novelty" style="gap:26px;">
+<p class="eyebrow">Is this new? Check against 2024–26 work</p>
+<h2>Coarse-to-fine search exists. Inside an anomaly sampler, at fixed model, it does not.</h2>
+<table class="papers" style="font-size:23px;">
+<tr><th style="width:24%">Closest work</th><th style="width:38%">What it does</th><th style="width:38%">How Fast-ATS differs</th></tr>
+<tr><td><b>TES</b> · arXiv 2026</td><td>Learned Q-Former frame selector for HIVAU-70k explanations</td><td>Targets quality, needs training; we cut encoder cost training-free</td></tr>
+<tr><td><b>Anomaly-guided observation</b> · arXiv 2026</td><td>Score peaks seed iterative looks by a frozen VLM</td><td>No cost reduction of the sampler; no detection or evidence benchmark</td></tr>
+<tr><td><b>MoG-VLM</b> · BMVC 2026 · <b>SAAF</b> · WACV 2027</td><td>Cheap motion or frame gate before costly VLM analysis</td><td>Change the model pipeline; we keep scorer and MLLM fixed, so gains are the sampler's</td></tr>
+<tr><td><b>FOCUS</b> · <b>AKS</b> (CVPR 2025) · <b>Q-Frame</b></td><td>Coarse-to-fine or adaptive keyframes for general video QA</td><td>No anomaly scorer, no joint temporal re-scoring, no evidence metric vs ground truth</td></tr>
+</table>
+<div class="implication in" style="--i:0;"><p class="tag">VERDICT</p><p style="font-size:26px;">Not duplicated. The contribution is the anomaly-specific design (joint re-scoring, minimum-gap selection) and a two-dataset, exact-replay evaluation with confidence intervals; the idea of coarse-to-fine search itself is cited as prior art.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-22  NOVELTY</span><span>22 / 24</span></div>
+<aside>Before claiming anything, I searched recent conference papers and preprints for overlapping work. Coarse-to-fine keyframe search is established for general video question answering, in FOCUS, AKS and Q-Frame, so I cite it as prior art. Within anomaly understanding, TES learns a frame selector for quality and needs training, the anomaly-guided observation work uses score peaks to drive a frozen VLM, and MoG-VLM and SAAF put a cheap gate in front of a different model. None of them reduces the encoder cost of the anomaly sampler while keeping the scorer and the language model fixed, and none measures whether the selected frames actually fall on the ground-truth anomaly. That combination, plus joint re-scoring and the minimum-gap rule, is what is new here.</aside>
+</section>

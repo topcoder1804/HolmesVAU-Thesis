@@ -1,0 +1,298 @@
+# CCTV video anomaly detection: presentation briefing and speaker script
+
+**For the 20-slide faculty/research-group presentation on 21 November 2026.** Allow about 25–30 minutes, then questions. The paper tables come first (slides 2–10), followed by the reason for pursuing explainable VAD, the Holmes-VAU baseline, your Fast-ATS work, and the thesis plan.
+
+## The argument in one minute
+
+The literature has improved anomaly **scoring**, **temporal localization**, and **category recognition**. A CCTV reviewer also needs an account of what happened, when, and which frames support it. That is the reason to study explainable video anomaly detection: a grounded report can help a human inspect an alert and audit errors. Fluency is not proof of truth, so explanation correctness must be evaluated separately from detection AUROC.
+
+Holmes-VAU is a defensible baseline because it is a peer-reviewed CVPR 2025 long-video anomaly-understanding system with public code, a released 2B checkpoint, hierarchical clip/event/video descriptions, and a clearly separable temporal sampler. Your completed work changes that sampler to Fast-ATS. On five included example clips, mean end-to-end time fell from **102.41 s (ATS)** to **62.39 s (Fast-ATS)**, a **39.1% reduction**; mean scored candidates fell from **230.0 to 122.2**. Uniform sampling remained faster at **13.02 s** mean. These five outputs show feasibility and an efficiency tradeoff, not higher detection accuracy or explanation faithfulness.
+
+The next thesis step is to evaluate Fast-ATS on larger, held-out datasets with timed event labels. Only then can we judge whether the cheaper sampler retains the visual evidence needed for accurate explanations. A feedback-based evidence request is a later research proposal, not a measured result.
+
+## Suggested pacing
+
+- **Slides 1–2 (2 minutes):** question and four method groups.
+- **Slides 3–10 (9–11 minutes):** three selected papers per group. Explain the central method and limitation, not every table cell.
+- **Slides 11–12 (3 minutes):** value of explainability and why Holmes-VAU is the baseline.
+- **Slides 13–16 (5–6 minutes):** controlled comparison, Fast-ATS, actual timings and evidence limits.
+- **Slides 17–20 (4–5 minutes):** sample-study scope, larger benchmark, evaluation and close.
+
+## Read-aloud script
+## Slide 1 — Suspicious activity detection from CCTV (about 45 seconds)
+
+Good evening. This presentation asks how a CCTV system can move from flagging unusual frames to providing a useful, checkable account of suspicious activity. I will begin with twelve selected papers, grouped by their central methods. Then I will show the Holmes-VAU baseline, the Fast-ATS sampling change I implemented, the results from five example videos, and a narrower thesis direction. The main distinction throughout is between a detection score and a statement that a reviewer can verify against the actual footage.
+
+## Slide 2 — How the 12 papers are grouped (about 55 seconds)
+
+The four groups answer different questions. Normality learning predicts or reconstructs ordinary video and treats large error as unusual. Weak supervision uses whole-video labels to learn which parts of the video are anomalous. Vision-language detection aligns visual features with words, including categories not used in training. Explainable video anomaly understanding tries to describe the event and sometimes its cause or effect. These categories describe the paper's principal contribution, not exclusive ingredients. The key caution is that a good AUROC means useful ranking of anomalous frames; it does not prove that a written explanation is faithful.
+
+## Slide 3 — Future Frame Prediction and MemAE (about 1 minute 20 seconds)
+
+The first two papers represent normality learning. Future Frame Prediction trains a generator on ordinary video to predict the next frame from recent frames. The model is encouraged to preserve appearance and motion, and an unexpected event should be harder to predict. The anomaly signal comes from poor prediction quality, often measured using image similarity or PSNR. Its reported frame AUROC is 95.4 percent on UCSD Ped2, 85.1 on Avenue and 72.8 on ShanghaiTech.
+
+MemAE takes a related but different route. It reconstructs an input through a memory bank of normal patterns. The memory bottleneck is important: an unrestricted autoencoder may reconstruct an anomalous object too well, but a decoder restricted to normal prototypes should leave a larger residual. Its reported AUROC is 94.1, 83.3 and 71.2 percent on those three datasets. These values describe discrimination on the stated benchmarks; they are not a ranking of explanatory quality. Both methods indicate that something differs from normality, but neither tells a reviewer what action happened or why it was suspicious.
+
+## Slide 4 — HF2-VAD (about 1 minute)
+
+HF2-VAD develops normality learning further by combining motion and appearance. One branch uses a memory-augmented model to reconstruct optical flow. A second branch uses flow information to predict the next frame. The final anomaly score fuses the two errors. The intuition is that an event may look nearly normal in a still image but have unusual motion, or the reverse.
+
+The paper reports frame AUROC of 99.3 percent on Ped2, 91.1 on Avenue and 76.2 on ShanghaiTech. That shows why modeling both signals can be effective. At the same time, optical flow can change for reasons unrelated to a suspicious action, including camera motion or abrupt scene changes. More fundamentally, the fused output is still an anomaly score. This is the point where the review shifts from learning normal video to methods trained with coarse anomaly labels: can labels help identify the important time interval more directly?
+
+## Slide 5 — UCF-Crime MIL and UR-DMU (about 1 minute 30 seconds)
+
+Sultani and colleagues introduced a major weakly supervised setting through UCF-Crime. Instead of providing the exact anomalous frames for training, the data provide a label for the whole video. The model divides a video into temporal segments and uses multiple-instance learning, or MIL, to rank at least one segment from an anomalous video above segments from normal videos. Sparsity and temporal smoothness terms discourage noisy scores. The original paper reports 75.41 percent frame AUROC on UCF-Crime. That result is important historically because the data contain real, diverse surveillance events rather than only controlled scene anomalies.
+
+UR-DMU develops this weakly supervised idea by learning both normal and abnormal prototypes. It combines global and local temporal attention, separate memory banks, and uncertainty regulation so ordinary scene changes are less likely to trigger false alarms. The paper reports 86.97 percent frame AUROC on UCF-Crime and 81.66 percent frame AP on XD-Violence; those are different datasets and metrics, so the percentages are not directly comparable. UR-DMU matters here because Holmes-VAU follows its scorer network architecture. Holmes-VAU then trains that scorer with frame-level labels from HIVAU-70k, so it does not simply reuse a weakly supervised UR-DMU checkpoint. The score still needs video evidence and a language model to become a checkable explanation.
+
+## Slide 6 — The Road Less Seen (about 1 minute 20 seconds)
+
+This 2026 paper is particularly relevant to the thesis because it questions how we evaluate weakly supervised VAD. The authors show that a model can have a respectable overall AUROC while missing many true anomalies at a false-positive rate that would be practical for deployment. Their method therefore explores low-scoring segments that are uncertain, as well as segments that are temporally and semantically diverse. The goal is to stop training from focusing only on easy, high-scoring anomalies.
+
+The supplementary UCF-Crime table gives 85.63 percent AUROC and 36.42 percent AP for the I3D dual-exploration version. When an InternVL3 model is added, those values become 87.80 and 38.33 percent. That second setup uses extra model capacity, so it should be identified separately. The important lesson for my proposal is that uncertainty-based exploration already exists. My possible contribution would have to be narrower: allowing a video-language model to request additional evidence during inference when its initial view is insufficient.
+
+## Slide 7 — VadCLIP and Open-Vocabulary VAD (about 1 minute 30 seconds)
+
+We now move from purely visual scoring toward language concepts. VadCLIP adapts CLIP to weakly supervised VAD using two complementary branches. One branch learns a coarse visual anomaly decision; the other aligns video features with text descriptions for finer anomaly categories. Its paper reports 88.02 percent UCF-Crime AUROC and 84.51 percent XD-Violence AP. The text branch adds semantic structure, but a high text-image similarity is not itself a verified reason for an incident.
+
+Open-Vocabulary Video Anomaly Detection asks a harder question: can a system detect and categorize events from classes absent during training? It separates class-agnostic anomaly detection from text-aligned class recognition and uses synthetic examples of possible unseen events. The table shows 86.40 percent UCF-Crime AUROC and 66.53 percent XD-Violence AP as reproduced in the Holmes-VAU comparison. Its contribution is the ability to name seen and unseen classes. A class label such as robbery or accident still leaves the reviewer needing the visible action and timestamp that support that label.
+
+## Slide 8 — LAVIDA (about 1 minute 10 seconds)
+
+LAVIDA investigates whether a video anomaly detector can be trained without real anomaly examples. It transforms segmented objects to create pseudo anomalies, uses a multimodal language model for semantic context, and compresses visual tokens so sparse anomalous details remain available at lower computational cost. The slide quotes an ablation of its proposed projector: 85.28 percent frame AUROC on ShanghaiTech, 82.06 on UCF-Crime, 90.62 percent AP on XD-Violence and 87.68 percent **pixel-level** AUROC on Ped2. The Ped2 value is a spatial metric, so it should not be interpreted as a frame-level result.
+
+For this presentation, LAVIDA shows the value of language models and synthetic anomaly exposure when annotated surveillance anomalies are scarce. Its main evaluation, however, is detection at frame or pixel level. It does not establish that a written explanation would identify the right event or cite the right evidence. That distinction leads into the final group of papers.
+
+## Slide 9 — CUVA and Holmes-VAU (about 1 minute 45 seconds)
+
+CUVA makes the evaluation target more explicit. It asks what happened, why it happened and what followed. It provides human annotations and explanation-oriented evaluation, including MMEval. CUVA is a benchmark and prompting baseline, not a detector whose AUROC should be placed in a leaderboard beside the previous models. Its role here is to remind us that causal understanding needs its own ground truth and human judgment.
+
+Holmes-VAU is the paper I have worked with most directly. It addresses long-video anomaly understanding at clip, event and whole-video scales. The authors built HIVAU-70k with more than seventy thousand hierarchical annotations. An anomaly-focused temporal sampler, or ATS, chooses informative frames, and an InternVL2-based model is instruction tuned to answer questions and describe events. The paper reports 88.96 percent UCF-Crime AUROC and 87.68 percent XD-Violence AP, alongside language evaluations. Its central bottleneck for my proposed work is simple: if ATS leaves out the decisive moment, the language model cannot recover that missing visual evidence from the sampled input.
+
+## Slide 10 — VADER (about 1 minute 15 seconds)
+
+VADER is the third selected paper in the explainable group. It asks for more than a fluent anomaly label: it uses anomaly scores, context-aware keyframes and entity relations to describe what caused an event and what followed it. Its reported CUVA explanation scores cover description, causes and effects, which should not be compared directly with frame AUROC from a detector.
+
+This paper matters for my thesis because the selected context affects what a language model can say credibly. It also illustrates a limitation: the causal account depends on upstream event scoring and keyframe selection, and the authors note biases toward high-motion or object-centric events. I will use it to motivate an explicit check of evidence coverage and unsupported claims when comparing Holmes-VAU samplers.
+
+## Slide 11 — Why explainable VAD matters (about 1 minute)
+
+Suppose a detector flags a ten-minute camera recording. A score tells the reviewer where to look, but not what happened. A better incident report could say that a person entered a restricted area, approached an object, and left with it, with timestamps and frames for each part. That report can speed inspection and make a false alarm easier to audit.
+
+The advantage is conditional. A language model can confidently invent a weapon, a motive, or a causal sequence. We therefore need two separate checks: did the system find the anomaly, and are the words supported by the selected video evidence? Explainability is worth pursuing when it improves a human reviewer's ability to understand and verify the alert, rather than merely producing a fluent sentence.
+
+## Slide 12 — Why Holmes-VAU is the baseline (about 1 minute 35 seconds)
+
+I selected Holmes-VAU for three research reasons. First, it is specifically designed for long-video anomaly understanding, which matches the CCTV problem more closely than image-only defect detection or short closed-set action recognition. Second, its HIVAU-70k data describe anomalies at clip, event, and whole-video scales. That lets us ask for more than a frame score: we can evaluate what happened and how the pieces of an event fit together. Third, its public code and released HolmesVAU-2B checkpoint let me reproduce the model and hold it fixed while changing only the frame-selection policy.
+
+The published pipeline uses a scorer whose architecture follows UR-DMU, retrained with HIVAU-70k frame-level labels. It scores candidate frames, uses ATS to allocate a small visual budget, then sends selected frames to an InternVL2-based model to generate an explanation. In simplified form, ATS builds a cumulative weight from anomaly scores, C(t) = sum of (s_i + tau), and selects roughly equal intervals along that weighted timeline. High-score regions get more frames without abandoning the rest of the video. Its weakness is upstream: if decisive evidence is absent from the chosen set, the language model cannot see it. My thesis can measure that bottleneck directly.
+
+## Slide 13 — Controlled sampler comparison (about 1 minute)
+
+In the local experiment I kept HolmesVAU-2B, the prompt, the video inputs and the final twelve-frame budget fixed. Uniform sampling gives broad, cheap coverage. Original ATS scores a candidate every sixteen frames and selects twelve using anomaly density. Fast-ATS is my modified policy, which tries to spend less time scoring candidates while retaining both anomaly focus and global context. Holding these settings fixed is essential: otherwise a difference in generated wording could come from the model, prompt, or number of images rather than the sampler.
+
+## Slide 14 — Our change: Fast-ATS (about 1 minute 15 seconds)
+
+The original ATS scans the whole video at a stride of sixteen frames. Fast-ATS starts with a coarse full-video scan every forty-eight frames. It chooses up to four high-scoring regions that are separated in time, then scores additional candidates within eight seconds of each center at the denser sixteen-frame stride. It finally selects eight anomaly-focused frames and reserves four of the twelve final frames for uniform context.
+
+The design aims to avoid two problems at once: the cost of scoring too many long-video candidates and the loss of context that can occur if selection collapses onto one intense moment. This is a sampler change only. It does not retrain the 2B model or prove that the new frames are better; that needs annotation-based evaluation.
+
+## Slide 15 — Five-video runtime comparison (about 1 minute 15 seconds)
+
+These are the end-to-end times from one Colab T4 run on five example clips, all with twelve final frames. Fast-ATS brought the mean from 102.41 seconds for ATS to 62.39 seconds, about 39.1 percent lower. The largest savings were on the longer fire and superwind videos, where the dense candidate scan was expensive. On the thirteen-second earthquake clip, Fast-ATS was slightly slower, because there were too few candidates to save much work.
+
+Uniform sampling averaged 13.02 seconds and is much faster than either anomaly-aware method. This comparison therefore does not say that Fast-ATS is the fastest possible approach. The thesis question is whether its additional scoring buys enough event evidence and explanation quality to justify the cost. At present we only have the timing, the selected frames, and qualitative generated responses.
+
+## Slide 16 — What the experiment supports (about 1 minute 15 seconds)
+
+Fast-ATS scored 122.2 candidate frames on average, compared with 230.0 for ATS, a reduction of about 46.9 percent. The two policies gave broadly similar event descriptions for the robbery, fire, and tornado examples. But wording and details varied; the car-accident clip also showed differences. In the file named earthquake, ATS and Fast-ATS described a car accident, while uniform described people running. The filename is not enough to decide which wording is correct. We need timed ground truth and a human check of the visible evidence.
+
+This is why I call the result a promising efficiency tradeoff rather than an accuracy improvement. The five-video run is exploratory and should be repeated on larger, labeled datasets before a performance claim.
+
+## Slide 17 — Current evidence and its limits (about 1 minute 15 seconds)
+
+The Fast-ATS implementation and a controlled comparison with ATS and uniform sampling are complete on five sample videos. The measured improvement is an efficiency result: 39.1 percent lower mean end-to-end time than ATS and 46.9 percent fewer scored candidates. Those examples do not establish performance on a large dataset. We also lack timed event labels and a systematic check of whether the generated explanations are supported by visible frames.
+
+So the next result I would seek is a reproducible, held-out benchmark with a fixed model, prompt and frame budget. It should report event coverage, detection metrics, explanation correctness and cost separately. Until then, I would describe Fast-ATS as a promising sampler change rather than an accuracy improvement.
+
+## Slide 18 — Next thesis steps (about 1 minute 20 seconds)
+
+First, I will repeat the five-video comparison with a fixed configuration and record selection time, generation time, total time and the exact selected frames. Second, I will prepare a held-out set with event intervals and descriptions of the visible evidence. Third, I will compare uniform sampling, original ATS, Fast-ATS and a diversity-aware top-k sampler at the same twelve-frame budget on larger datasets. That will test whether Fast-ATS saves time while retaining the moments needed for detection and explanation.
+
+Only after that benchmark will I study an evidence-feedback extension: if an initial explanation lacks support, the system may request a small number of additional frames and revise or abstain. Finally, I will stress-test long clips, brief events, occlusion, low light and multiple anomalies. This sequence keeps completed work, the next experiment and the longer-term proposal clearly separated.
+
+## Slide 19 — How the thesis will be judged (about 1 minute 15 seconds)
+
+The evaluation needs five endpoints. Detection uses event recall at a fixed false-positive rate, plus frame AP and AUROC within a consistent dataset protocol. Evidence selection measures how much of the annotated event the chosen frames actually cover. Explanation quality needs a human check of what happened, when, and why, including the rate of unsupported claims and whether a model appropriately abstains. Efficiency logs candidate frames, vision calls, and selection and end-to-end latency. Robustness breaks these results down by length, event duration, occlusion and lighting.
+
+BLEU or CIDEr can supplement this analysis, but text overlap alone cannot prove a generated report is true. A fair comparison holds the model, prompt, frame budget, hardware and dataset split fixed. The positive thesis result would be more grounded explanation at a justified additional cost, not just a higher language similarity score.
+
+## Slide 20 — Research position (about 45 seconds)
+
+Holmes-VAU is a useful starting point because it connects long-video frame selection with multi-granular explanations and released code. My Fast-ATS change reduced mean ATS total time by 39.1 percent on five sample videos. The thesis must now test it on larger labeled datasets and check whether its selected frames support accurate explanations. The immediate milestone is a reproducible ATS versus Fast-ATS benchmark with event timing, explanation quality and cost reported separately.
+
+## Paper-by-paper research briefing
+
+These twelve papers were selected for historical importance and relevance to the Holmes-VAU thesis question. Reported scores retain each paper's dataset and evaluation protocol; they do not form a single leaderboard.
+
+### 1. Future Frame Prediction — CVPR 2018
+
+**Objective.** Detect unusual events without collecting anomaly examples by learning to predict the next normal frame.
+
+**Method.** A U-Net-like generator predicts the next RGB frame from preceding frames. Appearance and optical-flow constraints encourage sharp and dynamically plausible predictions; an adversarial discriminator sharpens the output. At test time, low prediction quality indicates a departure from learned normal video dynamics. The method is scene dependent and produces a score rather than an incident account.
+
+**Reported result.** Reported frame AUROC: UCSD Ped2 95.4%, Avenue 85.1%, ShanghaiTech 72.8% (also reproduced in HF2-VAD's comparison table).
+
+**Limitation for this thesis.** Unexpected but harmless motion can raise error; the score does not describe the event.
+
+**Official paper.** https://openaccess.thecvf.com/content_cvpr_2018/html/Liu_Future_Frame_Prediction_CVPR_2018_paper.html
+
+### 2. MemAE — ICCV 2019
+
+**Objective.** Prevent an autoencoder from simply reconstructing anomalies by restricting reconstruction to learned normal prototypes.
+
+**Method.** An encoder maps an input into a latent query. Attention retrieves a sparse combination from a memory bank learned on normal data, and a decoder reconstructs the image or video feature from this memory-supported code. High reconstruction error is the anomaly signal. The key design is the memory bottleneck, which reduces the identity-mapping shortcut of ordinary autoencoders.
+
+**Reported result.** Reported frame AUROC: UCSD Ped2 94.1%, Avenue 83.3%, ShanghaiTech 71.2% (HF2-VAD comparison table).
+
+**Limitation for this thesis.** A reconstruction residual does not identify intent or cause; performance depends on the normal training scene.
+
+**Official paper.** https://openaccess.thecvf.com/content_ICCV_2019/html/Gong_Memorizing_Normality_to_Detect_Anomaly_Memory-Augmented_Deep_Autoencoder_for_Unsupervised_ICCV_2019_paper.html
+
+### 3. HF2-VAD — ICCV 2021
+
+**Objective.** Improve normality-based VAD by modeling both motion and appearance instead of relying on either alone.
+
+**Method.** The first branch reconstructs optical flow using a multilevel memory-augmented autoencoder with skip connections, encouraging normal-motion prototypes. The second branch uses reconstructed flow to condition a variational predictor of the next frame. Flow reconstruction and frame prediction errors are fused to score abnormal frames. The two branches help when a visual change is weak in one modality but clear in the other.
+
+**Reported result.** The paper reports frame AUROC of 99.3% on UCSD Ped2, 91.1% on Avenue, and 76.2% on ShanghaiTech.
+
+**Limitation for this thesis.** Motion or camera changes can affect flow; output remains a score rather than a semantic account.
+
+**Official paper.** https://openaccess.thecvf.com/content/ICCV2021/html/Liu_A_Hybrid_Video_Anomaly_Detection_Framework_via_Memory-Augmented_Flow_Reconstruction_ICCV_2021_paper.html
+
+### 4. UCF-Crime MIL — CVPR 2018
+
+**Objective.** Learn to locate real surveillance anomalies using only video-level normal/abnormal labels.
+
+**Method.** Each video is a bag of temporal segments. A feature encoder and score network give each segment an anomaly score. Multiple-instance learning ranks the highest-scoring segment in an anomalous video above the highest-scoring segment in a normal video; sparsity and temporal smoothness regularize scores. The paper also introduced UCF-Crime, a large real-world surveillance benchmark with 13 anomaly categories.
+
+**Reported result.** UCF-Crime frame AUROC 75.41%; the paper also reports a 1.9% false-alarm rate on normal test videos at its stated threshold. UCF-Crime contains 1,900 videos and about 128 hours.
+
+**Limitation for this thesis.** Video labels do not reveal precise anomalous moments; frame scores do not explain the activity.
+
+**Official paper.** https://openaccess.thecvf.com/content_cvpr_2018/html/Sultani_Real-World_Anomaly_Detection_CVPR_2018_paper.html
+
+### 5. UR-DMU — AAAI 2023
+
+**Objective.** Improve weakly supervised anomaly discrimination by modeling normal as well as abnormal video patterns, reducing confusion from innocuous scene changes.
+
+**Method.** A global-and-local multi-head self-attention module builds temporal features from segment embeddings. Two memory units store normal and abnormal prototypes, enlarging their representation margin; an uncertainty learning scheme models variation in normal video caused by camera switching, changing objects, and scene transitions. Segment scores are learned from video-level labels. Holmes-VAU later follows this scorer network architecture for ATS, but trains its version with HIVAU-70k frame-level labels. This is an architecture connection, not a reused weakly supervised checkpoint.
+
+**Reported result.** The Holmes-VAU comparison table reports UR-DMU frame AUROC 86.97% on UCF-Crime and frame AP 81.66% on XD-Violence. Metrics and datasets differ and should not be compared as one leaderboard.
+
+**Limitation for this thesis.** Its memory-based score does not identify a grounded event narrative; weak video labels can leave precise anomaly timing ambiguous.
+
+**Official paper.** https://ojs.aaai.org/index.php/AAAI/article/view/25489
+
+**Connection in Holmes-VAU.** https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_Holmes-VAU_Towards_Long-term_Video_Anomaly_Understanding_at_Any_Granularity_CVPR_2025_paper.html
+
+### 6. The Road Less Seen — CVPR 2026
+
+**Objective.** Find anomalous segments that a weakly supervised model gives deceptively low scores.
+
+**Method.** The method explores segments using prediction uncertainty and temporal diversity, then clusters temporal evidence so training need not focus only on the current top-scoring instances. Its paper emphasizes recall at operating points with usable false-positive rates, exposing shortcomings of AUROC-only comparison. A supplementary variant fuses an InternVL3 model at test time; that added model must be counted when comparing compute.
+
+**Reported result.** Supplementary UCF-Crime table: dual exploration with I3D yields 85.63% AUROC and 36.42% AP; adding InternVL3 yields 87.80% AUROC and 38.33% AP. The main contribution includes recall at practical FPR.
+
+**Limitation for this thesis.** Targets detection and missed segments, but does not generate evidence-linked natural-language explanations.
+
+**Official paper.** https://openaccess.thecvf.com/content/CVPR2026/html/Acharya_The_Road_Less_Seen_Segment_Exploration_for_Weakly_Supervised_Video_CVPR_2026_paper.html
+
+### 7. VadCLIP — AAAI 2024
+
+**Objective.** Adapt CLIP to weakly supervised anomaly detection and text-aligned anomaly categories.
+
+**Method.** VadCLIP uses a dual branch: a visual classification branch learns temporal anomaly evidence, while an image-text alignment branch compares video features with anomaly-aware text prompts. Alignment gives category semantics that ordinary score networks lack. Its outputs still depend on the prompt vocabulary and do not independently verify a causal incident narrative.
+
+**Reported result.** The AAAI paper reports UCF-Crime frame AUROC 88.02% and XD-Violence frame AP 84.51%.
+
+**Limitation for this thesis.** Text similarities help categorization, but they are not a causal or evidence-grounded narrative.
+
+**Official paper.** https://ojs.aaai.org/index.php/AAAI/article/view/28423
+
+### 8. OVVAD — CVPR 2024
+
+**Objective.** Detect and name anomalies whose category was absent from training.
+
+**Method.** The method separates class-agnostic anomaly localization from open-vocabulary category classification. Text embeddings represent seen and unseen classes; synthetic unseen anomaly examples improve category transfer. Keeping localization separate reduces the risk that an unseen label receives a low score simply because its text embedding is unfamiliar.
+
+**Reported result.** In Holmes-VAU's UCF-Crime comparison, OVVAD has 86.40% frame AUROC; its XD-Violence AP is listed as 66.53%. Open-vocabulary class metrics use a distinct protocol and should be compared within that protocol.
+
+**Limitation for this thesis.** Open-vocabulary labels remain constrained by text concepts and do not explain why a scene is suspicious.
+
+**Official paper.** https://openaccess.thecvf.com/content/CVPR2024/html/Wu_Open-Vocabulary_Video_Anomaly_Detection_CVPR_2024_paper.html
+
+### 9. LAVIDA — CVPR 2026
+
+**Objective.** Train a detector without real VAD anomaly data while preserving semantic understanding of unusual events.
+
+**Method.** LAVIDA generates pseudo anomalies by transforming segmented objects, then trains on those synthetic exposures. A multimodal language model supplies semantic context, a multiscale semantic projector bridges video and language representations, and reverse-attention token compression retains sparse anomalous evidence while limiting computation. The method evaluates frame and pixel detection, not whether generated reasons match source frames.
+
+**Reported result.** The CVPR paper reports zero-shot frame and pixel detection across four benchmarks. Its projector ablation lists 85.28% ShanghaiTech frame AUROC, 82.06% UCF-Crime frame AUROC, 90.62% XD-Violence AP, and 87.68% Ped2 pixel AUROC; use the paper's specific table protocol when citing.
+
+**Limitation for this thesis.** Synthetic anomalies may miss real CCTV event structure; the paper evaluates detection, not explanation faithfulness.
+
+**Official paper.** https://openaccess.thecvf.com/content/CVPR2026/html/Dai_No_Need_For_Real_Anomaly_MLLM_Empowered_Zero-Shot_Video_Anomaly_CVPR_2026_paper.html
+
+### 10. CUVA benchmark — CVPR 2024
+
+**Objective.** Benchmark whether a system can describe what happened, why it happened and what followed in an anomalous video.
+
+**Method.** CUVA provides human annotations for anomaly events, causes and effects, plus evaluation methods for generated causal explanations. It probes video-language models with prompt baselines and an MMEval measure meant to better reflect human judgments than simple lexical overlap. It supplies a research target for explanation evaluation; it is not itself an anomaly detector.
+
+**Reported result.** The paper evaluates video-language baselines on its causation tasks and shows a gap between fluent descriptions and causal understanding. Report MMEval or human-rated what/why/how scores, not detection AUROC, when comparing on CUVA.
+
+**Limitation for this thesis.** Primarily a benchmark, so it should not be compared with detectors as if it were a trained model.
+
+**Official paper.** https://openaccess.thecvf.com/content/CVPR2024/html/Du_Uncovering_What_Why_and_How_A_Comprehensive_Benchmark_for_Causation_CVPR_2024_paper.html
+
+### 11. Holmes-VAU — CVPR 2025
+
+**Objective.** Provide anomaly scores and explanations at clip, event and whole-video scales for long videos.
+
+**Method.** Holmes-VAU builds HIVAU-70k with hierarchical annotations, then trains an anomaly-focused temporal sampler (ATS) to keep informative frames under a budget. A multimodal LLM initialized from InternVL2-2B receives sampled frames and is instruction tuned with LoRA to produce multi-granularity accounts. Detection and language understanding are both evaluated. The published sampler is one pass, so omitted visual evidence cannot be recovered during the language response.
+
+**Reported result.** The paper reports 88.96% UCF-Crime frame AUROC and 87.68% XD-Violence frame AP. HIVAU-70k contains more than 70,000 hierarchical anomaly annotations; language metrics are reported separately.
+
+**Limitation for this thesis.** The VLM cannot explain evidence omitted by the initial sampler; text may be fluent without being grounded.
+
+**Official paper.** https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_Holmes-VAU_Towards_Long-term_Video_Anomaly_Understanding_at_Any_Granularity_CVPR_2025_paper.html
+
+### 12. VADER — WACV 2026
+
+**Objective.** Ground causal accounts of anomalies in relevant video context and relations between entities.
+
+**Method.** VADER first obtains anomaly scores, then a context-aware event sampler chooses keyframes around the event. A relation extractor and contrastive relation encoder represent interactions among entities; an LLM uses these features to generate causal descriptions. The added context addresses single-frame ambiguity, although the paper's supplementary notes reliance on upstream detections and bias toward high-motion or object-centric events.
+
+**Reported result.** On CUVA, VADER reports MMEval scores for description, causes and effects; its table lists 78.89, 66.30 and 63.26, respectively, in its stated setting. These are explanation metrics, not frame-detection AUROC.
+
+**Limitation for this thesis.** The authors note dependence on upstream modules and bias toward high-motion or object-centric events.
+
+**Official paper.** https://openaccess.thecvf.com/content/WACV2026/html/Cheng_VADER_Towards_Causal_Video_Anomaly_Understanding_with_Relation-Aware_Large_Language_WACV_2026_paper.html
+
+## Technical and experimental notes for questions
+
+**What ATS does.** Holmes-VAU scores a dense candidate sequence and constructs a cumulative anomaly-weight curve, schematically C(j) = sum over i≤j of (s_i + τ). Sampling approximately evenly along C allocates more frames to high-score intervals while retaining nonzero temporal coverage. The downstream VLM receives only the selected images. A missed candidate is therefore a potential explanation blind spot.
+
+**What Fast-ATS changes.** The local implementation scans every 48 frames, picks up to four separated high-score centers, refines each within ±8 seconds at a 16-frame stride, and allocates eight anomaly-focused plus four uniform context frames. This reduced mean scored candidates from 230.0 to 122.2 and mean total time from 102.41 to 62.39 seconds across the five saved examples. Uniform sampling still took 13.02 seconds on average. The saved run used a T4 with standard attention. The five-video sample is preliminary and should be repeated on a larger labeled benchmark.
+
+**What was measured.** Selected indices, text responses, candidate count, selection time, generation time and total time. There were no temporal event annotations, no blinded human faithfulness ratings, and only five included examples. Do not claim an accuracy gain, reliable causal understanding, or deployment readiness from these results.
+
+**What the next thesis experiment would test.** A bounded controller examines the initial explanation and selected evidence, asks for additional frames only when a relevant claim is unsupported or the temporal sequence is incomplete, then revises or abstains. This future extension should be compared with an equally budgeted simple context-selection baseline. A prospective objective could reward event coverage and supported claims while penalizing latency and extra frames; the exact objective and gate need validation rather than an assumed entropy threshold.
+
+**Evaluation priority.** Annotate event intervals and visible evidence; assess selected-frame event coverage before language generation; then rate event, timestamp and causal statements against the actual footage. Report event recall at a practical false-positive rate, frame AP/AUROC, unsupported-claim rate, abstention calibration, candidate count and end-to-end time. Keep the backbone, prompt, dataset split, hardware and final frame budget fixed. Compare within datasets and supervision settings.
+
+**Why long-term explainable VAD.** CCTV incidents can unfold over several moments: a person's approach, an interaction, an exit and an aftermath may be separated by minutes. A single high-score frame can miss the relation among these actions. A multi-granular model can summarize the local action, connected event and whole-video context. Its explanation has operational value only when the important moments are selected and the account remains faithful to them.
+
+**Paper-selection note.** The selected tables use CVPR, ICCV, WACV and AAAI papers relevant to video, with official links. Some material in the older MTP papers folder covers industrial image anomaly detection or narrower object/edge tasks; those are not counted as CCTV video-anomaly-understanding papers in this deck. The current implementation evidence comes from the HolmesVAU project folder and its Colab runs.

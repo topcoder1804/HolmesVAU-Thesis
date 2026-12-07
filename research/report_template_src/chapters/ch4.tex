@@ -1,0 +1,57 @@
+\chapter{Results and Analysis}\label{Results and Analysis}
+\section {Analysis of Results}
+For analysis of results : 
+\begin{itemize}
+    \item \textbf{Modified Information Diffusion} : In this information diffusion Model, each node in the network has a probability of influencing its neighbors with a certain message or behavior. When a node becomes active (adopts the behavior), it attempts to activate its neighbors with a predefined probability. This process continues iteratively, with activated nodes attempting to activate their neighbors in subsequent rounds. The model simulates the spread of influence through the network in a cascading fashion, with the potential for different diffusion outcomes depending on initial activation probabilities and network topology.
+    Apart from this, we have also incorporated three C's factor of Cascade Diminish, Cross Platform Diffusion and Cumulative Strength Factor.
+    \item \textbf{Optimisation Algorithms} : 
+    We have used different optimisation algorithms like Genetic Algorithm and VSO algorithm to perform the weight allocations.
+    \item \textbf{Variation in size of seed set} : 
+    For analysis of results, we have varied the size of seed set while evaluating the diffusion, and record the performance of the proposed approach in every size of seed set.
+\end{itemize}
+\section{Result Comparison}
+\subsection{Existing Model's Result}
+\begin{itemize}
+    \item Synthetic Dataset \\
+    \begin{itemize}
+    \item For seed set size 3, the diffusion score is 0.891/1.000.\\
+    \item For seed set size 4, the diffusion score is 0.924/1.000.\\
+    \item For seed set size 5, the diffusion score is 0.947/1.000.\\
+    \item For seed set size 6, the diffusion score is 0.966/1.000.\\
+    \end{itemize}
+    \item Real Dataset \\
+    \begin{itemize}
+    \item For seed set size 10, the diffusion score is 0.48/1.000.\\
+    \item For seed set size 15, the diffusion score is 0.53/1.000.\\
+    \item For seed set size 20, the diffusion score is 0.57/1.000.\\
+    \end{itemize}
+
+\end{itemize}
+
+\subsection{Proposed Approach Result}
+\begin{itemize}
+    \item Synthetic Dataset \\
+    \begin{itemize}
+    \item For seed set size 3, the diffusion score is 0.897/1.000.\\
+    \item For seed set size 4, the diffusion score is 0.927/1.000.\\
+    \item For seed set size 5, the diffusion score is 0.953/1.000.\\
+    \item For seed set size 6, the diffusion score is 0.967/1.000.\\
+    \end{itemize}
+    \item Real Dataset \\
+    \begin{itemize}
+    \item For seed set size 10, the diffusion score is 0.52/1.000.\\
+    \item For seed set size 15, the diffusion score is 0.58/1.000.\\
+    \item For seed set size 20, the diffusion score is 0.59/1.000.\\
+    \end{itemize}
+
+\end{itemize}
+
+\section{Result Comparison}
+
+\subsection{Synthetic Dataset}
+\includegraphics[width=9cm, height=6.5cm]{image1.png}
+\subsection{Real Dataset}
+\includegraphics[width=9cm, height=6.5cm]{image2.png}
+\\
+
+From above given comparisons , it is clear that our proposed algorithm is surpassing the existing state of the art technique.

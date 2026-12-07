@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,longtable,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Presentation Script}\\[6pt]
+{\Large Deck 2: Fast-ATS: Anomaly-Focused Temporal Sampler for Efficient Video Anomaly Detection}\\[4pt]
+Fast-ATS and Fast-ATS-D on UCF-Crime and XD-Violence\\[8pt]
+Yashwanth P (22084025) \quad Supervisor: Dr.\ Amrita Chaturvedi\\
+Department of CSE, IIT (BHU) Varanasi
+\end{center}
+
+\section*{How to use this script}
+\begin{itemize}
+\item Each slide has an \textbf{On screen} cue (where to point), the \textbf{script} to say, and a \textbf{transition} line into the next slide.
+\item Timings assume about 140 words per minute. Total speaking time: \textbf{about 14 minutes}, before questions.
+\item The script matches the speaker notes (the note text of each frame) in the Beamer source of the deck.
+\end{itemize}
+
+\begin{longtable}{rp{11.5cm}r}
+\toprule
+\# & Slide & Min\\
+\midrule
+1 & Fast-ATS: Anomaly-Focused Temporal Sampler for Efficient Video Anomaly Detection & 0.3\\
+2 & Holmes-VAU (CVPR 2025) & 0.4\\
+3 & How Holmes-VAU Works & 0.6\\
+4 & The ATS Sampler & 0.6\\
+5 & Three Limitations of ATS & 0.6\\
+6 & From Pilot to Benchmark & 0.4\\
+7 & Fast-ATS: Coarse to Fine & 0.7\\
+8 & Fast-ATS-D: Spread-Out Selection & 0.7\\
+9 & Data and Samplers & 0.6\\
+10 & Exact Replay & 0.6\\
+11 & Evaluation Metrics & 0.5\\
+12 & Reproducing the Baseline & 0.6\\
+13 & Detection: UCF-Crime & 0.7\\
+14 & Evidence: UCF-Crime & 0.8\\
+15 & Example: Short Events & 0.7\\
+16 & Ablation: 216 Settings & 0.7\\
+17 & Cost vs Video Length & 0.6\\
+18 & Detection: XD-Violence (Held Out) & 0.5\\
+19 & Evidence: XD-Violence (Held Out) & 0.4\\
+20 & Explanation Quality & 0.8\\
+21 & Summary of Results & 1.0\\
+22 & Future Work & 1.1\\
+\bottomrule
+\end{longtable}
+\newpage
+\section*{Slide 1: Fast-ATS: Anomaly-Focused Temporal Sampler for Efficient Video Anomaly Detection}
+\addcontentsline{toc}{section}{1. Fast-ATS: Anomaly-Focused Temporal Sampler for Efficient Video Anomaly Detection}
+\noindent\textit{About 0.3 min}\quad\textbf{On screen:} Title slide. Introduce yourself and the supervisor.
+
+\begin{quote}\large I start from Holmes-VAU and its ATS sampler. Then I present my coarse-to-fine sampler, Fast-ATS, benchmarked against the original ATS and simpler baselines on the full official UCF-Crime test set, checked unchanged on XD-Violence, and with a first look at how the choice of frames changes the explanations.\end{quote}
+\noindent\textbf{Transition:} \textit{“Let me start with the system I build on.”}
+
+\section*{Slide 2: Holmes-VAU (CVPR 2025)}
+\addcontentsline{toc}{section}{2. Holmes-VAU (CVPR 2025)}
+\noindent\textit{About 0.4 min}\quad\textbf{On screen:} Left column: what Holmes-VAU does. Right column: why it is the baseline.
+
+\begin{quote}\large The paper I build on is Holmes-VAU, CVPR 2025. The key phrase is long-term: most explainable methods work on short clips, but CCTV incidents unfold over minutes. Holmes-VAU handles long videos by choosing which frames to show the language model, and it explains at three granularities: clip, event and video.\end{quote}
+\noindent\textbf{Transition:} \textit{“Here is how it works.”}
+
+\section*{Slide 3: How Holmes-VAU Works}
+\addcontentsline{toc}{section}{3. How Holmes-VAU Works}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} Walk along the pipeline left to right; stop on the maroon ATS box; then the two blocks.
+
+\begin{quote}\large Every 16th frame of the video goes through the InternViT vision encoder. Its CLS features go into the UR-DMU anomaly scorer, which gives each candidate a score. The anomaly-focused temporal sampler, ATS, then picks 12 frames, more densely where scores are high, and those go to the InternVL2 2B language model fine-tuned on HIVAU-70k. ATS solves the long-video problem, because uniform sampling would waste frames on normal footage. But its cost grows with video length, because every candidate must pass through the encoder first. That cost is what Fast-ATS attacks.\end{quote}
+\noindent\textbf{Transition:} \textit{“The sampler is the key part, so here it is precisely.”}
+
+\section*{Slide 4: The ATS Sampler}
+\addcontentsline{toc}{section}{4. The ATS Sampler}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} Point to the two formulas, then read the three bullets.
+
+\begin{quote}\large ATS adds a small constant tau to each anomaly score and builds the cumulative sum. It then places K equally spaced levels on that curve and inverts it. Where scores are high the curve rises steeply, so more levels fall there. This is softer than top-k, which would take all twelve frames from one burst. The cost is that the total C of T requires every candidate to be scored, so encoder work is linear in the length of the video.\end{quote}
+\noindent\textbf{Transition:} \textit{“That cost leads to the limitations I target.”}
+
+\section*{Slide 5: Three Limitations of ATS}
+\addcontentsline{toc}{section}{5. Three Limitations of ATS}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} Three numbered limitations; end on the This work block.
+
+\begin{quote}\large From reading the paper and running the code, I see three limitations. First, cost: every 16th frame goes through a 300 million parameter encoder; in my earlier run one example took 211 seconds on a T4. Second, ATS is one pass: the language model cannot request more evidence. Third, the paper never measures whether the selected frames contain the anomaly; it only measures the final text. Fast-ATS targets the first, and the benchmark provides the measurement for the third.\end{quote}
+\noindent\textbf{Transition:} \textit{“My earlier pilot attacked the first one.”}
+
+\section*{Slide 6: From Pilot to Benchmark}
+\addcontentsline{toc}{section}{6. From Pilot to Benchmark}
+\noindent\textit{About 0.4 min}\quad\textbf{On screen:} Left: the 39\% pilot result. Right: the test sets. Then the Question block.
+
+\begin{quote}\large In my earlier pilot on the five example videos that ship with Holmes-VAU, Fast-ATS cut mean end-to-end time by 39 percent. But with five unlabeled clips I could not say whether it still found the anomaly. This part answers that on the full official test sets, with ground-truth timestamps and reference explanations.\end{quote}
+\noindent\textbf{Transition:} \textit{“So here is the method.”}
+
+\section*{Slide 7: Fast-ATS: Coarse to Fine}
+\addcontentsline{toc}{section}{7. Fast-ATS: Coarse to Fine}
+\noindent\textit{About 0.7 min}\quad\textbf{On screen:} Follow the four rows of the diagram top to bottom, then the three steps.
+
+\begin{quote}\large Fast-ATS is coarse to fine. Stage one scans the whole video at a stride of 48 frames instead of 16, three times fewer encoder calls, and scores it with the same UR-DMU scorer. Stage two picks up to four peaks at least 8 seconds apart and re-scans plus or minus 8 seconds around each at the original stride of 16. Stage three runs the same ATS selection over everything scored, for 8 frames, and adds 4 uniformly spaced frames so the language model always has global context. The budget is still 12 frames.\end{quote}
+\noindent\textbf{Transition:} \textit{“One weakness remained, which led to a variant.”}
+
+\section*{Slide 8: Fast-ATS-D: Spread-Out Selection}
+\addcontentsline{toc}{section}{8. Fast-ATS-D: Spread-Out Selection}
+\noindent\textit{About 0.7 min}\quad\textbf{On screen:} Three bullets: problem, rule, cost; then the selection formula.
+
+\begin{quote}\large The benchmark showed one weakness of density-based selection, in ATS and in plain Fast-ATS: the chosen frames bunch together inside the strongest burst. So I added Fast-ATS-D, D for diverse. It uses exactly the same scanned frames as Fast-ATS, so it costs nothing extra. Only the final pick differs: it ranks the scored frames by anomaly score and takes them greedily, skipping any frame closer than N over 2K frames to one already chosen, like non-maximum suppression. That gives 8 anomaly frames spread over different peaks, plus the same 4 uniform context frames.\end{quote}
+\noindent\textbf{Transition:} \textit{“Now, how I tested them.”}
+
+\section*{Slide 9: Data and Samplers}
+\addcontentsline{toc}{section}{9. Data and Samplers}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} Left: test-set table. Right: the nine samplers, ours in maroon.
+
+\begin{quote}\large The data are the full official test sets: 290 UCF-Crime videos, 140 anomalous, and 800 XD-Violence videos, 500 anomalous, all with frame-level labels. For explanations I use 150 video-level questions from the HIVAU-70k test split. To avoid tuning on test data, I chose Fast-ATS settings on UCF-Crime and applied them unchanged to XD-Violence. Nine samplers are compared at the same 12-frame budget: two that do not score at all, two top-k variants, the original ATS, a coarse-only ATS, and three versions of Fast-ATS.\end{quote}
+\noindent\textbf{Transition:} \textit{“To run nine samplers on 1,090 videos, I needed a trick.”}
+
+\section*{Slide 10: Exact Replay}
+\addcontentsline{toc}{section}{10. Exact Replay}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} Follow the four boxes left to right, then the three bullets.
+
+\begin{quote}\large Running every sampler live on 1,090 videos would take days on a free GPU. Instead I encode every 16th frame of every test video once and cache the features. Every sampler only ever needs frames on that grid. Because the encoder processes frames independently, a cached feature is exactly what the sampler would have computed live. The small UR-DMU scorer is re-run on exactly the frames each sampler sees. Cost is the number of encoder calls, converted to seconds with timings measured on the T4.\end{quote}
+\noindent\textbf{Transition:} \textit{“And these are the four measurements.”}
+
+\section*{Slide 11: Evaluation Metrics}
+\addcontentsline{toc}{section}{11. Evaluation Metrics}
+\noindent\textit{About 0.5 min}\quad\textbf{On screen:} Read the table row by row; end on the EventHit formula.
+
+\begin{quote}\large I measure four things. Detection: frame-level AUC on UCF-Crime and average precision on XD-Violence, the same metrics the paper reports. Evidence: the share of ground-truth anomaly events with at least one of the selected frames inside, and the share of selected frames inside an anomaly. The paper never reports this, and it is what matters for grounding. Cost: encoder calls per video, converted to seconds. And explanation quality, scored against the HIVAU-70k reference answers.\end{quote}
+\noindent\textbf{Transition:} \textit{“First, a check of the baseline itself.”}
+
+\section*{Slide 12: Reproducing the Baseline}
+\addcontentsline{toc}{section}{12. Reproducing the Baseline}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} The three rows of the table: paper, released, eval mode.
+
+\begin{quote}\large Before comparing samplers I checked the baseline. The paper reports 88.96. With the released checkpoint and code I get 86.96 plus or minus 0.12 across three runs. The spread exists because the released code never switches the scorer into evaluation mode, so dropout stays active at test time. With dropout off the result is deterministic, 86.63, and that is my baseline. The gap to the paper is likely due to their unreleased evaluation setup, but it does not affect the comparison, since all samplers share the same scorer and features.\end{quote}
+\noindent\textbf{Transition:} \textit{“With that baseline fixed, the detection results.”}
+
+\section*{Slide 13: Detection: UCF-Crime}
+\addcontentsline{toc}{section}{13. Detection: UCF-Crime}
+\noindent\textit{About 0.7 min}\quad\textbf{On screen:} Blue square (dense ATS), grey line (thinner grids), then the maroon joint point.
+
+\begin{quote}\large This chart shows detection AUC on the full UCF-Crime test set against selection cost, in encoder calls per video. The blue square on the right is the original ATS on every 16th frame: 86.63. The grey line shows what happens if you simply encode fewer frames, every 32nd up to every 128th: AUC falls steadily. Fast-ATS sits at about half the cost. The joint version, where coarse and refined frames are scored together as one sequence, reaches 86.76, matching dense ATS with 46 percent fewer encoder calls. Scoring the refined frames separately gives only 85.96.\end{quote}
+\noindent\textbf{Transition:} \textit{“Detection is unchanged. But are the frames any better?”}
+
+\section*{Slide 14: Evidence: UCF-Crime}
+\addcontentsline{toc}{section}{14. Evidence: UCF-Crime}
+\noindent\textit{About 0.8 min}\quad\textbf{On screen:} Highlighted bottom row first, then compare with the ATS row.
+
+\begin{quote}\large This is the measurement the paper does not report: do the 12 frames given to the language model actually contain the anomaly? Event hit is the share of ground-truth events with at least one selected frame inside; precision is the share of selected frames inside an anomaly. Top-k concentrates on one burst: high precision, but it misses events. Uniform covers events well here because anomalies are long, but most of its frames show normal footage. ATS sits in between. Fast-ATS-D keeps ATS-level coverage, 88.9 against 88.9, while putting 30.7 percent of its frames on the anomaly against 24.5, at 130 encoder calls per video instead of 240.\end{quote}
+\noindent\textbf{Transition:} \textit{“Two concrete examples make this visible.”}
+
+\section*{Slide 15: Example: Short Events}
+\addcontentsline{toc}{section}{15. Example: Short Events}
+\noindent\textit{About 0.7 min}\quad\textbf{On screen:} Top panel (road accident), then bottom panel (shoplifting); count the filled dots.
+
+\begin{quote}\large Two real test videos where the event is short. The black line is the anomaly score; the shaded band is the ground-truth event. Each row is one sampler's 12 frames; filled dots are inside the event. In the road accident, ATS puts none of its 12 frames on the crash, so the language model would explain an accident it never saw. Fast-ATS-D puts three frames on it. In the shoplifting video, ATS gets one frame and Fast-ATS-D gets four. These are chosen examples, so the averages are the real evidence, but they show the failure mode concretely.\end{quote}
+\noindent\textbf{Transition:} \textit{“Were my default settings just lucky? I checked.”}
+
+\section*{Slide 16: Ablation: 216 Settings}
+\addcontentsline{toc}{section}{16. Ablation: 216 Settings}
+\noindent\textit{About 0.7 min}\quad\textbf{On screen:} The grey cloud of 216 settings, then the two small tables.
+
+\begin{quote}\large I swept 216 Fast-ATS settings: coarse stride 32 to 96, 2 to 6 refined regions, radius 4 to 12 seconds, 2 to 6 context frames, and separate versus joint scoring. Each grey dot is one setting. The defaults sit near the top of the cloud at about half the cost of ATS. The tables show what matters: 4 uniform context frames is clearly best, 88.0 percent mean event hit against 84.2 with 2 and 81.2 with 6. A coarse stride of 48 is the best trade-off. Joint scoring adds about 0.9 points on average.\end{quote}
+\noindent\textbf{Transition:} \textit{“And the saving depends on video length.”}
+
+\section*{Slide 17: Cost vs Video Length}
+\addcontentsline{toc}{section}{17. Cost vs Video Length}
+\noindent\textit{About 0.6 min}\quad\textbf{On screen:} The two bands of dots, then the 2.2 h to 1.2 h and -62\% numbers.
+
+\begin{quote}\large Each video appears twice: blue for ATS, maroon for Fast-ATS-D. ATS cost grows in a straight line with video length because it encodes every 16th frame. Fast-ATS grows at about a third of that rate plus a fixed refinement cost, so the gap widens for long videos, which is exactly the CCTV setting. Over the whole UCF-Crime test set, selection time drops from 2.2 to 1.2 GPU hours, and on videos longer than five minutes it falls by 62 percent.\end{quote}
+\noindent\textbf{Transition:} \textit{“Now the held-out dataset, with settings unchanged.”}
+
+\section*{Slide 18: Detection: XD-Violence (Held Out)}
+\addcontentsline{toc}{section}{18. Detection: XD-Violence (Held Out)}
+\noindent\textit{About 0.5 min}\quad\textbf{On screen:} Same chart as UCF-Crime; say held out clearly.
+
+\begin{quote}\large The same chart on XD-Violence, 799 of 800 test videos, with settings unchanged from UCF-Crime. Dense ATS reaches an AP of 86.90. Thinning the grid alone loses AP steadily. Fast-ATS with joint scoring reaches 86.85 with 43 percent fewer encoder calls, and separate scoring again falls behind, at 85.99. This dataset was not used for any tuning, so it is the held-out check.\end{quote}
+\noindent\textbf{Transition:} \textit{“And the evidence on XD-Violence.”}
+
+\section*{Slide 19: Evidence: XD-Violence (Held Out)}
+\addcontentsline{toc}{section}{19. Evidence: XD-Violence (Held Out)}
+\noindent\textit{About 0.4 min}\quad\textbf{On screen:} Highlighted bottom row; precision +5.9, coverage -1.8.
+
+\begin{quote}\large The same evidence table on held-out XD-Violence. The pattern is the same. Top-k has high precision but misses events; uniform covers events but most of its frames are normal. Fast-ATS-D gives up a little coverage, 83.5 against 85.3, while putting 57.2 percent of its frames on the anomaly against 51.3, at 105 encoder calls per video instead of 183.\end{quote}
+\noindent\textbf{Transition:} \textit{“Finally: does any of this change what the model says?”}
+
+\section*{Slide 20: Explanation Quality}
+\addcontentsline{toc}{section}{20. Explanation Quality}
+\noindent\textit{About 0.8 min}\quad\textbf{On screen:} Judgement and category columns first, then the bullets with the intervals.
+
+\begin{quote}\large Finally, do the frames change what the model says? I ran HolmesVAU-2B on the HIVAU-70k video-level questions for 60 UCF-Crime and 90 XD-Violence test videos, once per sampler, with the same prompt and greedy decoding, so only the 12 frames differ. Judgement accuracy is whether the model correctly says anomalous or normal; category accuracy is whether it names the right anomaly type. Fast-ATS-D names the right category 4.1 points more often than ATS, but the interval includes zero, so it is not significant. On XD-Violence alone the gain is 6.6 and significant. CIDEr is lower, but text-overlap metrics reward wording, so I treat category accuracy as the more meaningful number.\end{quote}
+\noindent\textbf{Transition:} \textit{“Let me pull the results together.”}
+
+\section*{Slide 21: Summary of Results}
+\addcontentsline{toc}{section}{21. Summary of Results}
+\noindent\textit{About 1.0 min}\quad\textbf{On screen:} Left column UCF-Crime, right column XD-Violence and explanations, then the caveat.
+
+\begin{quote}\large To summarise. On UCF-Crime, Fast-ATS needs 46 percent fewer encoder calls, which cuts selection time for the test set from 2.2 to 1.2 hours, and by 62 percent on long videos. Detection is not hurt: 86.76 AUC against 86.63. With 12 frames, Fast-ATS-D matches ATS on coverage while putting a quarter more of its frames on the anomaly; with 8 frames it covers 7 points more events. Since I tuned on UCF-Crime, XD-Violence is the real test, and the pattern holds: equal detection at 43 percent fewer calls, about six points more frames on the anomaly, and a small coverage loss of 1.8 points. On explanations, answers are as accurate as with ATS at about half the cost. Two caveats: uniform covers more events on UCF-Crime because anomalies are long, and at 16 frames ATS edges ahead on coverage.\end{quote}
+\noindent\textbf{Transition:} \textit{“So what comes next?”}
+
+\section*{Slide 22: Future Work}
+\addcontentsline{toc}{section}{22. Future Work}
+\noindent\textit{About 1.1 min}\quad\textbf{On screen:} Three numbered steps; spend most time on step 1; end on the success criterion.
+
+\begin{quote}\large The future work follows from the main remaining limitation: selection is a single pass. If the sampler misses evidence, the model explains the wrong frames and cannot ask for more, and better frames alone did not yet give significantly better explanations. So the first step is an evidence feedback loop. After a draft explanation, a gate checks whether each claim is supported by a selected frame and whether the model is confident. Only for flagged videos are a few extra frames fetched near the gap, and the model revises its answer or abstains. Fast-ATS-D saves about 106 encoder calls per video, so this second look still costs less than ATS. Second, grounding labels: which time interval supports each claim, so I can score claim accuracy instead of text overlap. Third, a larger study with more videos, model or human judgement, and the 8B model. It succeeds if accuracy improves significantly over ATS at no more than ATS cost. Thank you.\end{quote}
+\noindent\textbf{Transition:} \textit{“Thank you. I am happy to take questions.”}
+
+\newpage
+\section*{Likely questions and short answers}
+\begin{itemize}[leftmargin=2em, itemsep=8pt]
+\item[\textbf{Q.}] \textbf{What are AUC and AP here?}\\ Both are computed on the frame-level anomaly-score curve over the whole test set. AUC is the probability that a random anomalous frame scores above a random normal frame (UCF-Crime convention). AP averages precision over the ranked frames and punishes false alarms near the top (XD-Violence convention).
+\item[\textbf{Q.}] \textbf{Why is your baseline 2.3 points below the paper?}\\ The released code leaves dropout on at test time, so scores vary run to run (86.84--87.08). I switched it to eval mode for a deterministic 86.63. The remaining gap is likely the paper's unreleased evaluation setup; it shifts absolute numbers but not comparisons, because all samplers share one scorer and one feature cache.
+\item[\textbf{Q.}] \textbf{How do you keep scores identical across samplers?}\\ With dropout off, the scorer is a fixed function, and every sampler reads the same cached encoder features, so identical inputs give identical scores. Fast-ATS (joint) feeds a different sequence on purpose; that difference is the method, not noise.
+\item[\textbf{Q.}] \textbf{Is the replay really the same as running live?}\\ Yes for the encoder: it processes frames independently, so a cached feature equals a live one. The only part re-run per sampler is the small UR-DMU scorer on exactly the frames that sampler would encode.
+\item[\textbf{Q.}] \textbf{Why does uniform sampling cover more events on UCF-Crime?}\\ UCF-Crime anomalies are long (median 15\% of a video), so evenly spread frames usually hit them, but only about a fifth of those frames show the anomaly. That is why precision is reported beside event hit.
+\item[\textbf{Q.}] \textbf{How is explanation quality judged?}\\ Against HIVAU-70k reference answers: anomalous/normal accuracy and category accuracy via keyword matching, plus BLEU-4, METEOR, ROUGE-L and CIDEr for descriptions. Differences are tested with a paired bootstrap over 150 videos.
+\item[\textbf{Q.}] \textbf{Why is CIDEr lower for Fast-ATS-D?}\\ Text-overlap metrics reward wording, not correctness; CIDEr is sensitive to rare reference phrases. Category and judgement accuracy, which measure whether the answer is right, are equal or higher, so I treat those as the meaningful numbers.
+\item[\textbf{Q.}] \textbf{Isn't coarse-to-fine search already known?}\\ Yes, in keyframe selection for video LLMs (AKS, VideoMiner, FOCUS), and I cite it. What is new is using it inside an anomaly sampler with a temporal scorer, which needs joint re-scoring, plus the minimum-gap rule and an evaluation of the frames themselves.
+\item[\textbf{Q.}] \textbf{Did you tune on the test set?}\\ Settings were chosen on UCF-Crime; XD-Violence was then run with nothing changed, as a held-out check. Detection and precision gains hold there.
+\end{itemize}
+\end{document}

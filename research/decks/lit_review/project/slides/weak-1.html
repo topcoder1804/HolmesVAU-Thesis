@@ -1,0 +1,11 @@
+<section id="weak-1">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 2 · Weak supervision</p><p class="mono small soft">Papers 1–2 of 3 · results keep each paper’s protocol</p></div>
+<h2>Video-level labels, frame-level scores</h2>
+<table class="papers lit">
+<tr><th style="width:16%">Title of research paper</th><th style="width:9%">Author(s)</th><th style="width:9%">Conference / Journal</th><th style="width:17%">Main method used</th><th style="width:16%">Models &amp; description</th><th style="width:16%">Results &amp; metrics</th><th style="width:17%">Drawbacks</th></tr>
+<tr><td><b>Real-World Anomaly Detection in Surveillance Videos</b></td><td>W. Sultani et al.</td><td>CVPR 2018</td><td>Learn a ranking score from video-level normal or anomalous labels using multiple-instance learning; introduced UCF-Crime.</td><td>C3D segment features; MIL ranking with sparsity and temporal smoothness.</td><td>UCF-Crime frame AUROC 75.41%; normal-video false alarms 1.9% at stated threshold.</td><td>Video labels do not reveal precise anomalous moments; frame scores do not explain the activity.</td></tr>
+<tr><td><b>Dual Memory Units with Uncertainty Regulation for Weakly Supervised Video Anomaly Detection</b></td><td>H. Zhou et al.</td><td>AAAI 2023</td><td>Learn normal and abnormal prototypes with dual memory units and uncertainty-aware normal modeling.</td><td>Global/local self-attention; normal and abnormal memory banks; uncertainty regulation.</td><td>UCF-Crime frame AUROC 86.97%; XD-Violence frame AP 81.66%.</td><td>Produces anomaly scores, not evidence-grounded explanations; weak labels leave timing uncertain.</td></tr>
+</table>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-06  WEAK SUPERVISION</span><span>06 / 21</span></div>
+<aside>Weak supervision made real CCTV tractable: you only need to know whether a whole video contains an anomaly. Sultani et al. introduced UCF-Crime and multiple-instance ranking. UR-DMU matters for my work because Holmes-VAU uses the UR-DMU architecture as its anomaly scorer. The Road Less Seen shows such models under-explore low-scoring segments, a warning for any sampler that trusts scores too much.</aside>
+</section>

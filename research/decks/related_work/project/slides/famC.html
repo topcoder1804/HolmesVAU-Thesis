@@ -1,0 +1,13 @@
+<section id="famC">
+<div style="display:flex; justify-content:space-between; align-items:baseline;"><p class="eyebrow">Family 2 · Keyframe selection for video LLMs</p><p class="mono small soft">3 papers · results as each paper reports them</p></div>
+<h2>Find the few frames that answer a question</h2>
+<table class="papers lit">
+<tr><th style="width:20%">Paper &amp; authors</th><th style="width:10%">Venue</th><th style="width:25%">Main method</th><th style="width:20%">Results reported</th><th style="width:25%">Gap that Fast-ATS addresses</th></tr>
+<tr><td><b>AKS: Adaptive Keyframe Sampling</b><br>X. Tang et al.</td><td>CVPR 2025</td><td>Pick frames that maximise prompt relevance plus temporal coverage, splitting the video recursively.</td><td>Accuracy gains on long-video QA (LongVideoBench, Video-MME).</td><td>Needs a question; scores every candidate frame; no notion of an anomaly.</td></tr>
+<tr><td><b>Q-Frame</b><br>S. Zhang et al.</td><td>ICCV 2025</td><td>Rank frames by text–image match with the question; give relevant frames higher resolution.</td><td>Gains on long-video QA (e.g. MLVU, Video-MME), training-free.</td><td>Query-driven; every frame still scored; no temporal event model.</td></tr>
+<tr><td><b>VideoMiner</b><br>X. Cao et al.</td><td>ICCV 2025</td><td>Build a coarse-to-fine tree of captioned, clustered segments; a learned policy (T-GRPO) decides where to expand.</td><td>Better hour-long video QA than prior keyframe methods.</td><td>Needs RL training and many captioning calls; QA, not anomalies.</td></tr>
+</table>
+<div class="implication in" style="--i:0;"><p class="tag">PRIOR ART</p><p>Coverage (AKS) and coarse-to-fine search (VideoMiner) are established. Fast-ATS cites both and applies them to an anomaly scorer.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-04  KEYFRAME SELECTION</span><span>04 / 07</span></div>
+<aside>The second family is general long-video question answering. AKS balances relevance to the question against coverage of the video, which is the same intuition as my minimum-gap rule. Q-Frame ranks frames by how well they match the question. VideoMiner searches a coarse-to-fine tree of segments with a learned policy, which is why I do not claim coarse-to-fine search as new. None of them has an anomaly scorer or tests whether the chosen frames contain an event.</aside>
+</section>

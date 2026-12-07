@@ -1,3 +1,110 @@
+# Fast-ATS: Anomaly-Focused Temporal Sampler for Efficient Video Anomaly Detection
+
+**Fifth Year IDD thesis project, Department of Computer Science and Engineering, IIT (BHU) Varanasi**
+Yashwanth P (22084025) · Supervisor: Dr. Amrita Chaturvedi
+
+Repository: <https://github.com/topcoder1804/HolmesVAU-Thesis>
+
+This repository builds on [Holmes-VAU](https://arxiv.org/abs/2412.06171) (CVPR 2025). Holmes-VAU explains anomalies in long videos with a multimodal LLM (InternVL2-2B). Its **Anomaly-focused Temporal Sampler (ATS)** chooses which 12 frames the LLM sees, but first it encodes and scores every 16th frame of the video. This thesis replaces that dense pass with a cheaper one and evaluates the samplers on their own:
+
+- **Fast-ATS**: coarse-to-fine sampling. Score every 48th frame, refine around the 4 strongest peaks at stride 16, and re-score the refined frames *jointly* with their context. It uses 43–46% fewer encoder calls, with detection unchanged: UCF-Crime AUROC 86.76 vs 86.63 for dense ATS, and XD-Violence AP 86.85 vs 86.90.
+- **Fast-ATS-D**: the same scanned frames, but picked greedily with a minimum gap of N/(2K) frames, so the selected frames spread over several anomaly peaks. It costs nothing extra. At K=12, the share of selected frames inside the anomaly rises from 24.5% to 30.7% on UCF-Crime and from 51.3% to 57.2% on XD-Violence.
+- **Exact replay benchmark**: encoder features are cached once on a dense grid. Nine samplers are then replayed on 1,090 test videos with a deterministic (eval-mode) scorer, so every difference comes from frame selection alone.
+
+## Project timeline
+
+| Period | Work | Where |
+|---|---|---|
+| Aug–Sep 2026 | Reproduced Holmes-VAU; compared ATS with uniform, random, fixed-rate and top-k sampling; first Fast-ATS prototype and pilot on the example videos | `experiments/phase1_phase2.py`, `experiments/fast_ats_comparison.py`, `research/results/fast_ats/` |
+| Oct 2026 | Survey and classification of 2026 video anomaly detection literature for CCTV | `research/vad_review_2026/` |
+| Nov 2026 | Focused literature review: frame selection for video anomaly understanding and video LLMs | `research/paper/litreview/`, `research/decks/lit_review/`, `ppts+literature/` |
+| Nov 2026 | Full UCF-Crime / XD-Violence benchmark: feature caching, exact replay, Fast-ATS-D, explanation runs on Colab and Kaggle | `experiments/benchmark/`, `research/results/` |
+| Dec 2026 | Ablation (216 settings), length analysis, bootstrap tests, IEEE paper, thesis report and slides | `research/paper/`, `research/decks/beamer/` |
+
+The commit history shows the same progression.
+
+## Repository layout
+
+```
+holmesvau/ATS/Temporal_Sampler.py     original ATS sampler (Holmes-VAU)
+holmesvau/ATS/anomaly_scorer.pth      UR-DMU anomaly scorer weights (shipped with Holmes-VAU)
+experiments/phase1_phase2.py          baseline vs. simple samplers on one video
+experiments/fast_ats_comparison.py    pilot: uniform vs ATS vs Fast-ATS on examples/
+experiments/benchmark/
+  fetch_videos.py                     download only the test videos that are needed (Hugging Face mirrors)
+  prepare_data.py                     ground-truth frame labels for UCF-Crime / XD-Violence
+  extract_features.py                 cache InternViT CLS features every 16th frame (GPU)
+  samplers.py                         Uniform, Random, Top-k, ATS, Fast-ATS (joint / separate), Fast-ATS-D
+  replay.py                           exact replay: detection AUROC/AP, event hit, precision, encoder calls, sweep
+  generate_explanations.py            run HolmesVAU-2B on each sampler's 12 frames (GPU)
+  eval_explanations.py                judgement / category accuracy, BLEU-4, METEOR, ROUGE-L, CIDEr, bootstrap CIs
+  HolmesVAU_Benchmark.ipynb           Colab notebook (whole pipeline)
+  HolmesVAU_Kaggle.ipynb              Kaggle notebook (2×T4, resumable)
+research/results/benchmark/           per-video results, summaries, sweep and explanation scores
+research/explorer/                    static HTML explorer of per-video selections
+research/paper/ieee/, ieee_ol/        IEEE conference paper (local build / Overleaf version)
+research/paper/report/                thesis report (LaTeX)
+research/paper/final/                 compiled PDFs: paper, report, slides, presentation scripts
+research/decks/beamer/                Beamer slides (deck 2: Fast-ATS, deck 3: related work)
+```
+
+## Getting the model (VLM)
+
+The explainer is **HolmesVAU-2B**: InternVL2-2B with a LoRA adapter, published by the Holmes-VAU authors on Hugging Face.
+
+```bash
+pip install -r requirements.txt
+huggingface-cli download ppxin321/HolmesVAU-2B --local-dir ckpts/HolmesVAU-2B
+```
+
+- Model page: <https://huggingface.co/ppxin321/HolmesVAU-2B>. The base model is [OpenGVLab/InternVL2-2B](https://huggingface.co/OpenGVLab/InternVL2-2B).
+- The anomaly scorer (`holmesvau/ATS/anomaly_scorer.pth`) is already in this repository.
+- Inference needs under 9 GB of GPU memory. A free Colab or Kaggle T4 is enough; use `--dtype fp16` on a T4.
+- On Kaggle, add a Hugging Face token as a secret named `HF_TOKEN` (Add-ons → Secrets). Without it, downloads from shared IPs are rate-limited (HTTP 429).
+
+## Getting the data
+
+| Dataset | Official source | Used here |
+|---|---|---|
+| UCF-Crime | <https://www.crcv.ucf.edu/projects/real-world/> | 290 test videos (140 anomalous) |
+| XD-Violence | <https://roc-ng.github.io/XD-Violence/> | 800 test videos (500 violent) |
+| HIVAU-70k annotations | `HIVAU-70k/` in this repo ([upstream](https://github.com/pipixin321/HolmesVAU)) | ground-truth intervals and reference explanations |
+
+You do not need to download the full datasets. `prepare_data.py` downloads only the test videos and the official test annotations from public Hugging Face mirrors of the official releases ([`jinmang2/ucf_crime`](https://huggingface.co/datasets/jinmang2/ucf_crime), [`jherng/xd-violence`](https://huggingface.co/datasets/jherng/xd-violence)). Training videos are never extracted.
+
+```bash
+python experiments/benchmark/prepare_data.py --root data --dataset ucf   # -> data/ucf/videos, data/ucf/test_annotations.txt
+python experiments/benchmark/prepare_data.py --root data --dataset xd    # -> data/xd/videos,  data/xd/test_annotations.txt
+```
+
+For the explanation runs, `fetch_videos.py` fetches just the 60 UCF-Crime and 90 XD-Violence videos that are needed.
+
+Please follow each dataset's licence and terms of use. The videos are not redistributed here.
+
+## Reproducing the results
+
+```bash
+# 1. test videos and annotations (see "Getting the data")
+python experiments/benchmark/prepare_data.py --root data --dataset ucf
+# 2. cache InternViT features every 16th frame (GPU; the only expensive step)
+PYTHONPATH=. python experiments/benchmark/extract_features.py --video-dir data/ucf/videos --out data/features/ucf --stride 16 --dtype fp16
+# 3. replay all samplers exactly from the cache (CPU, minutes): detection, evidence, cost, sweep
+PYTHONPATH=. python experiments/benchmark/replay.py --dataset ucf --features data/features/ucf \
+       --gt data/ucf/test_annotations.txt --out research/results/benchmark/ucf
+# 4. explanations from each sampler's 12 frames (GPU), then scoring
+PYTHONPATH=. python experiments/benchmark/generate_explanations.py --selections research/results/benchmark/ucf/selections.json \
+       --video-dirs data/ucf/videos --methods "ATS (Holmes-VAU)" "Fast-ATS-D" --out runs/explanations.jsonl
+python experiments/benchmark/eval_explanations.py --responses runs/explanations.jsonl --out runs/explanation_scores
+```
+
+Use `--dataset xd` and the `data/xd/...` paths for XD-Violence. `HolmesVAU_Benchmark.ipynb` (Colab) and `HolmesVAU_Kaggle.ipynb` (Kaggle, two T4 GPUs, resumable) run the same pipeline end to end.
+
+The cached feature files (about 430 MB) are not committed because of their size. They can be regenerated with step 2.
+
+---
+
+# Original Holmes-VAU README
+
 <div align="center">
 <h2 align="center"> <a href="https://arxiv.org/abs/2412.06171">
 Holmes-VAU: Towards Long-term Video Anomaly Understanding at Any Granularity

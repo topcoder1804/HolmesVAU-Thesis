@@ -1,0 +1,19 @@
+<section id="replay" class="dark2">
+<p class="eyebrow">Protocol · exact replay</p>
+<h2>Encode once, replay every sampler exactly</h2>
+<div class="pipe" style="justify-content:space-between;">
+<div class="node in" style="--i:0; width:300px;"><p class="nm">GPU · ONCE</p><p class="nt">Dense features</p><p class="nd">InternViT CLS token for every 16th frame of every test video, cached</p></div>
+<x-shape kind="arrow-right" style="background:#5B6B8C; width:64px; height:32px;"></x-shape>
+<div class="node hot in" style="--i:1; width:300px;"><p class="nm">CPU · PER SAMPLER</p><p class="nt">Replay</p><p class="nd">Each sampler picks from the same grid; UR-DMU re-scores only the frames it would have encoded</p></div>
+<x-shape kind="arrow-right" style="background:#5B6B8C; width:64px; height:32px;"></x-shape>
+<div class="node in" style="--i:2; width:300px;"><p class="nm">METRICS</p><p class="nt">Score + cost</p><p class="nd">AUROC / AP, event recall of the 12 frames, encoder calls, seconds</p></div>
+<x-shape kind="arrow-right" style="background:#5B6B8C; width:64px; height:32px;"></x-shape>
+<div class="node in" style="--i:3; width:300px;"><p class="nm">GPU · PER METHOD · NEXT</p><p class="nt">Explain</p><p class="nd">HolmesVAU-2B on each method’s 12 frames, scored against HIVAU-70k</p></div>
+</div>
+<div class="row" style="gap:32px;">
+<div class="card"><p class="k">WHY IT IS EXACT</p><p>The encoder treats frames independently, so a sampler’s features are identical whether computed live or read from the cache. Only the cheap scorer is re-run.</p></div>
+<div class="card"><p class="k">WHY IT IS FAIR</p><p>Same model, same prompt, same 12-frame budget; cost is counted as the encoder calls each sampler needs, timed on the T4.</p></div>
+</div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-10  PROTOCOL</span><span>10 / 22</span></div>
+<aside>Running every sampler live on 1,090 videos would take days on a free GPU. Instead I encode every 16th frame of every test video once and cache the features. Every sampler, including ATS and Fast-ATS, only ever needs frames on that grid. Because the vision encoder processes frames independently, reading a feature from the cache gives exactly what the sampler would have computed live. The small UR-DMU scorer is re-run on exactly the subset each sampler sees. Cost is the number of encoder calls each method needs, converted to seconds with timings measured on the T4.</aside>
+</section>

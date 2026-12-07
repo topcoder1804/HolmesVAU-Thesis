@@ -1,0 +1,15 @@
+<section id="whyxvad" style="gap:28px;">
+<p class="eyebrow">Why explainable VAD</p>
+<h2>A score tells you where to look. An explanation can be checked.</h2>
+<table class="papers" style="font-size:26px;">
+<tr><th style="width:24%">Operator’s question</th><th style="width:36%">Score-based VAD</th><th style="width:40%">Explainable VAU</th></tr>
+<tr><td><b>Is something wrong?</b></td><td>Yes, above a threshold</td><td>Yes, plus a named event (“shoplifting”)</td></tr>
+<tr><td><b>When?</b></td><td>High-scoring frames, unlabeled</td><td>Event with start and end, at clip / event / video level</td></tr>
+<tr><td><b>What and why?</b></td><td>Implicit in features or a distance</td><td>Actions, objects, context, and the reason it is abnormal</td></tr>
+<tr><td><b>Can I audit a false alarm?</b></td><td>Re-watch and guess what the model reacted to</td><td>Check each claim against the frames it cites</td></tr>
+<tr><td><b>New failure mode</b></td><td>Missed or noisy alarms</td><td>A fluent explanation of frames it never saw</td></tr>
+</table>
+<div class="implication"><p class="tag">THESIS STANCE</p><p>Explanations are worth it only when they are grounded. So the frame sampler, which decides what the model sees, is the part to study.</p></div>
+<div class="cam"><span><span class="rec">● REC</span>  CAM-13  WHY EXPLAIN</span><span>13 / 21</span></div>
+<aside>Why pursue explainable anomaly understanding rather than better scores? Because an operator can act on, and audit, an explanation. The last row is the honest cost: a language model can produce a confident description that is not supported by what it saw. That failure is mostly caused by sampling the wrong frames. So my thesis focuses on the sampler: making it cheaper without losing the evidence the explanation depends on.</aside>
+</section>
