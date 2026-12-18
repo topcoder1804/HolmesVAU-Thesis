@@ -82,8 +82,9 @@ def evidence(sel, events):
 
 
 # ----------------------------------------------------------------- method zoo
-def methods(fast_kw):
-    return {
+def methods(fast_kw, aks_kw, clip=None):
+    """clip: optional {video_stem: relevance over the dense grid} from extract_clip.py."""
+    zoo = {
         "Uniform": lambda v, k, sc: S.s_uniform(v, k),
         "Random": lambda v, k, sc: _avg_random(v, k),
         "Top-k": lambda v, k, sc: S.s_topk(v, k, sc),
@@ -93,7 +94,34 @@ def methods(fast_kw):
         "Fast-ATS": lambda v, k, sc: S.s_fast_ats(v, k, sc, **fast_kw),
         "Fast-ATS (joint)": lambda v, k, sc: S.s_fast_ats(v, k, sc, joint=True, **fast_kw),
         "Fast-ATS-D": lambda v, k, sc: S.s_fast_ats_d(v, k, sc, **fast_kw),
+        "AKS (UR-DMU)": lambda v, k, sc: S.s_aks(v, k, sc, **aks_kw),
     }
+    if clip is not None:
+        zoo["AKS (CLIP)"] = lambda v, k, sc: S.s_aks(v, k, relevance=clip[v.name], **aks_kw)
+        zoo["Cascade (CLIP->UR-DMU)"] = lambda v, k, sc: S.s_cascade(v, k, sc, clip[v.name], **{
+            kk: fast_kw[kk] for kk in ("regions", "radius", "context")})
+    return zoo
+
+
+CLIP_METHODS = ("AKS (CLIP)", "Cascade (CLIP->UR-DMU)")
+
+
+def load_clip(clip_dir, vids, prompts="anomaly"):
+    """Relevance per grid frame: max cosine to the anomaly prompts minus cosine to the normal prompt."""
+    out, meta = {}, json.loads((Path(clip_dir) / "_prompts.json").read_text())
+    an = [i for i, p in enumerate(meta["prompts"]) if not meta["normal"][i]]
+    nm = [i for i, p in enumerate(meta["prompts"]) if meta["normal"][i]]
+    secs = []
+    for v in vids:
+        f = Path(clip_dir) / f"{v.name}.npz"
+        if not f.exists():
+            continue
+        d = np.load(f)
+        assert np.array_equal(d["idx"], v.grid), f"CLIP grid differs from InternViT grid: {v.name}"
+        sim = d["sim"].astype(np.float64)
+        out[v.name] = sim[:, an].max(1) - sim[:, nm].max(1)
+        secs.append((float(d["clip_s"]) + float(d["decode_s"])) / max(1, len(d["idx"])))
+    return out, (float(np.mean(secs)) if secs else 0.0)
 
 
 def _avg_random(v, k, seeds=5):
@@ -116,7 +144,34 @@ def run(args):
 
     sc = S.Scorer(args.ckpt, eval_mode=not args.train_mode_scorer)
     fast_kw = dict(coarse=48, regions=4, radius=8.0, context=4)
-    zoo = methods(fast_kw)
+    aks_kw = dict(thr=args.aks_thr, depth=args.aks_depth)
+    clip, clip_sec = (None, 0.0)
+    if args.clip:
+        clip, clip_sec = load_clip(args.clip, vids)
+        print(f"CLIP relevance for {len(clip)}/{len(vids)} videos, {clip_sec:.3f} s per frame")
+        if len(clip) < len(vids):
+            raise SystemExit("missing CLIP features; rerun extract_clip.py")
+    zoo = methods(fast_kw, aks_kw, clip)
+
+    if args.aks_sweep:  # choose AKS settings (run on UCF-Crime only, then freeze)
+        rows = []
+        for thr, depth in itertools.product((0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0), (2, 3, 4, 5, 6)):
+            for src in (["UR-DMU"] + (["CLIP"] if clip else [])):
+                res = []
+                for v in vids:
+                    if not gt[v.name]:
+                        continue
+                    rel = None if src == "UR-DMU" else clip[v.name]
+                    sel, _ = S.s_aks(v, 12, sc, relevance=rel, thr=thr, depth=depth)
+                    res.append(evidence(sel, gt[v.name]))
+                r = pd.DataFrame(res)
+                rows.append(dict(source=src, thr=thr, depth=depth, event_hit=100 * r.event_hit.mean(),
+                                 precision=100 * r.precision.mean()))
+        sw = pd.DataFrame(rows)
+        sw["score"] = (sw.event_hit + sw.precision) / 2
+        sw.to_csv(out / "aks_sweep.csv", index=False)
+        print(sw.sort_values("score", ascending=False).groupby("source").head(5).round(2).to_string())
+        return
 
     # ---------------- detection: AUC / AP vs encoder cost ----------------
     det_rows = []
@@ -169,8 +224,9 @@ def run(args):
                     sel = sel[0]
                 else:
                     met = evidence(sel, ev) if ev else {}
-                rows.append(dict(video=v.name, anomalous=bool(ev), k=k, method=m, n_vit=nvit,
-                                 sel_s=nvit * v.sec_per_vit, duration_s=v.n / v.fps,
+                n_clip = len(v.grid) if m in CLIP_METHODS else 0
+                rows.append(dict(video=v.name, anomalous=bool(ev), k=k, method=m, n_vit=nvit, n_clip=n_clip,
+                                 sel_s=nvit * v.sec_per_vit + n_clip * clip_sec, duration_s=v.n / v.fps,
                                  n_selected=len(sel), **met))
                 if k == 12:
                     selections[v.name][m] = [int(x) for x in sel]
@@ -184,6 +240,7 @@ def run(args):
         a = d[d.anomalous]
         tab = a.groupby("method")[["event_hit", "any_hit", "precision"]].mean() * 100
         tab["vit_per_video"] = d.groupby("method").n_vit.mean()
+        tab["clip_per_video"] = d.groupby("method").n_clip.mean()
         tab["sel_s_per_video"] = d.groupby("method").sel_s.mean()
         summ[k] = tab.round(3).reset_index().to_dict(orient="records")
         print(f"\nEvidence @K={k} (anomalous videos, n={a.video.nunique()}):")
@@ -209,7 +266,8 @@ def run(args):
     meta = dict(dataset=args.dataset, n_videos=len(vids), n_anomalous=int(sum(bool(gt[v.name]) for v in vids)),
                 total_hours=sum(v.n / v.fps for v in vids) / 3600,
                 mean_sec_per_vit=float(np.mean([v.sec_per_vit for v in vids])),
-                ats_fallback=stats, scorer_eval_mode=sc.eval_mode)
+                ats_fallback=stats, scorer_eval_mode=sc.eval_mode, aks=aks_kw,
+                clip_sec_per_frame=clip_sec if clip else None)
     (out / "summary.json").write_text(json.dumps(dict(meta=meta, detection=det_rows, evidence=summ), indent=1))
     print("\nSaved to", out)
 
@@ -226,4 +284,8 @@ if __name__ == "__main__":
     ap.add_argument("--train-mode-scorer", action="store_true")
     ap.add_argument("--train-mode-check", action="store_true")
     ap.add_argument("--no-sweep", action="store_true")
+    ap.add_argument("--clip", default="", help="folder of extract_clip.py outputs (adds CLIP-based baselines)")
+    ap.add_argument("--aks-thr", type=float, default=0.7)  # chosen on UCF-Crime (aks_sweep.csv)
+    ap.add_argument("--aks-depth", type=int, default=4)
+    ap.add_argument("--aks-sweep", action="store_true", help="only tune AKS (thr, depth) and exit")
     run(ap.parse_args())

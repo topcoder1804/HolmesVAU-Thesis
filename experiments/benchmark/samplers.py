@@ -236,3 +236,78 @@ def s_fast_ats_d(v, k, scorer, coarse=48, regions=4, radius=8.0, context=4, gap_
         if len(chosen) == k - context:
             break
     return fill_to_budget(chosen + uniform_frames(v.n, context), v.n, k), n_vit
+
+
+# ----------------------------------------------------------------- external baselines (C1)
+def aks_select(scores, k, thr=0.1, depth=4):
+    """Adaptive Keyframe Sampling, judge-and-split (Tang et al., CVPR 2025), query-free.
+
+    Positions [lo, hi) with budget m: if the mean of the m best scores exceeds the
+    segment mean by more than `thr` (relevance dominates) or the maximum depth is
+    reached, take the top-m; otherwise split the segment in half and the budget
+    in half, so coverage is enforced where scores are flat. Scores are min-max
+    normalised per video so one threshold serves every score source.
+    """
+    s = np.asarray(scores, np.float64)
+    if len(s) == 0:
+        return []
+    rng = s.max() - s.min()
+    s = (s - s.min()) / rng if rng > 0 else np.zeros_like(s)
+
+    def rec(lo, hi, m, d):
+        if m <= 0 or hi <= lo:
+            return []
+        if hi - lo <= m:
+            return list(range(lo, hi))
+        seg = s[lo:hi]
+        order = np.argsort(seg, kind="stable")[::-1]
+        if d >= depth or seg[order[:m]].mean() - seg.mean() > thr:
+            return (lo + order[:m]).tolist()
+        mid = (lo + hi) // 2
+        m1 = (m + 1) // 2 if seg[: mid - lo].max() >= seg[mid - lo:].max() else m // 2
+        return rec(lo, mid, m1, d + 1) + rec(mid, hi, m - m1, d + 1)
+
+    return sorted(set(rec(0, len(s), k, 0)))
+
+
+def s_aks(v, k, scorer=None, relevance=None, thr=0.1, depth=4, **_):
+    """AKS selection over the dense stride-16 grid.
+
+    relevance=None : UR-DMU anomaly scores (same scorer and cost as ATS; isolates
+                     the selection rule).
+    relevance=arr  : per-grid-frame relevance from another encoder (e.g. CLIP
+                     similarity to anomaly prompts); InternViT cost is then 0 and
+                     the other encoder's calls are reported separately.
+    """
+    if relevance is None:
+        rel, cost = v.dense_scores(scorer), len(v.grid)
+    else:
+        rel, cost = np.asarray(relevance), 0
+    pos = aks_select(rel, k, thr=thr, depth=depth)
+    return fill_to_budget(v.grid[pos].tolist(), v.n, k), cost
+
+
+def s_cascade(v, k, scorer, relevance, regions=4, radius=8.0, context=4, gap_factor=2.0, **_):
+    """Cheap-then-costly cascade (in the spirit of SAAF): a cheap encoder's relevance
+    on the dense grid picks up to `regions` windows; only frames inside them go
+    through InternViT + UR-DMU (one joint sequence); the final K-context frames are
+    min-gap greedy on those scores, plus `context` uniform frames.
+    Returns InternViT calls; the cheap encoder's calls equal len(v.grid).
+    """
+    rel = np.asarray(relevance)
+    r = int(radius * v.fps)
+    centers = _choose_centers(v.grid, rel, regions, max(1, r))
+    pos = set()
+    for c in centers:
+        pos.update(np.nonzero((v.grid >= c - r) & (v.grid <= c + r))[0].tolist())
+    pos = np.array(sorted(pos))
+    val = scorer(v.feats[pos])
+    gap = v.n / (gap_factor * k)
+    chosen = []
+    for i in np.argsort(val)[::-1]:
+        f = int(v.grid[pos[i]])
+        if all(abs(f - c) >= gap for c in chosen):
+            chosen.append(f)
+        if len(chosen) == k - context:
+            break
+    return fill_to_budget(chosen + uniform_frames(v.n, context), v.n, k), len(pos)

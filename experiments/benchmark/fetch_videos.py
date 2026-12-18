@@ -98,10 +98,15 @@ if __name__ == "__main__":
     ap.add_argument("--dataset", choices=["ucf", "xd"], required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--instructions", default="HIVAU-70k/instruction/merge_instruction_test_final.jsonl")
+    ap.add_argument("--list", default="", help="annotation/list file whose first column names the videos "
+                                               "(e.g. the whole test set) instead of the HIVAU-70k subset")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    stems = wanted_stems(a.instructions, a.dataset)
+    if a.list:
+        stems = {Path(l.split()[0]).stem for l in open(a.list) if l.strip()}
+    else:
+        stems = wanted_stems(a.instructions, a.dataset)
     print(f"{a.dataset}: {len(stems)} videos wanted")
     missing = (fetch_ucf if a.dataset == "ucf" else fetch_xd)(stems, out)
     have = len(list(out.glob("*.mp4")))
