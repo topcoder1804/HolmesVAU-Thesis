@@ -95,6 +95,9 @@ def methods(fast_kw, aks_kw, clip=None):
         "Fast-ATS (joint)": lambda v, k, sc: S.s_fast_ats(v, k, sc, joint=True, **fast_kw),
         "Fast-ATS-D": lambda v, k, sc: S.s_fast_ats_d(v, k, sc, **fast_kw),
         "AKS (UR-DMU)": lambda v, k, sc: S.s_aks(v, k, sc, **aks_kw),
+        # AKS rule on Fast-ATS (joint) scores; settings chosen on UCF-Crime (fast_ats_aks_sweep_ucf.csv)
+        "Fast-ATS-AKS": lambda v, k, sc: S.s_fast_ats_aks(v, k, sc, on="encoded", context=4, thr=0.3, depth=3,
+                                                          **{kk: fast_kw[kk] for kk in ("coarse", "regions", "radius")}),
     }
     if clip is not None:
         zoo["AKS (CLIP)"] = lambda v, k, sc: S.s_aks(v, k, relevance=clip[v.name], **aks_kw)

@@ -111,6 +111,15 @@
     "sel_s_per_video": 10.86
    },
    {
+    "method": "Fast-ATS-AKS",
+    "event_hit": 75.282,
+    "any_hit": 95.6,
+    "precision": 61.9,
+    "vit_per_video": 104.662,
+    "clip_per_video": 0.0,
+    "sel_s_per_video": 10.86
+   },
+   {
     "method": "Fast-ATS-D",
     "event_hit": 80.049,
     "any_hit": 96.8,
@@ -203,6 +212,15 @@
     "sel_s_per_video": 10.86
    },
    {
+    "method": "Fast-ATS-AKS",
+    "event_hit": 77.177,
+    "any_hit": 96.0,
+    "precision": 65.5,
+    "vit_per_video": 104.662,
+    "clip_per_video": 0.0,
+    "sel_s_per_video": 10.86
+   },
+   {
     "method": "Fast-ATS-D",
     "event_hit": 83.508,
     "any_hit": 97.6,
@@ -290,6 +308,15 @@
     "event_hit": 86.627,
     "any_hit": 98.4,
     "precision": 52.325,
+    "vit_per_video": 104.662,
+    "clip_per_video": 0.0,
+    "sel_s_per_video": 10.86
+   },
+   {
+    "method": "Fast-ATS-AKS",
+    "event_hit": 78.776,
+    "any_hit": 96.8,
+    "precision": 65.575,
     "vit_per_video": 104.662,
     "clip_per_video": 0.0,
     "sel_s_per_video": 10.86

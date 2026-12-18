@@ -1,0 +1,20 @@
+{
+ "dataset": "ucf",
+ "videos": 290,
+ "bound_violations": 0,
+ "mean_cost": 129.94137931034481,
+ "mean_bound": 164.36896551724138,
+ "mean_dense": 240.11724137931034,
+ "max_cost_over_bound": 0.998286203941731,
+ "refinement_term_bound": [
+  84
+ ],
+ "events": 156,
+ "events_with_coarse_frame": 156,
+ "premise_i": 0.5384615384615384,
+ "i_violations": 0,
+ "premise_ii": 0.10256410256410256,
+ "ii_violations": 0,
+ "peak_within_r_all": 0.8397435897435898,
+ "mean_frac_dense_encoded": 0.846622578396854
+}

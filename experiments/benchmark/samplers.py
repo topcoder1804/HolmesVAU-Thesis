@@ -239,7 +239,7 @@ def s_fast_ats_d(v, k, scorer, coarse=48, regions=4, radius=8.0, context=4, gap_
 
 
 # ----------------------------------------------------------------- external baselines (C1)
-def aks_select(scores, k, thr=0.1, depth=4):
+def aks_select(scores, k, thr=0.7, depth=4):
     """Adaptive Keyframe Sampling, judge-and-split (Tang et al., CVPR 2025), query-free.
 
     Positions [lo, hi) with budget m: if the mean of the m best scores exceeds the
@@ -270,7 +270,7 @@ def aks_select(scores, k, thr=0.1, depth=4):
     return sorted(set(rec(0, len(s), k, 0)))
 
 
-def s_aks(v, k, scorer=None, relevance=None, thr=0.1, depth=4, **_):
+def s_aks(v, k, scorer=None, relevance=None, thr=0.7, depth=4, **_):  # thr, depth tuned on UCF-Crime
     """AKS selection over the dense stride-16 grid.
 
     relevance=None : UR-DMU anomaly scores (same scorer and cost as ATS; isolates
@@ -311,3 +311,25 @@ def s_cascade(v, k, scorer, relevance, regions=4, radius=8.0, context=4, gap_fac
         if len(chosen) == k - context:
             break
     return fill_to_budget(chosen + uniform_frames(v.n, context), v.n, k), len(pos)
+
+
+def s_fast_ats_aks(v, k, scorer, coarse=48, regions=4, radius=8.0, context=0, thr=0.7, depth=4,
+                   on="grid", **_):
+    """AKS selection on Fast-ATS (joint) scores: Fast-ATS encoder cost, AKS selection rule.
+
+    on="grid"    : scores linearly interpolated onto the dense stride-16 grid, so AKS splits
+                   the video by time (frames between scored ones are still valid picks: the
+                   MLLM encodes the K selected frames itself).
+    on="encoded" : AKS over the encoded frames only (splits by encoded-frame index).
+    context      : uniform frames added, as in Fast-ATS (0 = pure AKS).
+    """
+    info = {}
+    _, n_vit = s_fast_ats(v, k, scorer, coarse=coarse, regions=regions, radius=radius,
+                          context=4, joint=True, info=info)
+    frames, val = v.grid[info["scored_pos"]], info["scored_val"]
+    if on == "grid":
+        cand, rel = v.grid, np.interp(v.grid, frames, val)
+    else:
+        cand, rel = frames, val
+    pos = aks_select(rel, k - context, thr=thr, depth=depth)
+    return fill_to_budget(cand[pos].tolist() + uniform_frames(v.n, context), v.n, k), n_vit

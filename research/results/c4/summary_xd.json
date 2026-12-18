@@ -1,0 +1,20 @@
+{
+ "dataset": "xd",
+ "videos": 799,
+ "bound_violations": 0,
+ "mean_cost": 104.66207759699624,
+ "mean_bound": 129.44180225281602,
+ "mean_dense": 183.02503128911138,
+ "max_cost_over_bound": 0.9919839679358717,
+ "refinement_term_bound": [
+  68
+ ],
+ "events": 1238,
+ "events_with_coarse_frame": 1194,
+ "premise_i": 0.3785594639865997,
+ "i_violations": 0,
+ "premise_ii": 0.0711892797319933,
+ "ii_violations": 0,
+ "peak_within_r_all": 0.669179229480737,
+ "mean_frac_dense_encoded": 0.7458516726889224
+}
