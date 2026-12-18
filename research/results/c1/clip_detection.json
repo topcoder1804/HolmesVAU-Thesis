@@ -1,0 +1,1 @@
+{"clip_zero_shot_detection": {"ucf_auroc": 69.61, "xd_ap": 56.12}, "note": "CLIP ViT-B/16 relevance (max anomaly-prompt minus max normal-prompt cosine) held over each stride-16 snippet; same protocol as detection.csv"}

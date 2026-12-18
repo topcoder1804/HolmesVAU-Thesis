@@ -147,6 +147,65 @@ def example(vid="RoadAccidents020_x264", out="example.pdf"):
     fig.savefig(OUT / out)
 
 
+def frontier():
+    """Event hit vs precision at K=12 for every sampler, coloured by encoder cost (C1 results)."""
+    c1 = HERE.parent / "results" / "c1"
+    show = {"Uniform": "Uniform", "Random": "Random", "Top-k": "Top-k", "Top-k + NMS": "Top-k + min-gap",
+            ATS: "ATS", "AKS (UR-DMU)": "AKS", "Coarse-ATS (s=48)": "Coarse-ATS", "Fast-ATS (joint)": "Fast-ATS",
+            FD: "Fast-ATS-D", "Fast-ATS-AKS": "Fast-ATS-AKS", "AKS (CLIP)": "AKS (CLIP)",
+            "Cascade (CLIP->UR-DMU)": "CLIP cascade"}
+    # label position (data units) and alignment; a leader line is drawn to the point
+    lab = {"ucf": {"Top-k": (67.6, 45.0, "left"), "Fast-ATS-AKS": (86.0, 38.6, "left"), FD: (88.3, 32.2, "right"),
+                   "Top-k + NMS": (90.4, 33.6, "center"), "AKS (UR-DMU)": (92.6, 30.6, "left"),
+                   "Fast-ATS (joint)": (85.6, 26.6, "right"), ATS: (86.6, 22.6, "right"),
+                   "Coarse-ATS (s=48)": (89.6, 19.4, "center"), "Uniform": (94.3, 23.4, "center"),
+                   "Random": (80.3, 19.6, "left"), "AKS (CLIP)": (83.0, 30.0, "right"),
+                   "Cascade (CLIP->UR-DMU)": (93.3, 27.2, "left")},
+           "xd": {"Top-k": (69.0, 72.6, "left"), "Fast-ATS-AKS": (77.8, 66.6, "left"), FD: (80.6, 60.4, "center"),
+                  "Top-k + NMS": (86.6, 61.0, "center"), "AKS (UR-DMU)": (86.2, 53.6, "left"),
+                  ATS: (86.3, 50.4, "left"), "Fast-ATS (joint)": (81.6, 51.8, "right"),
+                  "Coarse-ATS (s=48)": (82.4, 47.4, "right"), "Uniform": (85.4, 45.9, "center"),
+                  "Random": (79.3, 43.6, "left"), "AKS (CLIP)": (84.6, 62.4, "center"),
+                  "Cascade (CLIP->UR-DMU)": (81.0, 55.4, "right")}}
+    plt.rcParams["mathtext.fontset"] = "stix"
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.45))
+    for ax, ds in zip(axes, ["ucf", "xd"]):
+        ev = {r["method"]: r for r in json.load(open(c1 / ds / "summary.json"))["evidence"]["12"] if r["method"] in show}
+        dense = max(r["vit_per_video"] for r in ev.values())
+        pts = sorted(((r["event_hit"], r["precision"]) for r in ev.values()), reverse=True)
+        front, best = [], -1
+        for x, y in pts:  # non-dominated set, highest event hit first
+            if y > best:
+                front.append((x, y)); best = y
+        fx, fy = zip(*front)
+        ax.plot(fx, fy, "-", color=GRID, lw=3.2, zorder=1, solid_capstyle="round")
+        for m, r in ev.items():
+            frac = r["vit_per_video"] / dense
+            if r.get("clip_per_video", 0) > 0:
+                c, mk = VIOLET, "^"
+            else:
+                c, mk = (MUTED, "D") if frac == 0 else (ORANGE, "o") if frac < 0.6 else (BLUE, "s")
+            big = m in (FD, "Fast-ATS-AKS", "AKS (UR-DMU)", ATS, "AKS (CLIP)")
+            ax.scatter([r["event_hit"]], [r["precision"]], s=30 if big else 16, marker=mk, color=c, zorder=3,
+                       edgecolor="white", linewidth=0.6)
+            tx, ty, ha = lab[ds][m]
+            far = abs(tx - r["event_hit"]) > 1.2 or abs(ty - r["precision"]) > 1.6
+            ax.annotate(show[m], (r["event_hit"], r["precision"]), xytext=(tx, ty), textcoords="data", ha=ha,
+                        va="center", fontsize=6.5, color=INK if big else INK2, zorder=4,
+                        arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5, shrinkA=1, shrinkB=3) if far else None)
+        ax.set_title(f"{NAME[ds]}, $K=12$ (dense cost {dense:.0f} calls/video)")
+        ax.set_xlabel("Event hit (%)")
+        ax.set_ylabel("Frame precision (%)")
+    hs = [plt.Line2D([], [], ls="", marker=mk, color=c, ms=4.5)
+          for mk, c in (("D", MUTED), ("o", ORANGE), ("s", BLUE), ("^", VIOLET))]
+    hs.append(plt.Line2D([], [], color=GRID, lw=3.2))
+    axes[1].legend(hs, ["No encoder calls", "≤57% of dense InternViT cost", "Dense InternViT (ATS cost)",
+                        "CLIP on every grid frame", "Non-dominated set"],
+                   frameon=False, loc="lower left", fontsize=6.5)
+    fig.tight_layout(w_pad=2)
+    fig.savefig(OUT / "frontier.pdf")
+
+
 if __name__ == "__main__":
-    det_cost(); evidence(); length(); example(); example("Shoplifting005_x264", "example2.pdf"); sweep()
+    det_cost(); evidence(); length(); example(); example("Shoplifting005_x264", "example2.pdf"); sweep(); frontier()
     print(sorted(p.name for p in OUT.glob("*.pdf")))

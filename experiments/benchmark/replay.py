@@ -82,7 +82,7 @@ def evidence(sel, events):
 
 
 # ----------------------------------------------------------------- method zoo
-def methods(fast_kw, aks_kw, clip=None):
+def methods(fast_kw, aks_kw, clip=None, clip_aks_kw=None):
     """clip: optional {video_stem: relevance over the dense grid} from extract_clip.py."""
     zoo = {
         "Uniform": lambda v, k, sc: S.s_uniform(v, k),
@@ -100,7 +100,7 @@ def methods(fast_kw, aks_kw, clip=None):
                                                           **{kk: fast_kw[kk] for kk in ("coarse", "regions", "radius")}),
     }
     if clip is not None:
-        zoo["AKS (CLIP)"] = lambda v, k, sc: S.s_aks(v, k, relevance=clip[v.name], **aks_kw)
+        zoo["AKS (CLIP)"] = lambda v, k, sc: S.s_aks(v, k, relevance=clip[v.name], **clip_aks_kw)
         zoo["Cascade (CLIP->UR-DMU)"] = lambda v, k, sc: S.s_cascade(v, k, sc, clip[v.name], **{
             kk: fast_kw[kk] for kk in ("regions", "radius", "context")})
     return zoo
@@ -154,7 +154,8 @@ def run(args):
         print(f"CLIP relevance for {len(clip)}/{len(vids)} videos, {clip_sec:.3f} s per frame")
         if len(clip) < len(vids):
             raise SystemExit("missing CLIP features; rerun extract_clip.py")
-    zoo = methods(fast_kw, aks_kw, clip)
+    clip_aks_kw = dict(thr=args.aks_clip_thr, depth=args.aks_clip_depth)
+    zoo = methods(fast_kw, aks_kw, clip, clip_aks_kw)
 
     if args.aks_sweep:  # choose AKS settings (run on UCF-Crime only, then freeze)
         rows = []
@@ -290,5 +291,7 @@ if __name__ == "__main__":
     ap.add_argument("--clip", default="", help="folder of extract_clip.py outputs (adds CLIP-based baselines)")
     ap.add_argument("--aks-thr", type=float, default=0.7)  # chosen on UCF-Crime (aks_sweep.csv)
     ap.add_argument("--aks-depth", type=int, default=4)
+    ap.add_argument("--aks-clip-thr", type=float, default=0.4)  # chosen on UCF-Crime (aks_sweep.csv)
+    ap.add_argument("--aks-clip-depth", type=int, default=3)
     ap.add_argument("--aks-sweep", action="store_true", help="only tune AKS (thr, depth) and exit")
     run(ap.parse_args())

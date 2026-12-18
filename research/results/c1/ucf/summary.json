@@ -11,7 +11,7 @@
    "thr": 0.7,
    "depth": 4
   },
-  "clip_sec_per_frame": null
+  "clip_sec_per_frame": 0.028746666712393357
  },
  "detection": [
   {
@@ -66,6 +66,15 @@
  "evidence": {
   "8": [
    {
+    "method": "AKS (CLIP)",
+    "event_hit": 78.214,
+    "any_hit": 80.0,
+    "precision": 32.411,
+    "vit_per_video": 0.0,
+    "clip_per_video": 240.117,
+    "sel_s_per_video": 6.903
+   },
+   {
     "method": "AKS (UR-DMU)",
     "event_hit": 87.143,
     "any_hit": 88.571,
@@ -82,6 +91,15 @@
     "vit_per_video": 240.117,
     "clip_per_video": 0.0,
     "sel_s_per_video": 27.698
+   },
+   {
+    "method": "Cascade (CLIP->UR-DMU)",
+    "event_hit": 87.5,
+    "any_hit": 89.286,
+    "precision": 30.0,
+    "vit_per_video": 83.607,
+    "clip_per_video": 240.117,
+    "sel_s_per_video": 16.271
    },
    {
     "method": "Coarse-ATS (s=48)",
@@ -167,6 +185,15 @@
   ],
   "12": [
    {
+    "method": "AKS (CLIP)",
+    "event_hit": 85.714,
+    "any_hit": 86.429,
+    "precision": 30.298,
+    "vit_per_video": 0.0,
+    "clip_per_video": 240.117,
+    "sel_s_per_video": 6.903
+   },
+   {
     "method": "AKS (UR-DMU)",
     "event_hit": 91.786,
     "any_hit": 92.143,
@@ -183,6 +210,15 @@
     "vit_per_video": 240.117,
     "clip_per_video": 0.0,
     "sel_s_per_video": 27.698
+   },
+   {
+    "method": "Cascade (CLIP->UR-DMU)",
+    "event_hit": 90.714,
+    "any_hit": 91.429,
+    "precision": 29.048,
+    "vit_per_video": 83.607,
+    "clip_per_video": 240.117,
+    "sel_s_per_video": 16.271
    },
    {
     "method": "Coarse-ATS (s=48)",
@@ -268,6 +304,15 @@
   ],
   "16": [
    {
+    "method": "AKS (CLIP)",
+    "event_hit": 89.643,
+    "any_hit": 91.429,
+    "precision": 27.946,
+    "vit_per_video": 0.0,
+    "clip_per_video": 240.117,
+    "sel_s_per_video": 6.903
+   },
+   {
     "method": "AKS (UR-DMU)",
     "event_hit": 92.5,
     "any_hit": 92.857,
@@ -284,6 +329,15 @@
     "vit_per_video": 240.117,
     "clip_per_video": 0.0,
     "sel_s_per_video": 27.698
+   },
+   {
+    "method": "Cascade (CLIP->UR-DMU)",
+    "event_hit": 93.571,
+    "any_hit": 94.286,
+    "precision": 28.482,
+    "vit_per_video": 83.607,
+    "clip_per_video": 240.117,
+    "sel_s_per_video": 16.271
    },
    {
     "method": "Coarse-ATS (s=48)",
