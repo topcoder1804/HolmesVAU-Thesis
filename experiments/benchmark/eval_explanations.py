@@ -55,8 +55,10 @@ def score_judgement(df):
         ref_norm = is_normal(r.reference)
         pred_norm = is_normal(r.response)
         rc, pc = ref_category(r.reference), cats_in(r.response)
+        # a response with no words (e.g. fp16 overflow "!!!!") is wrong, not "anomalous"
+        valid = len(re.findall(r"[a-z]{2,}", r.response.lower())) > 0
         rows.append(dict(method=r.method, dataset=r.dataset, video=r.video,
-                         binary_correct=int(ref_norm == pred_norm),
+                         binary_correct=int(valid and ref_norm == pred_norm),
                          anomalous=not ref_norm,
                          category_correct=int((not ref_norm) and bool(rc & pc)) if not ref_norm else None))
     j = pd.DataFrame(rows)

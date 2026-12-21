@@ -1,0 +1,85 @@
+Keyword scorer, judgement task, full test sets (UCF 290, XD 799). Answers with no words count as wrong.
+
+===== HolmesVAU-2B 
+    dataset           method    n  binary_acc  category_acc
+  ucf-crime     AKS (UR-DMU)  290        83.4          33.6
+  ucf-crime ATS (Holmes-VAU)  290        82.8          30.7
+  ucf-crime       Fast-ATS-D  290        82.1          33.6
+  ucf-crime          Uniform  290        82.1          32.1
+xd-violence     AKS (UR-DMU)  799        94.4          84.6
+xd-violence ATS (Holmes-VAU)  799        94.4          83.8
+xd-violence       Fast-ATS-D  799        94.7          84.8
+xd-violence          Uniform  799        92.6          80.6
+        all     AKS (UR-DMU) 1089        91.5          73.4
+        all ATS (Holmes-VAU) 1089        91.3          72.2
+        all       Fast-ATS-D 1089        91.4          73.6
+        all          Uniform 1089        89.8          70.0
+Fast-ATS-D minus X, paired bootstrap 5000, points (* = CI excludes 0)
+  binary   ucf-crime   vs ATS (Holmes-VAU)   -0.7 [ -3.8, +2.4] n=290
+  binary   ucf-crime   vs AKS (UR-DMU)       -1.4 [ -4.1, +1.0] n=290
+  binary   ucf-crime   vs Uniform            +0.0 [ -2.8, +2.8] n=290
+  binary   xd-violence vs ATS (Holmes-VAU)   +0.4 [ -1.0, +1.9] n=799
+  binary   xd-violence vs AKS (UR-DMU)       +0.4 [ -0.8, +1.6] n=799
+  binary   xd-violence vs Uniform            +2.1 [ +0.5, +3.6] n=799*
+  binary   all         vs ATS (Holmes-VAU)   +0.1 [ -1.2, +1.4] n=1089
+  binary   all         vs AKS (UR-DMU)       -0.1 [ -1.2, +1.0] n=1089
+  binary   all         vs Uniform            +1.6 [ +0.3, +2.9] n=1089*
+  category ucf-crime   vs ATS (Holmes-VAU)   +2.9 [ -1.4, +7.1] n=140
+  category ucf-crime   vs AKS (UR-DMU)       +0.0 [ -5.0, +5.0] n=140
+  category ucf-crime   vs Uniform            +1.4 [ -2.9, +5.7] n=140
+  category xd-violence vs ATS (Holmes-VAU)   +1.0 [ -1.6, +3.6] n=500
+  category xd-violence vs AKS (UR-DMU)       +0.2 [ -2.2, +2.6] n=500
+  category xd-violence vs Uniform            +4.2 [ +1.4, +7.2] n=500*
+  category all         vs ATS (Holmes-VAU)   +1.4 [ -0.8, +3.8] n=640
+  category all         vs AKS (UR-DMU)       +0.2 [ -2.0, +2.2] n=640
+  category all         vs Uniform            +3.6 [ +1.2, +6.1] n=640*
+
+===== InternVL2-2B (keyword scores INVALID: negated category lists)
+    dataset           method    n  binary_acc  category_acc
+  ucf-crime     AKS (UR-DMU)  290        53.8          58.6
+  ucf-crime ATS (Holmes-VAU)  290        54.5          57.1
+  ucf-crime       Fast-ATS-D  290        54.1          52.9
+  ucf-crime          Uniform  290        52.1          54.3
+xd-violence     AKS (UR-DMU)  799        62.5          85.6
+xd-violence ATS (Holmes-VAU)  799        61.3          83.2
+xd-violence       Fast-ATS-D  799        62.3          86.4
+xd-violence          Uniform  799        61.1          85.6
+        all     AKS (UR-DMU) 1089        60.1          79.7
+        all ATS (Holmes-VAU) 1089        59.5          77.5
+        all       Fast-ATS-D 1089        60.1          79.1
+        all          Uniform 1089        58.7          78.8
+
+===== Qwen2.5-VL-3B 
+    dataset           method    n  binary_acc  category_acc
+  ucf-crime     AKS (UR-DMU)  290        60.3          13.6
+  ucf-crime ATS (Holmes-VAU)  290        59.0          13.6
+  ucf-crime       Fast-ATS-D  290        60.0          13.6
+  ucf-crime          Uniform  290        60.7          12.9
+xd-violence     AKS (UR-DMU)  799        77.5          46.0
+xd-violence ATS (Holmes-VAU)  799        76.1          46.6
+xd-violence       Fast-ATS-D  799        75.7          44.2
+xd-violence          Uniform  799        74.0          45.2
+        all     AKS (UR-DMU) 1089        72.9          38.9
+        all ATS (Holmes-VAU) 1089        71.5          39.4
+        all       Fast-ATS-D 1089        71.5          37.5
+        all          Uniform 1089        70.4          38.1
+Fast-ATS-D minus X, paired bootstrap 5000, points (* = CI excludes 0)
+  binary   ucf-crime   vs ATS (Holmes-VAU)   +1.0 [ -1.0, +3.1] n=290
+  binary   ucf-crime   vs AKS (UR-DMU)       -0.3 [ -2.8, +2.1] n=290
+  binary   ucf-crime   vs Uniform            -0.7 [ -2.8, +1.4] n=290
+  binary   xd-violence vs ATS (Holmes-VAU)   -0.4 [ -2.9, +2.1] n=799
+  binary   xd-violence vs AKS (UR-DMU)       -1.8 [ -4.1, +0.8] n=799
+  binary   xd-violence vs Uniform            +1.8 [ -0.8, +4.4] n=799
+  binary   all         vs ATS (Holmes-VAU)   +0.0 [ -1.9, +1.9] n=1089
+  binary   all         vs AKS (UR-DMU)       -1.4 [ -3.3, +0.6] n=1089
+  binary   all         vs Uniform            +1.1 [ -0.9, +3.1] n=1089
+  category ucf-crime   vs ATS (Holmes-VAU)   +0.0 [ -2.1, +2.1] n=140
+  category ucf-crime   vs AKS (UR-DMU)       +0.0 [ -3.6, +3.6] n=140
+  category ucf-crime   vs Uniform            +0.7 [ -2.1, +4.3] n=140
+  category xd-violence vs ATS (Holmes-VAU)   -2.4 [ -6.4, +1.8] n=500
+  category xd-violence vs AKS (UR-DMU)       -1.8 [ -5.8, +2.2] n=500
+  category xd-violence vs Uniform            -1.0 [ -5.0, +2.8] n=500
+  category all         vs ATS (Holmes-VAU)   -1.9 [ -5.2, +1.4] n=640
+  category all         vs AKS (UR-DMU)       -1.4 [ -4.7, +1.9] n=640
+  category all         vs Uniform            -0.6 [ -3.8, +2.5] n=640
+
