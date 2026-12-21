@@ -1,0 +1,8 @@
+{
+ "normal_agreement": 0.9994432071269488,
+ "normal_kappa": 0.9889615498082409,
+ "category_agreement": 0.9859375,
+ "category_kappa": 0.9702407284821674,
+ "n_normal": 1796,
+ "n_category": 2560
+}

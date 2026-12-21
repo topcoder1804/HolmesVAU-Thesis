@@ -7,13 +7,15 @@ samplers that produce the same text on equal footing and cuts cost.
 
 Per item the judge returns (structured output, schema-validated):
   judgement   : verdict  = match | mismatch          (anomalous vs normal agrees with the reference)
+                (in practice judges also mark a wrong type as a verdict mismatch, so the analysis uses the
+                 category on anomalous videos and the verdict only on normal ones: judge_correct)
                 category = match | mismatch | not_applicable   (anomaly type, judged semantically)
   description : event    = yes | partial | no        (describes the same anomalous event)
                 contradiction = true | false          (states something the reference contradicts)
                 score    = 1..5                       (overall factual agreement)
 
 Outputs in --out: judgments.jsonl (cache, one line per unique triple), rows.csv (per response),
-summary.csv (per dataset x sampler), paired.csv (each sampler minus --baseline, paired bootstrap 95% CI),
+summary.csv (per dataset x sampler), paired.csv (each sampler minus ATS, Uniform and AKS, paired bootstrap 95% CI),
 agreement.json (judge vs keyword scores on the judgement task).
 
 usage:
@@ -38,6 +40,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -323,27 +326,42 @@ def bootstrap(diff, n=5000, seed=0):
     return float(diff.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
 
 
+def has_words(text):
+    return bool(re.search(r"[a-z]{2,}", text.lower()))
+
+
+def judge_correct(j, ref_normal, ok=True):
+    """Fully correct: the right anomaly type on an anomalous video, or no anomaly on a normal one."""
+    return int(ok and (j["verdict"] if ref_normal else j["category"]) == "match")
+
+
 def analyse(df, judged, out, baseline):
+    import eval_explanations as E
     rows = []
     for _, r in df.iterrows():
         j = judged.get(r["key"])
         if not j or "error" in j:
             continue
         row = dict(dataset=r["dataset"], video=r["video"], method=r["method"], task=r["task"])
+        ok = has_words(r["response"])  # fp16 overflow output ("!!!!") is wrong whatever the judge says
         if r["task"] == "judgement":
-            row["judge_verdict"] = int(j["verdict"] == "match")
-            row["judge_category"] = None if j["category"] == "not_applicable" else int(j["category"] == "match")
+            # The judges also mark "verdict" a mismatch when the anomaly type is wrong, so it does not measure
+            # presence on anomalous videos. Use the type on anomalous videos and the verdict on normal ones.
+            normal = E.is_normal(r["reference"])
+            row["judge_correct"] = judge_correct(j, normal, ok)
+            row["judge_category"] = None if normal else row["judge_correct"]
+            row["judge_normal"] = row["judge_correct"] if normal else None
         else:
-            row["judge_event"] = {"yes": 1.0, "partial": 0.5, "no": 0.0}[j["event"]]
-            row["judge_event_yes"] = int(j["event"] == "yes")
+            row["judge_event"] = {"yes": 1.0, "partial": 0.5, "no": 0.0}[j["event"]] if ok else 0.0
+            row["judge_event_yes"] = int(ok and j["event"] == "yes")
             row["judge_contradiction"] = int(j["contradiction"])
-            row["judge_score"] = j["score"]
+            row["judge_score"] = j["score"] if ok else 1
         rows.append(row)
     t = pd.DataFrame(rows)
     t.to_csv(out / "rows.csv", index=False)
     # one row per (dataset, video, method)
     w = t.groupby(["dataset", "video", "method"]).first().reset_index()
-    metrics = ["judge_verdict", "judge_category", "judge_event", "judge_event_yes", "judge_contradiction", "judge_score"]
+    metrics = ["judge_correct", "judge_category", "judge_normal", "judge_event", "judge_event_yes", "judge_contradiction", "judge_score"]
     metrics = [m for m in metrics if m in w]
     summ = []
     for ds, g in list(w.groupby("dataset")) + [("all", w)]:
@@ -357,16 +375,15 @@ def analyse(df, judged, out, baseline):
 
     paired = []
     for ds, g in list(w.groupby("dataset")) + [("all", w)]:
-        for m in sorted(set(g.method) - {baseline}):
-            for met in metrics:
-                p = g.pivot_table(index="video", columns="method", values=met)
-                if baseline not in p or m not in p:
-                    continue
-                d = (p[m] - p[baseline]).dropna().to_numpy(float)
+        for met in metrics:
+            p = g.pivot_table(index="video", columns="method", values=met)
+            pairs = [(m, b) for b in dict.fromkeys([baseline, "Uniform", "AKS (UR-DMU)"]) for m in p if m != b and b in p]
+            for m, b in pairs:
+                d = (p[m] - p[b]).dropna().to_numpy(float)
                 if len(d) < 5:
                     continue
                 mean, lo, hi = bootstrap(d)
-                paired.append(dict(dataset=ds, method=m, metric=met, n=len(d), diff=mean, lo=lo, hi=hi,
+                paired.append(dict(dataset=ds, method=m, baseline=b, metric=met, n=len(d), diff=mean, lo=lo, hi=hi,
                                    significant=bool(lo > 0 or hi < 0)))
     pd.DataFrame(paired).to_csv(out / "paired.csv", index=False)
     return t
@@ -381,11 +398,14 @@ def agreement(df, judged, out):
         if not j or "error" in j:
             continue
         ref_n = E.is_normal(r["reference"])
-        a.append(int(ref_n == E.is_normal(r["response"])))
-        b.append(int(j["verdict"] == "match"))
-        if not ref_n and j["category"] != "not_applicable":
+        ok = has_words(r["response"])
+        jc = judge_correct(j, ref_n, ok)
+        if ref_n:
+            a.append(int(ok and E.is_normal(r["response"])))
+            b.append(jc)
+        else:
             c.append(int(bool(E.cats_in(r["reference"]) & E.cats_in(r["response"]))))
-            d.append(int(j["category"] == "match"))
+            d.append(jc)
 
     def kappa(x, y):
         x, y = np.array(x), np.array(y)
@@ -393,9 +413,10 @@ def agreement(df, judged, out):
         pe = x.mean() * y.mean() + (1 - x.mean()) * (1 - y.mean())
         return float((po - pe) / (1 - pe)) if pe < 1 else 1.0
 
-    res = dict(verdict_agreement=float(np.mean(np.array(a) == np.array(b))), verdict_kappa=kappa(a, b),
+    res = dict(normal_agreement=float(np.mean(np.array(a) == np.array(b))) if a else None,
+               normal_kappa=kappa(a, b) if a else None,
                category_agreement=float(np.mean(np.array(c) == np.array(d))) if c else None,
-               category_kappa=kappa(c, d) if c else None, n_verdict=len(a), n_category=len(c))
+               category_kappa=kappa(c, d) if c else None, n_normal=len(a), n_category=len(c))
     (out / "agreement.json").write_text(json.dumps(res, indent=1))
     print("judge vs keyword:", json.dumps(res))
 
@@ -507,7 +528,8 @@ def main():
         print(f"judgement answers of {args.sample_models} sampled to {args.sample_judgement} videos each")
     uniq = {r["key"]: r for r in df.to_dict("records")}
     todo = {k: r for k, r in uniq.items() if k not in judged or "error" in judged[k]}
-    todo = {k: r for i, (k, r) in enumerate(sorted(todo.items())) if i % n_sh == k_sh}
+    todo = {k: r for i, (k, r) in enumerate(sorted(todo.items(), key=lambda t: t[0][1:]))
+            if i % n_sh == k_sh}  # by hash without the task letter, so --limit takes a random mix of both tasks
     if args.analyse_only:
         todo = {}
     n_left = len(todo)
