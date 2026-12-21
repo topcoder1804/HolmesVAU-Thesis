@@ -197,7 +197,7 @@ def run_sync(client, todo, args):
 
 
 PROVIDERS = {
-    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "llama-3.3-70b-versatile"),
+    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-120b"),
     "ollama": ("http://localhost:11434/v1", None, "gemma3:12b"),
     "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY", None),
 }
@@ -253,6 +253,9 @@ def run_openai_compatible(todo, args):
             pace["next"] = t + gap
         time.sleep(max(0.0, t - time.time()))
 
+    # gpt-oss reasons before answering: keep that short and leave room for it in the token cap
+    extra = {"max_tokens": 1500, "reasoning_effort": "low"} if "gpt-oss" in args.model else {"max_tokens": 300}
+
     def one(k, r):
         p = request_params(r, args.model, args.effort)
         schema = p["output_config"]["format"]["schema"]
@@ -264,8 +267,8 @@ def run_openai_compatible(todo, args):
                 return None
             wait_turn()
             try:
-                resp = client.chat.completions.create(model=args.model, messages=msgs, temperature=0, max_tokens=300,
-                                                      response_format={"type": "json_object"})
+                resp = client.chat.completions.create(model=args.model, messages=msgs, temperature=0,
+                                                      response_format={"type": "json_object"}, **extra)
                 out = validate(r["task"], json.loads(resp.choices[0].message.content or ""))
                 if resp.usage:
                     out["input_tokens"], out["output_tokens"] = resp.usage.prompt_tokens, resp.usage.completion_tokens
@@ -471,11 +474,13 @@ def main():
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    df = pd.concat([pd.read_json(p, lines=True) for p in args.responses]).drop_duplicates(["id", "task", "method"])
+    df = pd.concat([pd.read_json(p, lines=True) for p in args.responses])
     if args.methods:
         df = df[df.method.isin(args.methods)]
     # answers without a model field are the earlier HIVAU-70k run (150 videos, HolmesVAU-2B): keep them apart
     df["model"] = df["model"].fillna("HolmesVAU-2B (HIVAU-150)") if "model" in df else "HolmesVAU-2B (HIVAU-150)"
+    # question ids are shared by all models, so a duplicate is the same (model, id, task, method)
+    df = df.drop_duplicates(["model", "id", "task", "method"])
     df["key"] = [key(r) for r in df.to_dict("records")]
     k_sh, n_sh = (int(v) for v in args.shard.split("/"))
     tag = f"_{k_sh}" if n_sh > 1 else ""
