@@ -15,7 +15,7 @@ Per item the judge returns (structured output, schema-validated):
                 score    = 1..5                       (overall factual agreement)
 
 Outputs in --out: judgments.jsonl (cache, one line per unique triple), rows.csv (per response),
-summary.csv (per dataset x sampler), paired.csv (each sampler minus ATS, Uniform and AKS, paired bootstrap 95% CI),
+summary.csv (per dataset x sampler), paired.csv (each sampler minus ATS, Uniform and both AKS, paired bootstrap 95% CI),
 agreement.json (judge vs keyword scores on the judgement task).
 
 usage:
@@ -377,7 +377,7 @@ def analyse(df, judged, out, baseline):
     for ds, g in list(w.groupby("dataset")) + [("all", w)]:
         for met in metrics:
             p = g.pivot_table(index="video", columns="method", values=met)
-            pairs = [(m, b) for b in dict.fromkeys([baseline, "Uniform", "AKS (UR-DMU)"]) for m in p if m != b and b in p]
+            pairs = [(m, b) for b in dict.fromkeys([baseline, "Uniform", "AKS (UR-DMU)", "AKS (CLIP)"]) for m in p if m != b and b in p]
             for m, b in pairs:
                 d = (p[m] - p[b]).dropna().to_numpy(float)
                 if len(d) < 5:
