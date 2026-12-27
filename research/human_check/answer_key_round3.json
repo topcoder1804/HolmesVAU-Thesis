@@ -1,0 +1,367 @@
+{
+ "sample": "874913ebe1",
+ "round": 3,
+ "seed": 0,
+ "items": {
+  "h001": {
+   "key": "j01e61ede8c5baa035b31",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h002": {
+   "key": "j01fee8ba8edfaedd2707",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h003": {
+   "key": "j0ad0fd6b09c6d43fcc0e",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h004": {
+   "key": "j03e0949163da6433cdab",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h005": {
+   "key": "j085497597f2cf72f6adc",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h006": {
+   "key": "j0a4c5f7c9314aba23b6f",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h007": {
+   "key": "j07c441dd43412c0df44c",
+   "task": "judgement",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h008": {
+   "key": "j0803ac726e255441077c",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h009": {
+   "key": "j06de05dc5bcbdd971886",
+   "task": "judgement",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h010": {
+   "key": "j033fa14838934d5e0aa8",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h011": {
+   "key": "j02b1b4cb011c87af6d85",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h012": {
+   "key": "j05cef0556f1074e50d64",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h013": {
+   "key": "j0247ee6531c80a6ab456",
+   "task": "judgement",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h014": {
+   "key": "j07b061b2391800370de6",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h015": {
+   "key": "j00f32a7e68ee88588f56",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h016": {
+   "key": "j05a0563019cd6d19d906",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h017": {
+   "key": "j08f09c467d743edf8a0c",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h018": {
+   "key": "j043ed8dadd0975066c94",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h019": {
+   "key": "j03e3545e8be4ebe42c90",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h020": {
+   "key": "j04b232e8aa033306b477",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h021": {
+   "key": "j0a3028a2647e6969008b",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h022": {
+   "key": "j0882821f170a647642c7",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h023": {
+   "key": "j058d33325c436e436276",
+   "task": "judgement",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h024": {
+   "key": "j04b02769adf0bf9abca8",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h025": {
+   "key": "j024fffb281a441f1a54d",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h026": {
+   "key": "j034589f5f2422ac18f6e",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h027": {
+   "key": "j01e82322c158437e0cea",
+   "task": "judgement",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h028": {
+   "key": "j0078138ca7fe216ede74",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h029": {
+   "key": "j09948c4c439ee470d612",
+   "task": "judgement",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h030": {
+   "key": "j013dfbba78e5ec485b84",
+   "task": "judgement",
+   "model": "InternVL2-2B",
+   "dataset": "xd-violence"
+  },
+  "h031": {
+   "key": "d0798ea3c7095e218687e",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "ucf-crime"
+  },
+  "h032": {
+   "key": "d054178c73251bc241a56",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h033": {
+   "key": "d065300d0edf1b2d1212f",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h034": {
+   "key": "d0757f8d9001051fffd70",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "ucf-crime"
+  },
+  "h035": {
+   "key": "d098650292e4f063d96ba",
+   "task": "description",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h036": {
+   "key": "d02eee37bc9a6728fd06e",
+   "task": "description",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h037": {
+   "key": "d0a26a150306dfb070ce1",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h038": {
+   "key": "d0321623e23d401978bc3",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h039": {
+   "key": "d03d2cd921ee92cffc701",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h040": {
+   "key": "d03bd7dc228ccffa7b3a3",
+   "task": "description",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h041": {
+   "key": "d00837a6b33156ff91a56",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h042": {
+   "key": "d0ad216b571883f65a82b",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h043": {
+   "key": "d055b43ccd73aa4383608",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h044": {
+   "key": "d0a70aa702bb773677758",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h045": {
+   "key": "d02526025e6ed62dd13ad",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h046": {
+   "key": "d0938a1d366ce79216eb2",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h047": {
+   "key": "d09e1d0aae3ceca3960a0",
+   "task": "description",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h048": {
+   "key": "d063a995f8f1e0ea54c53",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h049": {
+   "key": "d0986767700f07f519758",
+   "task": "description",
+   "model": "Qwen2.5-VL-3B",
+   "dataset": "xd-violence"
+  },
+  "h050": {
+   "key": "d0332e6ee13e9a64acae7",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h051": {
+   "key": "d0785c02533d2d4801fbf",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h052": {
+   "key": "d071d47d168bb45382650",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h053": {
+   "key": "d0647f31d5037593d0a86",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h054": {
+   "key": "d044cbacb9066ae419c52",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h055": {
+   "key": "d07972eb4205cba80bcb5",
+   "task": "description",
+   "model": "InternVL2-2B",
+   "dataset": "ucf-crime"
+  },
+  "h056": {
+   "key": "d07cd39f61f4c8a2d7a5f",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h057": {
+   "key": "d0b862eaaae4c3ca3d077",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h058": {
+   "key": "d094b7ba7290e2d0a1cc6",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  },
+  "h059": {
+   "key": "d066efc999d779bc1b471",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "xd-violence"
+  },
+  "h060": {
+   "key": "d04e8c80ef9b5b80206f9",
+   "task": "description",
+   "model": "HolmesVAU-2B",
+   "dataset": "ucf-crime"
+  }
+ }
+}

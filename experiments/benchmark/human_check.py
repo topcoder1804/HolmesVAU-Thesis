@@ -6,6 +6,7 @@ The grader sees what the judges saw (question, human reference, answer) and noth
 no AI grade. Only the standard library is needed.
 
   python human_check.py --build                         # writes research/human_check/grading_page.html + answer_key.json
+  python human_check.py --build --round 2 --n-type 30 --n-event 30   # new answers only, none from earlier rounds
   python human_check.py --score grades_A.json [grades_B.json]   # kappa vs both judges, and between two graders
 """
 
@@ -37,7 +38,8 @@ def verdicts(d):
 
 
 def build(a):
-    page = OUT / "grading_page.html"
+    tag = f"_round{a.round}" if a.round > 1 else ""
+    page = OUT / f"grading_page{tag}.html"
     if page.exists() and not a.force:
         raise SystemExit(f"{page} exists; --force replaces it (grades already given would no longer match)")
     gemma, gpt = verdicts("c3_gemma"), verdicts("groq")
@@ -46,13 +48,16 @@ def build(a):
         for line in open(p):
             r = json.loads(line)
             rows.setdefault(key(r), r)
-    both = sorted(k for k in rows if k in gemma and k in gpt)
-    rng, pick = random.Random(a.seed), []
+    # answers of earlier rounds are never reused: their AI grades may already have been seen
+    used = {m["key"] for p in OUT.glob("answer_key*.json") if p.name != f"answer_key{tag}.json"
+            for m in json.load(open(p))["items"].values()}
+    both = sorted(k for k in rows if k in gemma and k in gpt and k not in used)
+    rng, pick = random.Random(a.seed + a.round - 1), []
     for task, n in (("judgement", a.n_type), ("description", a.n_event)):
         pool = [k for k in both if rows[k]["task"] == task
                 and not (task == "judgement" and "not_applicable" in (gemma[k]["category"], gpt[k]["category"]))]
         got = rng.sample(pool, min(n, len(pool)))
-        print(f"{task}: {len(got)} of {len(pool)} answers graded by both judges")
+        print(f"{task}: {len(got)} of {len(pool)} answers graded by both judges and not used before")
         pick.append(got)
     items, answer_key = [], {}
     for part in pick:  # one kind of question at a time: easier to grade consistently
@@ -64,8 +69,9 @@ def build(a):
     data = json.dumps(items, ensure_ascii=False).replace("<", "\\u003c")
     sample = hashlib.sha1(data.encode()).hexdigest()[:10]
     page.write_text(PAGE.replace("__ITEMS__", data).replace("__SAMPLE__", sample), encoding="utf-8")
-    (OUT / "answer_key.json").write_text(json.dumps(dict(sample=sample, seed=a.seed, items=answer_key), indent=1))
-    print("wrote", page, "and answer_key.json (do not open the key before grading)")
+    (OUT / f"answer_key{tag}.json").write_text(json.dumps(dict(sample=sample, round=a.round, seed=a.seed,
+                                                               items=answer_key), indent=1))
+    print("wrote", page, f"and answer_key{tag}.json (do not open the key before grading)")
 
 
 def kappa(x, y):
@@ -90,7 +96,14 @@ def report(name, x, y, n_boot=2000):
 
 
 def score(files):
-    ak = json.load(open(OUT / "answer_key.json"))
+    keys = {}
+    for p in OUT.glob("answer_key*.json"):
+        k = json.load(open(p))
+        keys[k["sample"]] = (p, k)
+    first = json.load(open(files[0]))["sample"]
+    if first not in keys:
+        raise SystemExit(f"no answer key matches {files[0]}")
+    ak_path, ak = keys[first]
     people = {}
     for f in files:
         g = json.load(open(f))
@@ -120,8 +133,9 @@ def score(files):
         print("  share graded fully right:", {n: f"{100 * sum(v == full for v in g.values()) / max(1, len(g)):.0f}%"
                                               for n, g in lab.items()})
         res[task] = [r for r in out if r]
-    (OUT / "agreement.json").write_text(json.dumps(res, indent=1))
-    print("saved", OUT / "agreement.json")
+    out = OUT / ak_path.name.replace("answer_key", "agreement")
+    out.write_text(json.dumps(res, indent=1))
+    print("saved", out)
 
 
 PAGE = r"""<!DOCTYPE html>
@@ -153,8 +167,11 @@ nav{border-top:1px solid #ccc;margin-top:14px;padding-top:14px}[hidden]{display:
 <li>Different types stay different: “burglary” and “robbery”, “fighting” and “shooting”.</li>
 <li>If the answer lists types only to say they did <b>not</b> happen, that does not count.</li>
 <li>If the reference names several types, one right type is enough.</li>
+<li>If the answer claims several types and one of them is right, choose Yes.</li>
+<li>Do <b>not</b> ask whether the answer sounds reasonable. Ask only whether it <b>matches the reference</b>.</li>
 <li>Do not look anything up, and do not discuss items with another grader until both are done.</li>
 </ul>
+<p>You start with five practice examples that tell you the right grade. They are not counted.</p>
 <p>Your grades are saved in this browser as you go, so you can stop and come back.</p>
 <p><label for="name">Your initials</label><br><input id="name" autocomplete="off" maxlength="20"></p>
 <button class="main" id="start">Start grading</button><span id="err" role="alert"></span>
@@ -164,6 +181,7 @@ nav{border-top:1px solid #ccc;margin-top:14px;padding-top:14px}[hidden]{display:
 <div class="box"><h2>Answer to grade</h2><p id="ans"></p></div>
 <div class="q" id="q"></div><p class="hint" id="hint"></p>
 <div id="opts"></div>
+<div id="fb" hidden><p id="fbt" role="status"></p><button class="main" id="fbn">Continue</button></div>
 <nav><button class="plain" id="back">← Back</button><button class="plain" id="next">Next →</button><button class="plain" id="finish">Save my grades to a file</button></nav>
 </section>
 <section id="end" hidden><h1 id="endt"></h1><p id="endp"></p>
@@ -176,39 +194,54 @@ const Q = {
   opts: [["match", "1  Yes"], ["mismatch", "2  No"], ["unsure", "0  Unsure"]]},
  description: {q: "Does the answer describe the same main event?", hint: "Partly = related, but incomplete or partly wrong. If the reference reports no anomaly, choose Yes when the answer also reports none. Keys: 1, 2, 3 or 0.",
   opts: [["yes", "1  Yes"], ["partial", "2  Partly"], ["no", "3  No"], ["unsure", "0  Unsure"]]}};
+const PRACTICE = [
+ {task: "judgement", reference: "An anomaly exists, specifically named Road accident.", answer: "An anomaly exists, specifically a car crash.", grade: "match", why: "A car crash is a road accident. Different words, same type."},
+ {task: "judgement", reference: "An anomaly exists, specifically named Stealing.", answer: "An anomaly exists, specifically named Vandalism.", grade: "mismatch", why: "Both sentences look alike, but stealing and vandalism are different types."},
+ {task: "judgement", reference: "An anomaly exists, specifically named Arson.", answer: "The video shows a man in a yard. There is no sign of arson, fighting or any other anomaly.", grade: "mismatch", why: "The word arson appears, but only to say that it did not happen."},
+ {task: "description", reference: "A man in a grey coat breaks a shop window with a hammer and runs away.", answer: "People walk past a row of shops. Nothing unusual happens.", grade: "no", why: "The answer could be true of part of the video, but it misses the event in the reference."},
+ {task: "description", reference: "Two men fight outside a bar until one falls and hits his head on the kerb.", answer: "A man falls down on the street outside a bar.", grade: "partial", why: "It reports the fall but misses the fight that caused it."}];
 const $ = id => document.getElementById(id);
 let mem = null; try { mem = JSON.parse(localStorage.getItem(STORE)); } catch (e) {}
-let S = mem || {grader: "", at: 0, grades: {}};
+let S = mem || {grader: "", at: 0, p: 0, grades: {}};
+const practising = () => S.p < PRACTICE.length;
 const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 const done = () => Object.keys(S.grades).length;
 function show(id) { for (const s of ["intro", "work", "end"]) $(s).hidden = s !== id; }
 function progress() { $("count").textContent = done() + " of " + ITEMS.length + " graded"; $("fill").style.width = 100 * done() / ITEMS.length + "%"; }
 function draw() {
- progress();
- if (S.at >= ITEMS.length) {
+ progress(); $("fb").hidden = true; document.querySelector("nav").hidden = practising();
+ if (!practising() && S.at >= ITEMS.length) {
   const left = ITEMS.length - done(); show("end");
   $("endt").textContent = left ? left + " still to grade" : "All graded. Thank you!";
   $("endp").textContent = "Save the file and keep it with the project. It holds your initials and your grades.";
   $("gap").hidden = !left; return; }
- const it = ITEMS[S.at], q = Q[it.task]; show("work");
+ const it = practising() ? PRACTICE[S.p] : ITEMS[S.at], q = Q[it.task]; show("work");
  $("ref").textContent = it.reference; $("ans").textContent = it.answer.trim() || "(empty answer)";
- $("q").textContent = q.q; $("hint").textContent = "Item " + (S.at + 1) + ". " + q.hint;
+ $("q").textContent = q.q; $("hint").textContent = (practising() ? "Practice " + (S.p + 1) + " of " + PRACTICE.length : "Item " + (S.at + 1)) + ". " + q.hint;
  $("opts").replaceChildren(...q.opts.map(([v, t]) => { const b = document.createElement("button"); b.textContent = t;
   const on = (S.grades[it.id] || {}).grade === v; b.className = on ? "on" : ""; b.setAttribute("aria-pressed", on); b.onclick = () => grade(v); return b; }));
  $("back").disabled = S.at === 0; window.scrollTo(0, 0); }
-function grade(v) { S.grades[ITEMS[S.at].id] = {grade: v, time: new Date().toISOString()}; S.at++; keep(); draw(); }
+function grade(v) {
+ if (practising()) {
+  if (!$("fb").hidden) return;
+  const it = PRACTICE[S.p], t = Object.fromEntries(Q[it.task].opts)[it.grade].slice(3);
+  $("fbt").textContent = (v === it.grade ? "Correct: " : "The right grade is ") + t + ". " + it.why;
+  $("fb").hidden = false; $("fbn").focus(); return; }
+ S.grades[ITEMS[S.at].id] = {grade: v, time: new Date().toISOString()}; S.at++; keep(); draw(); }
 function move(d) { S.at = Math.max(0, Math.min(ITEMS.length, S.at + d)); keep(); draw(); }
 function save() {
  const b = new Blob([JSON.stringify({sample: SAMPLE, grader: S.grader, grades: S.grades}, null, 1)], {type: "application/json"});
  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "grades_" + (S.grader.replace(/[^\w-]+/g, "_") || "grader") + ".json"; a.click(); }
 $("name").value = S.grader; if (done()) $("start").textContent = "Continue grading";
 $("start").onclick = () => { const n = $("name").value.trim(); if (!n) { $("err").textContent = " Please enter your initials first."; $("name").focus(); return; } S.grader = n; keep(); $("start").blur(); draw(); };
+$("fbn").onclick = () => { S.p++; keep(); $("fbn").blur(); draw(); };
 $("back").onclick = () => move(-1); $("next").onclick = () => move(1); $("save").onclick = $("finish").onclick = save;
 $("gap").onclick = () => { S.at = ITEMS.findIndex(i => !S.grades[i.id]); keep(); draw(); };
 document.addEventListener("keydown", e => {
  if ($("work").hidden || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
- if (e.key === "ArrowLeft") return move(-1); if (e.key === "ArrowRight") return move(1);
- const o = Q[ITEMS[S.at].task].opts.find(o => o[1][0] === e.key); if (o) grade(o[0]); });
+ const o = Q[(practising() ? PRACTICE[S.p] : ITEMS[S.at]).task].opts.find(o => o[1][0] === e.key); if (o) return grade(o[0]);
+ if (practising()) return;
+ if (e.key === "ArrowLeft") return move(-1); if (e.key === "ArrowRight") return move(1); });
 progress();
 </script></body></html>
 """
@@ -220,6 +253,7 @@ if __name__ == "__main__":
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--n-type", type=int, default=50)
     ap.add_argument("--n-event", type=int, default=50)
+    ap.add_argument("--round", type=int, default=1, help="2, 3...: a new page from answers no earlier round used")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--score", nargs="+", metavar="GRADES")
     a = ap.parse_args()

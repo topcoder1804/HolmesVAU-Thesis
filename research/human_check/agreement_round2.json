@@ -1,0 +1,54 @@
+{
+ "judgement": [
+  {
+   "pair": "YP vs Gemma 3 12B",
+   "n": 28,
+   "agreement": 0.75,
+   "kappa": 0.524,
+   "lo": 0.273,
+   "hi": 0.788
+  },
+  {
+   "pair": "YP vs gpt-oss-120b",
+   "n": 28,
+   "agreement": 0.679,
+   "kappa": 0.417,
+   "lo": 0.187,
+   "hi": 0.68
+  },
+  {
+   "pair": "Gemma 3 12B vs gpt-oss-120b",
+   "n": 30,
+   "agreement": 0.8,
+   "kappa": 0.571,
+   "lo": 0.223,
+   "hi": 0.857
+  }
+ ],
+ "description": [
+  {
+   "pair": "YP vs Gemma 3 12B",
+   "n": 30,
+   "agreement": 0.8,
+   "kappa": 0.685,
+   "lo": 0.45,
+   "hi": 0.892
+  },
+  {
+   "pair": "YP vs gpt-oss-120b",
+   "n": 30,
+   "agreement": 0.8,
+   "kappa": 0.683,
+   "lo": 0.468,
+   "hi": 0.884
+  },
+  {
+   "pair": "Gemma 3 12B vs gpt-oss-120b",
+   "n": 30,
+   "agreement": 0.8,
+   "kappa": 0.682,
+   "lo": 0.459,
+   "hi": 0.884
+  }
+ ]
+}
