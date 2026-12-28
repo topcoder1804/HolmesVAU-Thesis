@@ -97,6 +97,20 @@ def length():
     fig.savefig(OUT / "length.pdf")
 
 
+def length_calls():
+    """Exact encoder calls against video length (IJCAI supplement; the time in length() is an estimate)."""
+    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    for ds, mk in [("ucf", "o"), ("xd", "^")]:
+        v = pd.read_csv(HERE.parent / "results" / "c1" / ds / "per_video.csv")
+        for m, c in [(ATS, BLUE), (FD, ORANGE)]:
+            s = v[(v.k == 12) & (v.method == m)]
+            ax.scatter(s.duration_s / 60, s.n_vit, s=6, marker=mk, color=c, alpha=0.55, lw=0,
+                       label=f"{'ATS' if m == ATS else 'Fast-ATS-D'} · {NAME[ds]}")
+    ax.set(xlabel="Video length (min)", ylabel="Encoder calls per video", xscale="log", yscale="log")
+    ax.legend(frameon=False, loc="upper left", markerscale=2)
+    fig.savefig(OUT / "length_calls.pdf")
+
+
 def sweep():
     s = pd.read_csv(RES / "ucf" / "sweep.csv")
     ev = {r["method"]: r for r in json.load(open(RES / "ucf" / "summary.json"))["evidence"]["12"]}
@@ -207,5 +221,5 @@ def frontier():
 
 
 if __name__ == "__main__":
-    det_cost(); evidence(); length(); example(); example("Shoplifting005_x264", "example2.pdf"); sweep(); frontier()
+    det_cost(); evidence(); length(); length_calls(); example(); example("Shoplifting005_x264", "example2.pdf"); sweep(); frontier()
     print(sorted(p.name for p in OUT.glob("*.pdf")))
